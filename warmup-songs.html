@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warm-up Songs - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#E0F2FE 0%,#F0FDF4 100%);min-height:100vh;padding:20px;color:#1E293B}
+.wrap{max-width:1100px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.btn-back{text-decoration:none;background:#FFF;color:#0369A1;padding:10px 20px;border-radius:50px;font-weight:700;border:2.5px solid #7DD3FC;box-shadow:0 4px 0 #38BDF8}
+header{background:linear-gradient(135deg,#38BDF8,#0284C7);color:#FFF;padding:26px;border-radius:32px;text-align:center;box-shadow:0 12px 24px rgba(2,132,199,.2);margin-bottom:24px;border-bottom:8px solid #0369A1}
+header h1{font-family:'Fredoka',sans-serif;font-size:2.2rem;margin-bottom:6px}
+.yt-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+@media(max-width:860px){.yt-layout{grid-template-columns:1fr}}
+.player-card,.list-card{background:#FFF;border-radius:28px;padding:20px;border:3.5px solid #7DD3FC;border-bottom:8px solid #0284C7}
+.video-box{position:relative;width:100%;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#0F172A;border:3px solid #BAE6FD;margin-bottom:14px}
+.video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.add-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.add-bar input{flex:1;min-width:160px;padding:10px 14px;border-radius:50px;border:2px solid #7DD3FC;font-family:'Mali',sans-serif;outline:none}
+.btn-act{background:#0284C7;color:#FFF;border:none;padding:10px 20px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #0369A1}
+.btn-act:hover{transform:translateY(-2px)}
+.song-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:4px}
+.song-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:18px;border:2.5px solid #E2E8F0;background:#F8FAFC;cursor:pointer;transition:.15s}
+.song-item:hover,.song-item.active{border-color:#0284C7;background:#E0F2FE}
+.song-info{display:flex;align-items:center;gap:10px;flex:1}
+.song-ico{font-size:1.7rem}
+.song-title{font-family:'Fredoka','Mali',sans-serif;font-weight:700;color:#0369A1;font-size:1rem}
+.song-sub{font-size:.8rem;color:#475569}
+.btn-del{background:#FEE2E2;color:#B91C1C;border:none;border-radius:10px;padding:4px 8px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-back">⬅️ กลับหน้าหลัก</a>
+    <span style="font-weight:700;color:#0369A1">🎵 เพลงวอร์มอัพเปิดคาบเรียน (YouTube Player)</span>
+  </div>
+  <header>
+    <h1>🎵 Warm-up Songs Hub</h1>
+    <p>เลือกเปิดเพลงวอร์มอัพจากเพลย์ลิสต์ หรือวางลิงก์ YouTube ที่คุณครูชอบเพิ่มเก็บไว้ได้ตลอดเลยครับ</p>
+  </header>
+
+  <div class="yt-layout">
+    <div class="player-card">
+      <div class="video-box">
+        <iframe id="yt-player" src="https://www.youtube.com/embed/tVlcKp3bWH8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div id="now-playing" style="font-weight:700;color:#0369A1;font-size:1.05rem;margin-bottom:10px">▶️ กำลังเล่น: Hello Song (เพลงทักทายเปิดคาบ)</div>
+      <div style="background:#F0F9FF;padding:12px;border-radius:20px;border:2px dashed #7DD3FC">
+        <div style="font-size:.88rem;font-weight:700;color:#0369A1;margin-bottom:6px">➕ เพิ่มเพลง YouTube ของคุณครูเอง (บันทึกไว้อัตโนมัติ)</div>
+        <div class="add-bar">
+          <input type="text" id="new-title" placeholder="ชื่อเพลง เช่น Good Morning Song">
+          <input type="text" id="new-url" placeholder="วางลิงก์ YouTube ที่นี่...">
+          <button class="btn-act" onclick="addSong()">เพิ่มเพลง</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-card">
+      <h3 style="color:#0369A1;margin-bottom:12px;font-family:'Fredoka','Mali',sans-serif">📋 เพลย์ลิสต์เพลงวอร์มอัพ</h3>
+      <div class="song-list" id="song-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_SONGS = [
+  {ico:'👋',title:'Hello Song',sub:'เพลงทักทายเปิดคาบเรียน',yt:'tVlcKp3bWH8'},
+  {ico:'🌞',title:'Good Morning Song',sub:'สวัสดีตอนเช้าแสนสดใส',yt:'CuI_p7a9VGs'},
+  {ico:'🔤',title:'ABC Phonics Song',sub:'ร้องเพลงออกเสียง A–Z',yt:'hq3yfQnllfQ'},
+  {ico:'🙆',title:'Head Shoulders Knees & Toes',sub:'เพลงขยับร่างกายวอร์มอัพ',yt:'h4eueDYPTIg'},
+  {ico:'🔢',title:'Count to 20 Song',sub:'เพลงนับเลข 1–20',yt:'D0Ajq682yrA'},
+  {ico:'😊',title:'If You Are Happy',sub:'เพลงปรบมือปลุกพลังหน้าห้อง',yt:'l4WNrvVjiTw'}
+];
+let songs = JSON.parse(localStorage.getItem('ewk_warmup_songs') || 'null') || DEFAULT_SONGS;
+let activeIdx = 0;
+
+function extractYT(url){
+  const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function render(){
+  document.getElementById('song-list').innerHTML = songs.map((s,i)=>`
+    <div class="song-item ${i===activeIdx?'active':''}" onclick="playSong(${i})">
+      <div class="song-info">
+        <span class="song-ico">${s.ico||'🎵'}</span>
+        <div>
+          <div class="song-title">${s.title}</div>
+          <div class="song-sub">${s.sub||'เพลงของคุณครู'}</div>
+        </div>
+      </div>
+      ${i>=DEFAULT_SONGS.length?`<button class="btn-del" onclick="event.stopPropagation();delSong(${i})">ลบ</button>`:''}
+    </div>`).join('');
+}
+function playSong(i){
+  activeIdx = i;
+  const s = songs[i];
+  document.getElementById('yt-player').src = `https://www.youtube.com/embed/${s.yt}?autoplay=1`;
+  document.getElementById('now-playing').textContent = `▶️ กำลังเล่น: ${s.title} (${s.sub||'เพลงของคุณครู'})`;
+  render();
+}
+function addSong(){
+  const title = document.getElementById('new-title').value.trim();
+  const url = document.getElementById('new-url').value.trim();
+  const id = extractYT(url);
+  if(!title || !id){ alert('กรุณากรอกชื่อเพลงและวางลิงก์ YouTube ให้ถูกต้องนะครับ'); return; }
+  songs.push({ico:'🎶',title,sub:'เพลงที่คุณครูเพิ่มเอง',yt:id});
+  localStorage.setItem('ewk_warmup_songs', JSON.stringify(songs));
+  document.getElementById('new-title').value='';
+  document.getElementById('new-url').value='';
+  playSong(songs.length-1);
+}
+function delSong(i){
+  songs.splice(i,1);
+  localStorage.setItem('ewk_warmup_songs', JSON.stringify(songs));
+  if(activeIdx>=songs.length) activeIdx=0;
+  render();
+}
+render();
+</script>
+</body>
+</html>

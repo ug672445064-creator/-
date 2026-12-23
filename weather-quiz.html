@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather & Seasons 20-Question Quiz - Teacher Ilham Walaeh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Mali', sans-serif;
+            background: linear-gradient(180deg, #FEF9C3 0%, #E0F2FE 55%, #FEFCE8 100%);
+            color: #1E293B;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .eng { font-family: 'Fredoka', sans-serif; }
+        .container { max-width: 780px; margin: 0 auto; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 3px solid #FDE047;
+            box-shadow: 0 6px 15px rgba(202, 138, 4, 0.1);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-nav {
+            text-decoration: none;
+            background: #CA8A04;
+            color: #FFF;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 0 #A16207;
+        }
+        .btn-nav.secondary { background: #38BDF8; box-shadow: 0 4px 0 #0284C7; }
+        .teacher-tag {
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 2px dashed #38BDF8;
+        }
+
+        .quiz-card {
+            background: #FFFFFF;
+            border-radius: 32px;
+            padding: 35px 28px;
+            border: 4px solid #FDE047;
+            box-shadow: 0 15px 30px rgba(202, 138, 4, 0.14);
+            text-align: center;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+        .q-badge {
+            background: #FEF9C3;
+            color: #A16207;
+            padding: 6px 18px;
+            border-radius: 50px;
+        }
+        .score-badge {
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 6px 18px;
+            border-radius: 50px;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #E2E8F0;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 5%;
+            background: linear-gradient(90deg, #FACC15, #CA8A04);
+            transition: width 0.3s ease;
+        }
+
+        .q-visual { font-size: 5rem; margin: 10px 0; display: block; }
+        .q-text { font-size: 1.35rem; font-weight: 700; color: #1E293B; margin-bottom: 10px; line-height: 1.5; }
+        .q-sub { font-size: 1.15rem; color: #A16207; font-weight: 600; margin-bottom: 18px; }
+        .btn-speak {
+            background: #38BDF8;
+            color: #FFF;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 0 #0284C7;
+        }
+
+        .choices-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .choice-btn {
+            font-family: 'Mali', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 16px 14px;
+            border-radius: 20px;
+            border: 3px solid #FEF08A;
+            background: #FEFCE8;
+            color: #A16207;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .choice-btn:hover { background: #FEF08A; transform: scale(1.02); }
+        .choice-btn.correct { background: #4ADE80 !important; border-color: #16A34A !important; color: #FFF !important; }
+        .choice-btn.wrong { background: #F87171 !important; border-color: #DC2626 !important; color: #FFF !important; }
+
+        .feedback { font-size: 1.2rem; font-weight: 700; min-height: 32px; margin-bottom: 14px; }
+        .btn-next {
+            display: none;
+            background: #CA8A04;
+            color: #FFF;
+            border: none;
+            padding: 12px 34px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #A16207;
+        }
+
+        .result-box { display: none; padding: 15px 0; }
+        .trophy { font-size: 6rem; display: block; margin-bottom: 12px; }
+        .result-title { font-size: 2rem; color: #CA8A04; font-weight: 700; margin-bottom: 10px; }
+        .final-score {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #0284C7;
+            background: #E0F2FE;
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 26px;
+            border: 3px dashed #38BDF8;
+            margin: 12px 0 18px;
+        }
+        .grade-msg { font-size: 1.3rem; font-weight: 700; color: #334155; margin-bottom: 24px; }
+        .btn-restart {
+            background: #EA580C;
+            color: #FFF;
+            border: none;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #C2410C;
+        }
+        @media (max-width: 540px) {
+            .choices-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div class="nav-group">
+                <a href="index.html" class="btn-nav">🏠 หน้าหลัก</a>
+                <a href="unit6.html" class="btn-nav secondary">📖 บทเรียน Unit 6</a>
+            </div>
+            <span class="teacher-tag">👩‍🏫 Teacher Ilham Walaeh</span>
+        </div>
+
+        <div class="quiz-card">
+            <div id="quizBody">
+                <div class="progress-header">
+                    <span class="q-badge" id="qCounter">📝 ข้อที่ 1 / 20</span>
+                    <span class="score-badge" id="scoreBadge">⭐ คะแนน: 0</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+
+                <span class="q-visual" id="qVisual">☀️</span>
+                <div class="q-text" id="qText">คำถาม...</div>
+                <div class="q-sub eng" id="qSub"></div>
+                <button class="btn-speak" id="speakBtn" onclick="speakCurrent()">🔊 ฟังเสียง</button>
+
+                <div class="choices-grid" id="choicesBox"></div>
+                <div class="feedback" id="feedbackBox"></div>
+                <button class="btn-next" id="nextBtn" onclick="nextQ()">ข้อถัดไป ➡️</button>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <span class="trophy">🏆</span>
+                <div class="result-title">ทำแบบทดสอบครบ 20 ข้อแล้ว!</div>
+                <div class="final-score" id="finalScoreText">18 / 20 คะแนน</div>
+                <div class="grade-msg" id="gradeMsg">ยอดเยี่ยมมากเลยจ้า!</div>
+                <button class="btn-restart" onclick="startTest()">🔄 ทำแบบทดสอบใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { visual: "☀️", text: "ภาพสภาพอากาศนี้ภาษาอังกฤษเรียกว่าอะไร?", sub: "", speak: "Sunny", options: ["Sunny", "Rainy", "Cloudy", "Snowy"], ans: "Sunny" },
+            { visual: "🌧️", text: "คำว่า 'Rainy' แปลว่าสภาพอากาศแบบใด?", sub: "Rainy", speak: "Rainy", options: ["ฝนตก", "แดดออก", "หิมะตก", "หมอกลง"], ans: "ฝนตก" },
+            { visual: "☂️", text: "เติมคำลงในประโยคให้ถูกต้อง:", sub: "Take an ______ on a rainy day.", speak: "Take an umbrella on a rainy day.", options: ["umbrella", "sunglasses", "snowman", "rainbow"], ans: "umbrella" },
+            { visual: "⛄", text: "ฤดูหนาวที่มีหิมะตก ภาษาอังกฤษเรียกว่าฤดูอะไร?", sub: "", speak: "Winter", options: ["Winter", "Summer", "Spring", "Autumn"], ans: "Winter" },
+            { visual: "🌈", text: "คำว่า 'Rainbow' ตรงกับภาพใด?", sub: "Rainbow", speak: "Rainbow", options: ["🌈 รุ้งกินน้ำ", "⚡ ฟ้าแลบ", "☁️ เมฆมาก", "🌬️ ลมแรง"], ans: "🌈 รุ้งกินน้ำ" },
+            { visual: "🕶️", text: "เติมคำลงในประโยคให้ถูกต้อง:", sub: "I wear ______ at the beach on a sunny day.", speak: "I wear sunglasses at the beach on a sunny day.", options: ["sunglasses", "raincoat", "sweater", "umbrella"], ans: "sunglasses" },
+            { visual: "🌬️", text: "สภาพอากาศที่มีลมแรง เหมาะกับการเล่นว่าว คือข้อใด?", sub: "", speak: "Windy", options: ["Windy", "Foggy", "Hot", "Warm"], ans: "Windy" },
+            { visual: "🌸", text: "คำว่า 'Spring' แปลว่าฤดูอะไร?", sub: "Spring", speak: "Spring", options: ["ฤดูใบไม้ผลิ", "ฤดูใบไม้ร่วง", "ฤดูร้อน", "ฤดูหนาว"], ans: "ฤดูใบไม้ผลิ" },
+            { visual: "☁️", text: "ข้อใดสะกดคำว่า 'มีเมฆมาก' ได้ถูกต้อง?", sub: "", speak: "Cloudy", options: ["Cloudy", "Clowdy", "Clody", "Claudy"], ans: "Cloudy" },
+            { visual: "🍂", text: "ฤดูที่ใบไม้เปลี่ยนสีและร่วงหล่นจากต้นไม้ คือฤดูอะไร?", sub: "", speak: "Autumn", options: ["Autumn", "Summer", "Spring", "Winter"], ans: "Autumn" },
+            { visual: "🔥", text: "คำว่า 'Hot' มีความหมายตรงข้ามกับคำว่าอะไร?", sub: "Hot", speak: "Hot", options: ["Cold (หนาว)", "Warm (อบอุ่น)", "Sunny (แดดจ้า)", "Stormy (พายุ)"], ans: "Cold (หนาว)" },
+            { visual: "⛈️", text: "ภาพพายุฝนฟ้าคะนองนี้ตรงกับคำศัพท์ข้อใด?", sub: "", speak: "Stormy", options: ["Stormy", "Snowy", "Cool", "Foggy"], ans: "Stormy" },
+            { visual: "🧥", text: "คำว่า 'Raincoat' แปลว่าอะไร?", sub: "Raincoat", speak: "Raincoat", options: ["เสื้อกันฝน", "แว่นกันแดด", "ร่มกันแดด", "ผ้าพันคอ"], ans: "เสื้อกันฝน" },
+            { visual: "🏖️", text: "ฤดูร้อนที่เหมาะกับการไปเที่ยวทะเล คือข้อใด?", sub: "", speak: "Summer", options: ["Summer", "Winter", "Autumn", "Spring"], ans: "Summer" },
+            { visual: "❄️", text: "เติมคำลงในประโยคให้ถูกต้อง:", sub: "White snowflakes fall from the sky when it is ______.", speak: "White snowflakes fall from the sky when it is snowy.", options: ["snowy", "sunny", "hot", "warm"], ans: "snowy" },
+            { visual: "🌫️", text: "คำว่า 'Foggy' ตรงกับภาพใด?", sub: "Foggy", speak: "Foggy", options: ["🌫️ มีหมอกลงจัด", "⚡ ฟ้าผ่า", "🍃 เย็นสบาย", "🌤️ อบอุ่น"], ans: "🌫️ มีหมอกลงจัด" },
+            { visual: "⚡", text: "คำว่า 'Lightning' แปลว่าอะไร?", sub: "Lightning", speak: "Lightning", options: ["ฟ้าแลบ / ฟ้าผ่า", "รุ้งกินน้ำ", "ลมแรง", "หิมะตก"], ans: "ฟ้าแลบ / ฟ้าผ่า" },
+            { visual: "🥶", text: "เมื่ออากาศหนาวจัด เรารู้สึกอย่างไร?", sub: "", speak: "Cold", options: ["Cold", "Hot", "Warm", "Sunny"], ans: "Cold" },
+            { visual: "🌤️", text: "คำว่า 'Warm' แปลว่าอะไร?", sub: "Warm", speak: "Warm", options: ["อบอุ่น", "หนาวจัด", "ฝนตก", "มีพายุ"], ans: "อบอุ่น" },
+            { visual: "🍃", text: "อากาศเย็นสบาย ไม่ร้อนไม่หนาวเกินไป คือคำว่าอะไร?", sub: "", speak: "Cool", options: ["Cool", "Hot", "Stormy", "Rainy"], ans: "Cool" }
+        ];
+
+        let idx = 0;
+        let score = 0;
+        let locked = false;
+
+        function speakText(txt) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(txt);
+            msg.lang = 'en-US';
+            msg.rate = 0.85;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function speakCurrent() {
+            speakText(questions[idx].speak);
+        }
+
+        function startTest() {
+            idx = 0;
+            score = 0;
+            document.getElementById('quizBody').style.display = 'block';
+            document.getElementById('resultBox').style.display = 'none';
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            locked = false;
+            const q = questions[idx];
+            document.getElementById('qCounter').innerText = `📝 ข้อที่ ${idx + 1} / ${questions.length}`;
+            document.getElementById('scoreBadge').innerText = `⭐ คะแนน: ${score}`;
+            document.getElementById('progressBar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+
+            document.getElementById('qVisual').innerText = q.visual;
+            document.getElementById('qText').innerText = q.text;
+            document.getElementById('qSub').innerText = q.sub;
+            document.getElementById('feedbackBox').innerText = '';
+            document.getElementById('nextBtn').style.display = 'none';
+
+            const shuffledOpts = [...q.options].sort(() => Math.random() - 0.5);
+            const box = document.getElementById('choicesBox');
+            box.innerHTML = '';
+            shuffledOpts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = opt;
+                btn.onclick = () => selectAnswer(btn, opt);
+                box.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(btn, chosen) {
+            if (locked) return;
+            locked = true;
+            const q = questions[idx];
+            speakText(q.speak);
+
+            const fb = document.getElementById('feedbackBox');
+            if (chosen === q.ans) {
+                btn.classList.add('correct');
+                score++;
+                document.getElementById('scoreBadge').innerText = `⭐ คะแนน: ${score}`;
+                fb.innerHTML = '🎉 ถูกต้อง! เก่งมากเลยจ้า!';
+                fb.style.color = '#16A34A';
+            } else {
+                btn.classList.add('wrong');
+                fb.innerHTML = `💡 ยังไม่ถูกนะ คำตอบที่ถูกต้องคือ "${q.ans}"`;
+                fb.style.color = '#DC2626';
+                document.querySelectorAll('.choice-btn').forEach(b => {
+                    if (b.innerText === q.ans) b.classList.add('correct');
+                });
+            }
+
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.innerText = (idx < questions.length - 1) ? 'ข้อถัดไป ➡️' : '🏆 ดูสรุปคะแนน';
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQ() {
+            if (idx < questions.length - 1) {
+                idx++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizBody').style.display = 'none';
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('finalScoreText').innerText = `${score} / ${questions.length} คะแนน`;
+
+            const msg = document.getElementById('gradeMsg');
+            if (score >= 18) {
+                msg.innerHTML = '🌟 ยอดเยี่ยมระดับนักพยากรณ์อากาศตัวน้อย! (ระดับดีเยี่ยม)';
+            } else if (score >= 14) {
+                msg.innerHTML = '👏 เก่งมากเลยจ้า! จำคำศัพท์ได้แม่นยำมาก (ระดับดี)';
+            } else if (score >= 10) {
+                msg.innerHTML = '👍 ผ่านเกณฑ์แล้ว! ลองทบทวนการ์ดคำศัพท์อีกนิดจะเก่งขึ้นอีกนะ';
+            } else {
+                msg.innerHTML = '💪 สู้ๆ นะจ๊ะ! กลับไปทบทวนการ์ดคำศัพท์และเล่นเกมแล้วมาลองใหม่นะ';
+            }
+        }
+
+        startTest();
+    </script>
+</body>
+</html>

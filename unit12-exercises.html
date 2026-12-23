@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 12: Transportation & Travel - 12 Full A4 Worksheets</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fredoka', 'Mali', sans-serif;
+    background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 50%, #FEFCE8 100%);
+    color: #1E293B;
+    padding: 20px 14px 60px;
+  }
+
+  /* แถบปุ่มด้านบน */
+  .top-bar {
+    max-width: 820px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    background: #FFF;
+    color: #0369A1;
+    border: 2.5px solid #7DD3FC;
+    box-shadow: 0 4px 0 #0284C7;
+    padding: 9px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-print {
+    background: #0284C7;
+    color: #FFF;
+    border-color: #0284C7;
+    box-shadow: 0 4px 0 #075985;
+  }
+
+  /* กล่องเมนูเลือกใบงาน 1-12 (ไม่พิมพ์ออกกระดาษ) */
+  .nav-hub {
+    max-width: 820px;
+    margin: 0 auto 28px;
+    background: #FFFFFF;
+    border: 4px solid #7DD3FC;
+    border-bottom: 8px solid #0284C7;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 24px rgba(2,132,199,0.12);
+  }
+  .nav-hub h1 { text-align: center; color: #0284C7; font-size: 1.75rem; margin-bottom: 4px; }
+  .nav-hub p { text-align: center; color: #64748B; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hub-box {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    text-decoration: none; background: #F0F9FF; border: 2.5px solid #BAE6FD;
+    border-bottom: 5px solid #38BDF8; border-radius: 16px; padding: 10px 8px; color: #075985;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .hub-box:hover { transform: translateY(-4px); background: #E0F2FE; border-color: #0EA5E9; }
+  .hub-num { background: #0284C7; color: #FFF; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 4px; }
+  .hub-ico { font-size: 1.5rem; margin-bottom: 2px; }
+  .hub-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+
+  .back-top {
+    font-size: 0.8rem; color: #0369A1; text-decoration: none; font-weight: 700;
+    background: #E0F2FE; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* หน้ากระดาษ A4 เต็มแผ่นพอดี */
+  .page {
+    background: #FFF;
+    width: 100%;
+    max-width: 794px;
+    min-height: 1120px;
+    margin: 0 auto 34px;
+    padding: 30px 36px 24px;
+    border: 4px solid #7DD3FC;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(2,132,199,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .page-top { width: 100%; }
+
+  /* หัวกระดาษ + กล่องใส่คะแนนมุมขวาบน */
+  .a4-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3.5px dashed #7DD3FC;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .ws-pill {
+    display: inline-block;
+    background: #E0F2FE;
+    color: #0369A1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+    border: 1.5px solid #7DD3FC;
+  }
+  .a4-title-wrap h2 { font-size: 1.7rem; color: #0284C7; line-height: 1.2; }
+  .a4-title-wrap p { color: #64748B; font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+
+  /* กล่องใส่คะแนนมุมขวาบน */
+  .score-corner {
+    border: 3px solid #0284C7;
+    background: #F0F9FF;
+    border-radius: 16px;
+    padding: 8px 18px;
+    text-align: center;
+    min-width: 125px;
+    box-shadow: 0 4px 0 #0284C7;
+  }
+  .score-corner small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0369A1;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .score-corner strong {
+    font-size: 1.25rem;
+    color: #0C4A6E;
+    white-space: nowrap;
+  }
+
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #F0F9FF;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    border: 2px solid #BAE6FD;
+  }
+
+  /* พื้นที่กิจกรรมขยายเต็มแผ่น A4 */
+  .activities-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .act-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2.5px solid #BAE6FD;
+    border-radius: 18px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+  }
+  .act-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #0284C7;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .inst { font-size: 1.04rem; font-weight: 700; color: #075985; margin-bottom: 10px; }
+  .content { font-size: 1.1rem; line-height: 2.05; }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #FEF9C3;
+    padding: 9px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    justify-content: center;
+    border: 2px dashed #FACC15;
+  }
+  .word-bank span {
+    background: #FFF;
+    padding: 3px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #EAB308;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .line { display: inline-block; border-bottom: 2px dotted #64748B; min-width: 125px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .draw-box {
+    height: 190px;
+    border: 3px dashed #7DD3FC;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    margin: 8px 0;
+    font-size: 1.08rem;
+  }
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 14px;
+    border: 2px solid #E0F2FE;
+    border-radius: 10px;
+    margin-bottom: 7px;
+  }
+  .story-box {
+    background: #F0F9FF;
+    border: 2px dashed #38BDF8;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1.12rem;
+    line-height: 1.9;
+  }
+
+  .page-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 2px dashed #BAE6FD;
+    font-size: 0.88rem;
+    color: #64748B;
+    font-weight: 600;
+  }
+
+  @media (max-width: 680px) {
+    .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .page { min-height: auto; padding: 20px 16px; }
+  }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .top-bar, .nav-hub, .back-top { display: none !important; }
+    .page {
+      border: 2.5px solid #0284C7;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      height: 280mm;
+      min-height: 280mm;
+      max-width: 100%;
+      padding: 20px 26px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="top">
+  <a href="exercises.html" class="btn">← Back to All Units</a>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Print All 12 Worksheets (A4)</button>
+</div>
+
+<!-- ========== กล่องเมนูเลือกใบงาน 1–12 ========== -->
+<div class="nav-hub">
+  <h1>🚗 Unit 12: Transportation & Travel</h1>
+  <p>Select a worksheet box below to jump right to it • 12 Full A4 Worksheets (3 Activities Each)</p>
+  <div class="hub-grid">
+    <a href="#ws1" class="hub-box"><span class="hub-num">WS 1</span><span class="hub-ico">🚙</span><span class="hub-title">Vehicles Vocabulary</span></a>
+    <a href="#ws2" class="hub-box"><span class="hub-num">WS 2</span><span class="hub-ico">🌍</span><span class="hub-title">Land / Water / Air</span></a>
+    <a href="#ws3" class="hub-box"><span class="hub-num">WS 3</span><span class="hub-ico">🔤</span><span class="hub-title">Missing Letters</span></a>
+    <a href="#ws4" class="hub-box"><span class="hub-num">WS 4</span><span class="hub-ico">🚦</span><span class="hub-title">Traffic Lights</span></a>
+    <a href="#ws5" class="hub-box"><span class="hub-num">WS 5</span><span class="hub-ico">🏫</span><span class="hub-title">How Do You Go?</span></a>
+    <a href="#ws6" class="hub-box"><span class="hub-num">WS 6</span><span class="hub-ico">⚡</span><span class="hub-title">Fast or Slow?</span></a>
+    <a href="#ws7" class="hub-box"><span class="hub-num">WS 7</span><span class="hub-ico">🔢</span><span class="hub-title">Count the Wheels</span></a>
+    <a href="#ws8" class="hub-box"><span class="hub-num">WS 8</span><span class="hub-ico">🦺</span><span class="hub-title">Travel Safety</span></a>
+    <a href="#ws9" class="hub-box"><span class="hub-num">WS 9</span><span class="hub-ico">✅</span><span class="hub-title">True or False</span></a>
+    <a href="#ws10" class="hub-box"><span class="hub-num">WS 10</span><span class="hub-ico">🧩</span><span class="hub-title">Vehicle Riddles</span></a>
+    <a href="#ws11" class="hub-box"><span class="hub-num">WS 11</span><span class="hub-ico">📖</span><span class="hub-title">Reading Story</span></a>
+    <a href="#ws12" class="hub-box"><span class="hub-num">WS 12</span><span class="hub-ico">🎨</span><span class="hub-title">Draw My Ride</span></a>
+  </div>
+</div>
+
+<!-- ========== WORKSHEET 1 ========== -->
+<div class="page" id="ws1">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 1 / 12</span>
+        <h2>🚙 Vehicles Vocabulary</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Trace & Copy</span>
+      <div class="inst">Write each vehicle word 2 times neatly.</div>
+      <div class="content grid2">
+        <div>1. car : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>2. bus : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>3. bike : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>4. boat : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>5. plane : <span class="line"></span></div><div><span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Emoji & Word</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 🚗</span><span>( &nbsp;&nbsp; ) boat</span></div>
+        <div class="match-row"><span>2. 🚌</span><span>( &nbsp;&nbsp; ) plane</span></div>
+        <div class="match-row"><span>3. 🚲</span><span>( &nbsp;&nbsp; ) car</span></div>
+        <div class="match-row"><span>4. ⛵</span><span>( &nbsp;&nbsp; ) bus</span></div>
+        <div class="match-row"><span>5. ✈️</span><span>( &nbsp;&nbsp; ) bike</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Vehicle</span>
+      <div class="inst">Find and circle the vehicle in each line.</div>
+      <div class="content">
+        <p>1. book &nbsp;&nbsp;&nbsp;&nbsp; <b>train</b> &nbsp;&nbsp;&nbsp;&nbsp; apple &nbsp;&nbsp;&nbsp;&nbsp; sunny</p>
+        <p>2. milk &nbsp;&nbsp;&nbsp;&nbsp; dog &nbsp;&nbsp;&nbsp;&nbsp; <b>truck</b> &nbsp;&nbsp;&nbsp;&nbsp; rainy</p>
+        <p>3. <b>ship</b> &nbsp;&nbsp;&nbsp;&nbsp; pencil &nbsp;&nbsp;&nbsp;&nbsp; cat &nbsp;&nbsp;&nbsp;&nbsp; bed</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 2 ========== -->
+<div class="page" id="ws2">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 2 / 12</span>
+        <h2>🌍 Land, Water, or Air?</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Sort the Vehicles</span>
+      <div class="inst">Write <b>land</b>, <b>water</b>, or <b>air</b>.</div>
+      <div class="word-bank"><span>land</span><span>water</span><span>air</span></div>
+      <div class="content grid2">
+        <div>1. 🚗 car → <span class="line" style="min-width:95px;"></span></div>
+        <div>2. ✈️ plane → <span class="line" style="min-width:95px;"></span></div>
+        <div>3. ⛵ boat → <span class="line" style="min-width:95px;"></span></div>
+        <div>4. 🚂 train → <span class="line" style="min-width:95px;"></span></div>
+        <div>5. 🚁 helicopter → <span class="line" style="min-width:95px;"></span></div>
+        <div>6. 🚢 ship → <span class="line" style="min-width:95px;"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Right Place</span>
+      <div class="content">
+        <p>1. A plane flies in the ( <b>sky</b> / <b>sea</b> ).</p>
+        <p>2. A boat sails on the ( <b>road</b> / <b>water</b> ).</p>
+        <p>3. A bus drives on the ( <b>road</b> / <b>sky</b> ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>My favorite vehicle goes on/in the ( <b>land</b> / <b>water</b> / <b>air</b> ).</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 3 ========== -->
+<div class="page" id="ws3">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 3 / 12</span>
+        <h2>🔤 Missing Letters & Spelling</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Fill in the Missing Letter</span>
+      <div class="inst">Complete each vehicle word.</div>
+      <div class="content grid2">
+        <div>1. C _ R</div><div>2. B _ S</div>
+        <div>3. B _ A T</div><div>4. S H _ P</div>
+        <div>5. B _ K E</div><div>6. V _ N</div>
+        <div>7. T R _ I N</div><div>8. P L _ N E</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Unscramble the Words</span>
+      <div class="inst">Put the letters in the correct order.</div>
+      <div class="content grid2">
+        <div>1. S - U - B → <span class="line"></span></div>
+        <div>2. R - A - C → <span class="line"></span></div>
+        <div>3. T - A - O - B → <span class="line"></span></div>
+        <div>4. N - I - A - R - T → <span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Correct Spelling</span>
+      <div class="content">
+        <p>1. ( <b>plane</b> / <b>plne</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 2. ( <b>truck</b> / <b>truk</b> )</p>
+        <p>3. ( <b>taxi</b> / <b>taksi</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 4. ( <b>rocket</b> / <b>roket</b> )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 4 ========== -->
+<div class="page" id="ws4">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 4 / 12</span>
+        <h2>🚦 Traffic Lights</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write <b>Stop</b>, <b>Wait</b>, or <b>Go</b>.</div>
+      <div class="word-bank"><span>Stop</span><span>Wait</span><span>Go</span></div>
+      <div class="content">
+        <p>1. 🔴 Red light means <span class="line" style="min-width:140px;"></span>!</p>
+        <p>2. 🟡 Yellow light means <span class="line" style="min-width:140px;"></span> (slow down)!</p>
+        <p>3. 🟢 Green light means <span class="line" style="min-width:140px;"></span>!</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Color & Action</span>
+      <div class="content">
+        <div class="match-row"><span>1. Red</span><span>( &nbsp;&nbsp; ) Slow down</span></div>
+        <div class="match-row"><span>2. Yellow</span><span>( &nbsp;&nbsp; ) Walk or drive carefully</span></div>
+        <div class="match-row"><span>3. Green</span><span>( &nbsp;&nbsp; ) Do not move</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw a Traffic Light</span>
+      <div class="draw-box" style="height:170px;">Color Red, Yellow, Green! 🚦</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 5 ========== -->
+<div class="page" id="ws5">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 5 / 12</span>
+        <h2>🏫 How Do You Go to School?</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Complete the Sentence</span>
+      <div class="inst">Write the vehicle name using "by ______".</div>
+      <div class="content">
+        <p>1. 🚌 I go to school by <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. 🚗 I go to school by <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. 🚲 I go to school by <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. 🚶 I go to school on <span class="line" style="min-width:150px;"></span> (foot).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check How You Travel</span>
+      <div class="content grid2">
+        <div>☐ by car</div><div>☐ by bus</div>
+        <div>☐ by bike</div><div>☐ by van / motorbike</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Answer About You</span>
+      <div class="content">
+        <p>I go to school <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 6 ========== -->
+<div class="page" id="ws6">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 6 / 12</span>
+        <h2>⚡ Fast or Slow?</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Circle the Correct Word</span>
+      <div class="inst">Choose <b>fast</b> or <b>slow</b>.</div>
+      <div class="content grid2">
+        <div>1. ✈️ Airplane → ( fast / slow )</div>
+        <div>2. 🚲 Bicycle → ( fast / slow )</div>
+        <div>3. 🚀 Rocket → ( fast / slow )</div>
+        <div>4. 🚶 Walking → ( fast / slow )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Big or Small?</span>
+      <div class="content">
+        <p>1. A ship is very ( <b>big</b> / <b>small</b> ).</p>
+        <p>2. A bicycle is ( <b>big</b> / <b>small</b> ).</p>
+        <p>3. A school bus is ( <b>long</b> / <b>short</b> ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>The fastest vehicle in the sky is a <span class="line" style="min-width:170px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 7 ========== -->
+<div class="page" id="ws7">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 7 / 12</span>
+        <h2>🔢 Count the Wheels</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Write the Number of Wheels</span>
+      <div class="word-bank"><span>zero (0)</span><span>two (2)</span><span>three (3)</span><span>four (4)</span></div>
+      <div class="content">
+        <p>1. 🚲 A bicycle has <span class="line" style="min-width:120px;"></span> wheels.</p>
+        <p>2. 🚗 A car has <span class="line" style="min-width:120px;"></span> wheels.</p>
+        <p>3. 🛺 A tuk-tuk has <span class="line" style="min-width:120px;"></span> wheels.</p>
+        <p>4. ⛵ A boat has <span class="line" style="min-width:120px;"></span> wheels.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Count the Vehicles</span>
+      <div class="content">
+        <p>1. 🚗🚗🚗 → <span class="line" style="min-width:120px;"></span> cars</p>
+        <p>2. ✈️✈️ → <span class="line" style="min-width:120px;"></span> planes</p>
+        <p>3. 🚌🚌🚌🚌 → <span class="line" style="min-width:120px;"></span> buses</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Math Fun!</span>
+      <div class="content">
+        <p>2 cars = 4 + 4 = <span class="line" style="min-width:80px;"></span> wheels total!</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 8 ========== -->
+<div class="page" id="ws8">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 8 / 12</span>
+        <h2>🦺 Travel Safety</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Safe or Unsafe?</span>
+      <div class="inst">Write <b>Safe</b> or <b>Unsafe</b>.</div>
+      <div class="content">
+        <p>1. Wearing a seatbelt in a car: <span class="line" style="min-width:120px;"></span></p>
+        <p>2. Wearing a helmet on a bike: <span class="line" style="min-width:120px;"></span></p>
+        <p>3. Playing in the middle of the road: <span class="line" style="min-width:120px;"></span></p>
+        <p>4. Looking left and right before crossing: <span class="line" style="min-width:120px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check Safety Rules</span>
+      <div class="content grid2">
+        <div>☐ use the crosswalk</div><div>☐ wear a helmet</div>
+        <div>☐ hold an adult's hand</div><div>☐ buckle my seatbelt</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>When I ride a bicycle, I always wear a <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 9 ========== -->
+<div class="page" id="ws9">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 9 / 12</span>
+        <h2>✅ True or False</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read & Decide</span>
+      <div class="inst">Write <b>T</b> (True) or <b>F</b> (False).</div>
+      <div class="content">
+        <p>1. ( ____ ) A car can fly in the sky.</p>
+        <p>2. ( ____ ) A boat travels on water.</p>
+        <p>3. ( ____ ) Green light means STOP.</p>
+        <p>4. ( ____ ) A bicycle has two wheels.</p>
+        <p>5. ( ____ ) A seatbelt keeps us safe in a car.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Fix the Silly Sentence</span>
+      <div class="inst">Write the correct vehicle word.</div>
+      <div class="content">
+        <p>1. I fly to another country on a <b>bicycle</b>. → <span class="line" style="min-width:140px;"></span></p>
+        <p>2. We sail across the sea on a <b>truck</b>. → <span class="line" style="min-width:140px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check the True Fact</span>
+      <div class="content">
+        <p>☐ A train runs on tracks. &nbsp;&nbsp;&nbsp;&nbsp; ☐ A train swims underwater.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 10 ========== -->
+<div class="page" id="ws10">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 10 / 12</span>
+        <h2>🧩 Vehicle Riddles</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Guess the Vehicle</span>
+      <div class="word-bank"><span>airplane</span><span>fire truck</span><span>bicycle</span><span>boat</span></div>
+      <div class="content">
+        <p>1. I have two wings and fly high in the clouds. → <span class="line" style="min-width:140px;"></span></p>
+        <p>2. I am red and help put out fires! → <span class="line" style="min-width:140px;"></span></p>
+        <p>3. You pedal me with your feet. I have two wheels. → <span class="line" style="min-width:140px;"></span></p>
+        <p>4. I float and sail on rivers and the sea. → <span class="line" style="min-width:140px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Who Drives It?</span>
+      <div class="content">
+        <div class="match-row"><span>1. Airplane</span><span>( &nbsp;&nbsp; ) bus driver</span></div>
+        <div class="match-row"><span>2. School bus</span><span>( &nbsp;&nbsp; ) pilot</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw Your Dream Vehicle</span>
+      <div class="draw-box" style="height:150px;">Draw a cool vehicle here! 🚀🚗</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 11 ========== -->
+<div class="page" id="ws11">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 11 / 12</span>
+        <h2>📖 Reading Story</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read the Short Story</span>
+      <div class="story-box">
+        Last weekend, Tom and his family went on a fun trip!
+        First, they drove to the airport in their blue <b>car</b>.
+        Then, they flew on a big white <b>airplane</b> over the clouds.
+        When they arrived at the beach, they rode a small yellow <b>boat</b> on the blue sea.
+        It was the best trip ever!
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="inst">Write short answers from the story.</div>
+      <div class="content">
+        <p>1. What color was Tom's family car? → It was <span class="line" style="min-width:140px;"></span>.</p>
+        <p>2. How did they fly over the clouds? → On a big white <span class="line" style="min-width:140px;"></span>.</p>
+        <p>3. Where did they ride the boat? → On the blue <span class="line" style="min-width:140px;"></span>.</p>
+        <p>4. What color was the boat? → It was <span class="line" style="min-width:140px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: True or False</span>
+      <div class="content">
+        <p>1. They went to the airport by train. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+        <p>2. Tom loved the trip! &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 12 ========== -->
+<div class="page" id="ws12">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 12 / 12</span>
+        <h2>🎨 Draw My Ride & Travel</h2>
+        <p>Unit 12: Transportation & Travel • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Draw Your Favorite Vehicle</span>
+      <div class="inst">Draw and color the vehicle you want to ride on a big adventure!</div>
+      <div class="draw-box" style="height:260px;">Draw your favorite ride here! 🚗✈️⛵🎨</div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write About Your Trip</span>
+      <div class="content">
+        <p>1. My favorite vehicle is a <span class="line" style="min-width:190px;"></span>.</p>
+        <p>2. It is <span class="line" style="min-width:120px;"></span> (color) and <span class="line" style="min-width:120px;"></span> (fast / big).</p>
+        <p>3. I want to travel to <span class="line" style="min-width:200px;"></span>.</p>
+        <p>4. I will go with my <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check Yourself!</span>
+      <div class="inst">Congratulations on finishing Unit 12! Color all 5 stars!</div>
+      <div class="content" style="text-align:center; font-size:2rem; letter-spacing:10px;">
+        ☆ ☆ ☆ ☆ ☆
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 12</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+</body>
+</html>

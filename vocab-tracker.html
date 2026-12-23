@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary Calendar 2026 - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c1:#0284C7;
+  --c2:#0D9488;
+  --border:#38BDF8;
+  --soft:#E0F2FE;
+  --bg:linear-gradient(135deg,#E0F2FE 0%,#F0FDF4 50%,#FEFCE8 100%);
+  --text:#0369A1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Mali',sans-serif;
+  background:var(--bg);
+  min-height:100vh;padding:18px;color:#1E293B;
+  transition:background .35s ease;
+}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* แถบปุ่มด้านบน */
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.btn-pill{
+  text-decoration:none;background:#FFF;color:var(--text);padding:9px 18px;border-radius:50px;
+  font-weight:700;border:2.5px solid var(--border);box-shadow:0 4px 0 var(--c1);
+  cursor:pointer;font-family:'Mali',sans-serif;transition:.15s;
+}
+.btn-pill:hover{transform:translateY(-2px)}
+.btn-print{background:#16A34A;color:#FFF;border-color:#15803D;box-shadow:0 4px 0 #166534}
+
+/* แถบเลือกเดือน */
+.months{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}
+.m-btn{
+  background:#FFF;border:2px solid var(--mb,#BAE6FD);color:var(--mt,#0369A1);
+  padding:6px 13px;border-radius:50px;font-family:'Fredoka',sans-serif;
+  font-weight:700;cursor:pointer;transition:.15s;font-size:.88rem;
+}
+.m-btn:hover{background:var(--ms,#E0F2FE);transform:translateY(-1px)}
+.m-btn.active{
+  background:var(--c1);color:#FFF;border-color:var(--text);
+  box-shadow:0 3px 0 var(--text);transform:translateY(-2px);
+}
+
+/* กรอบปฏิทินจริง */
+.cal-frame{
+  background:#FFFFFF;border-radius:28px;overflow:hidden;
+  border:4px solid var(--border);border-bottom:10px solid var(--c1);
+  box-shadow:0 16px 34px rgba(15,23,42,.12);
+  transition:border-color .3s ease;
+}
+.cal-banner{
+  background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 100%);
+  color:#FFF;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;transition:background .3s ease;
+}
+.cal-banner-left h1{font-family:'Fredoka',sans-serif;font-size:2.1rem;letter-spacing:.5px;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.cal-banner-left p{font-size:.9rem;opacity:.95;margin-top:2px}
+.cal-badge{
+  background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6);
+  padding:6px 16px;border-radius:50px;font-weight:700;font-size:.92rem;
+}
+.print-stu{display:none;font-size:12px;font-weight:700;color:#000}
+
+/* หัวตาราง 7 วัน (Sun - Sat) */
+.dow-row{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  background:var(--soft);border-bottom:2px solid var(--border);
+}
+.dow{
+  text-align:center;padding:9px 4px;font-family:'Fredoka',sans-serif;
+  font-weight:700;font-size:1rem;letter-spacing:.5px;
+  border-right:1.5px solid #CBD5E1;
+}
+.dow:last-child{border-right:none}
+.dow.sun{color:#E11D48;background:#FFF1F2}
+.dow.sat{color:#7C3AED;background:#F5F3FF}
+.dow.wk{color:var(--text)}
+
+/* ช่องวันที่ 7 คอลัมน์ (ใช้เส้น border จริง ไม่หายเวลาปริ้น) */
+.cal-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  border-left:1.5px solid #CBD5E1;
+}
+.day-cell{
+  background:#FFFFFF;min-height:112px;padding:6px 6px 8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  position:relative;cursor:pointer;transition:background .15s;
+  border-right:1.5px solid #CBD5E1;
+  border-bottom:1.5px solid #CBD5E1;
+}
+.day-cell:hover{background:var(--soft)}
+.day-cell.empty{background:#F8FAFC;cursor:default}
+.day-cell.sun{background:#FFFBFB}
+.day-cell.sat{background:#FCFAFF}
+.day-cell.done{background:#F0FDF4}
+
+.d-top{width:100%;display:flex;justify-content:space-between;align-items:center}
+.d-num{
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:1rem;
+  color:var(--text);line-height:1;padding:2px 6px;border-radius:8px;
+}
+.day-cell.sun .d-num{color:#E11D48}
+.day-cell.sat .d-num{color:#7C3AED}
+.d-chk{
+  width:20px;height:20px;border-radius:50%;border:2px solid #CBD5E1;
+  background:#FFF;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;color:#FFF;font-weight:700;
+}
+.day-cell.done .d-chk{background:#16A34A;border-color:#15803D}
+
+.d-ico{font-size:2rem;line-height:1.1;margin:2px 0}
+.d-en{font-family:'Fredoka',sans-serif;font-size:1rem;font-weight:700;color:#0F172A;line-height:1.15;text-align:center}
+.d-th{font-size:.78rem;color:#475569;font-weight:600;text-align:center;line-height:1.1}
+.d-foot{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:3px}
+.d-unit{font-size:.66rem;background:var(--soft);color:var(--text);padding:1px 6px;border-radius:8px;font-weight:700}
+.btn-spk{
+  background:var(--soft);border:none;border-radius:50px;padding:2px 7px;
+  font-size:.7rem;font-weight:700;color:var(--text);cursor:pointer;
+}
+.btn-spk:hover{background:var(--c1);color:#FFF}
+
+/* โหมดปริ้น A4 แนวนอน 1 แผ่นพอดีเป๊ะ เส้นตารางดำคมชัดทุกช่อง */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  html,body{
+    width:285mm!important;height:196mm!important;
+    background:#FFFFFF!important;padding:0!important;margin:0!important;
+    overflow:hidden!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .top-bar,.months,.btn-spk,.cal-badge{display:none!important}
+  .wrap{max-width:100%!important;width:100%!important;margin:0!important;padding:0!important}
+  .cal-frame{
+    border:2px solid #000!important;border-bottom:2px solid #000!important;
+    border-radius:6px!important;box-shadow:none!important;width:100%!important;
+  }
+  .cal-banner{
+    background:var(--c1)!important;color:#FFF!important;
+    padding:7px 14px!important;border-bottom:2px solid #000!important;
+    display:flex!important;justify-content:space-between!important;align-items:center!important;
+  }
+  .cal-banner-left h1{font-size:20px!important;color:#FFF!important;text-shadow:none!important}
+  .cal-banner-left p{font-size:10px!important;color:#FFF!important;opacity:1!important}
+  .print-stu{display:block!important;color:#FFF!important;font-size:11px!important}
+  .dow-row{
+    display:grid!important;grid-template-columns:repeat(7,1fr)!important;
+    border-bottom:2px solid #000!important;
+    border-left:none!important;
+  }
+  .dow{
+    padding:5px 2px!important;font-size:12px!important;
+    border-right:1.5px solid #000!important;
+    color:#000!important;
+  }
+  .dow:last-child{border-right:none!important}
+  .cal-grid{
+    display:grid!important;grid-template-columns:repeat(7,1fr)!important;
+    border-left:none!important;width:100%!important;
+  }
+  .day-cell{
+    min-height:0!important;
+    height:26.5mm!important;
+    padding:3px 4px!important;
+    background:#FFFFFF!important;
+    border-right:1.5px solid #000!important;
+    border-bottom:1.5px solid #000!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  .day-cell:nth-child(7n){border-right:none!important}
+  .day-cell.empty{background:#F1F5F9!important}
+  .d-top{width:100%!important}
+  .d-num{font-size:11px!important;padding:0 2px!important;color:#000!important}
+  .d-chk{width:13px!important;height:13px!important;border:1.5px solid #000!important;font-size:9px!important;color:#000!important}
+  .d-ico{font-size:20px!important;margin:0!important;line-height:1.05!important}
+  .d-en{font-size:11px!important;color:#000!important;line-height:1.1!important}
+  .d-th{font-size:8.5px!important;color:#222!important;line-height:1.05!important}
+  .d-foot{justify-content:center!important;margin-top:0!important}
+  .d-unit{font-size:7px!important;padding:0 5px!important;background:#E2E8F0!important;color:#000!important;border:1px solid #64748B!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <button class="btn-pill btn-print" onclick="window.print()">🖨️ ปริ้นปฏิทินเดือนนี้ (A4 แนวนอน 1 แผ่นพอดี)</button>
+  </div>
+
+  <div class="months" id="months-bar"></div>
+
+  <div class="cal-frame">
+    <div class="cal-banner">
+      <div class="cal-banner-left">
+        <h1 id="cal-title">📅 January 2026</h1>
+        <p id="cal-sub">English Wonder Kids • Daily Vocabulary Calendar (1 Word a Day)</p>
+      </div>
+      <div class="cal-badge" id="m-prog">✅ 0 / 31 Days</div>
+      <div class="print-stu">Name: ___________________________ Class: ________ No.: ______</div>
+    </div>
+
+    <div class="dow-row">
+      <div class="dow sun">SUN</div>
+      <div class="dow wk">MON</div>
+      <div class="dow wk">TUE</div>
+      <div class="dow wk">WED</div>
+      <div class="dow wk">THU</div>
+      <div class="dow wk">FRI</div>
+      <div class="dow sat">SAT</div>
+    </div>
+
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+</div>
+
+<script>
+const YEAR = 2026;
+const MONTHS = [
+  {name:'January',   days:31, ico:'❄️', c1:'#0284C7', c2:'#38BDF8', border:'#7DD3FC', soft:'#E0F2FE', text:'#0369A1', bg:'linear-gradient(135deg,#E0F2FE,#F0F9FF)'},
+  {name:'February',  days:28, ico:'💖', c1:'#DB2777', c2:'#F472B6', border:'#F9A8D4', soft:'#FCE7F3', text:'#BE185D', bg:'linear-gradient(135deg,#FDF2F8,#FCE7F3)'},
+  {name:'March',     days:31, ico:'🌸', c1:'#16A34A', c2:'#4ADE80', border:'#86EFAC', soft:'#DCFCE7', text:'#15803D', bg:'linear-gradient(135deg,#F0FDF4,#DCFCE7)'},
+  {name:'April',     days:30, ico:'💦', c1:'#0D9488', c2:'#2DD4BF', border:'#5EEAD4', soft:'#CCFBF1', text:'#0F766E', bg:'linear-gradient(135deg,#F0FDFA,#E0F2FE)'},
+  {name:'May',       days:31, ico:'🌻', c1:'#CA8A04', c2:'#FACC15', border:'#FDE047', soft:'#FEF9C3', text:'#A16207', bg:'linear-gradient(135deg,#FEFCE8,#FEF9C3)'},
+  {name:'June',      days:30, ico:'🌈', c1:'#7C3AED', c2:'#A78BFA', border:'#C4B5FD', soft:'#EDE9FE', text:'#6D28D9', bg:'linear-gradient(135deg,#F5F3FF,#EDE9FE)'},
+  {name:'July',      days:31, ico:'☀️', c1:'#EA580C', c2:'#FB923C', border:'#FDBA74', soft:'#FFEDD5', text:'#C2410C', bg:'linear-gradient(135deg,#FFF7ED,#FFEDD5)'},
+  {name:'August',    days:31, ico:'💙', c1:'#2563EB', c2:'#60A5FA', border:'#93C5FD', soft:'#DBEAFE', text:'#1D4ED8', bg:'linear-gradient(135deg,#EFF6FF,#DBEAFE)'},
+  {name:'September', days:30, ico:'🍃', c1:'#65A30D', c2:'#A3E635', border:'#BEF264', soft:'#ECFCCB', text:'#4D7C0F', bg:'linear-gradient(135deg,#F7FEE7,#ECFCCB)'},
+  {name:'October',   days:31, ico:'🎃', c1:'#D97706', c2:'#FBBF24', border:'#FCD34D', soft:'#FEF3C7', text:'#B45309', bg:'linear-gradient(135deg,#FFFBEB,#FFEDD5)'},
+  {name:'November',  days:30, ico:'🏮', c1:'#C026D3', c2:'#E879F9', border:'#F0ABFC', soft:'#FAE8FF', text:'#A21CAF', bg:'linear-gradient(135deg,#FDF4FF,#FAE8FF)'},
+  {name:'December',  days:31, ico:'🎄', c1:'#E11D48', c2:'#FB7185', border:'#FDA4AF', soft:'#FFE4E6', text:'#BE123C', bg:'linear-gradient(135deg,#FFF1F2,#F0FDF4)'}
+];
+
+const VOCAB = [
+  ['⏰','Wake up','ตื่นนอน','U1'],['🦷','Brush teeth','แปรงฟัน','U1'],['🛁','Take a bath','อาบน้ำ','U1'],['🍚','Eat breakfast','กินมื้อเช้า','U1'],['😴','Go to sleep','เข้านอน','U1'],
+  ['🐶','Dog','สุนัข','U2'],['🐱','Cat','แมว','U2'],['🐰','Rabbit','กระต่าย','U2'],['🦁','Lion','สิงโต','U2'],['🐘','Elephant','ช้าง','U2'],['🐦','Bird','นก','U2'],['🐟','Fish','ปลา','U2'],
+  ['🍔','Burger','เบอร์เกอร์','U3'],['🍕','Pizza','พิซซ่า','U3'],['🍜','Noodles','ก๋วยเตี๋ยว','U3'],['🥛','Milk','นม','U3'],['💧','Water','น้ำ','U3'],['🍞','Bread','ขนมปัง','U3'],
+  ['👨','Father','พ่อ','U4'],['👩','Mother','แม่','U4'],['👦','Brother','พี่/น้องชาย','U4'],['👧','Sister','พี่/น้องสาว','U4'],['👴','Grandpa','ปู่/ตา','U4'],['👵','Grandma','ย่า/ยาย','U4'],
+  ['🏫','School','โรงเรียน','U5'],['📚','Book','หนังสือ','U5'],['✏️','Pencil','ดินสอ','U5'],['📏','Ruler','ไม้บรรทัด','U5'],['🎒','School bag','กระเป๋า','U5'],['👩‍🏫','Teacher','คุณครู','U5'],
+  ['☀️','Sunny','แดดออก','U6'],['🌧️','Rainy','ฝนตก','U6'],['🌬️','Windy','ลมแรง','U6'],['☁️','Cloudy','มีเมฆมาก','U6'],['❄️','Cold','หนาว','U6'],['🔥','Hot','ร้อน','U6'],
+  ['🍎','Apple','แอปเปิล','U7'],['🍌','Banana','กล้วย','U7'],['🍊','Orange','ส้ม','U7'],['🍉','Watermelon','แตงโม','U7'],['🍓','Strawberry','สตรอว์เบอร์รี','U7'],['🥭','Mango','มะม่วง','U7'],
+  ['🔴','Red','สีแดง','U8'],['🔵','Blue','สีน้ำเงิน','U8'],['🟢','Green','สีเขียว','U8'],['🟡','Yellow','สีเหลือง','U8'],['🩷','Pink','สีชมพู','U8'],['🟣','Purple','สีม่วง','U8'],
+  ['👕','T-shirt','เสื้อยืด','U9'],['👖','Pants','กางเกง','U9'],['👗','Dress','ชุดกระโปรง','U9'],['🧢','Cap','หมวกแก๊ป','U9'],['👟','Shoes','รองเท้า','U9'],['🧦','Socks','ถุงเท้า','U9'],
+  ['1️⃣','One','หนึ่ง','U10'],['2️⃣','Two','สอง','U10'],['3️⃣','Three','สาม','U10'],['4️⃣','Four','สี่','U10'],['5️⃣','Five','ห้า','U10'],['🔟','Ten','สิบ','U10'],
+  ['🕌','Mosque','มัสยิด','U11'],['🏥','Hospital','โรงพยาบาล','U11'],['🏪','Shop','ร้านค้า','U11'],['🏞️','Park','สวนสาธารณะ','U11'],['🏠','Home','บ้าน','U11'],
+  ['⭕','Circle','วงกลม','U12'],['🟥','Square','สี่เหลี่ยม','U12'],['🔺','Triangle','สามเหลี่ยม','U12'],['⭐','Star','รูปดาว','U12'],['❤️','Heart','หัวใจ','U12']
+];
+
+let doneMap = JSON.parse(localStorage.getItem('ewk_tracker_365') || '{}');
+let curMonth = new Date().getMonth();
+
+function applyTheme(m){
+  const r = document.documentElement.style;
+  r.setProperty('--c1', m.c1);
+  r.setProperty('--c2', m.c2);
+  r.setProperty('--border', m.border);
+  r.setProperty('--soft', m.soft);
+  r.setProperty('--text', m.text);
+  r.setProperty('--bg', m.bg);
+}
+function say(t){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u);
+  }
+}
+function getDayOffset(m){
+  let sum=0; for(let i=0;i<m;i++) sum+=MONTHS[i].days; return sum;
+}
+function renderMonths(){
+  document.getElementById('months-bar').innerHTML = MONTHS.map((m,i)=>`
+    <button class="m-btn ${i===curMonth?'active':''}"
+      style="--mb:${m.border};--mt:${m.text};--ms:${m.soft}"
+      onclick="curMonth=${i};renderAll()">${m.ico} ${m.name}</button>`).join('');
+}
+function renderCal(){
+  const m = MONTHS[curMonth];
+  applyTheme(m);
+  const offset = getDayOffset(curMonth);
+  const firstDow = new Date(YEAR, curMonth, 1).getDay();
+  let doneCnt = 0;
+  let html = '';
+
+  for(let b=0; b<firstDow; b++) html += `<div class="day-cell empty"></div>`;
+
+  for(let d=1; d<=m.days; d++){
+    const dow = (firstDow + d - 1) % 7;
+    const wkCls = dow===0 ? 'sun' : (dow===6 ? 'sat' : '');
+    const gIdx = offset + d - 1;
+    const v = VOCAB[(gIdx * 7 + curMonth) % VOCAB.length];
+    const key = `${curMonth}-${d}`;
+    const isDone = !!doneMap[key];
+    if(isDone) doneCnt++;
+
+    html += `
+      <div class="day-cell ${wkCls} ${isDone?'done':''}" onclick="toggleDay('${key}')">
+        <div class="d-top">
+          <span class="d-num">${d}</span>
+          <span class="d-chk">${isDone?'✓':''}</span>
+        </div>
+        <div class="d-ico">${v[0]}</div>
+        <div class="d-en">${v[1]}</div>
+        <div class="d-th">${v[2]}</div>
+        <div class="d-foot">
+          <span class="d-unit">${v[3]}</span>
+          <button class="btn-spk" onclick="event.stopPropagation();say('${v[1]}')">🔊</button>
+        </div>
+      </div>`;
+  }
+
+  const totalCells = firstDow + m.days;
+  const rem = totalCells % 7;
+  if(rem !== 0){
+    for(let e=0; e<(7-rem); e++) html += `<div class="day-cell empty"></div>`;
+  }
+
+  document.getElementById('cal-title').textContent = `${m.ico} ${m.name} ${YEAR}`;
+  document.getElementById('m-prog').textContent = `✅ Done ${doneCnt} / ${m.days} Days`;
+  document.getElementById('cal-grid').innerHTML = html;
+}
+function toggleDay(k){
+  doneMap[k] = !doneMap[k];
+  localStorage.setItem('ewk_tracker_365', JSON.stringify(doneMap));
+  renderCal();
+}
+function renderAll(){ renderMonths(); renderCal(); }
+renderAll();
+</script>
+</body>
+</html>
