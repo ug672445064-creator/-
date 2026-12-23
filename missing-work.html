@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missing Work Tracker • บันทึกการส่งงาน</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Mali', sans-serif; }
+    body { margin: 0; padding: 24px; background: #F0F9FF; color: #1E293B; }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    h1 { font-family: 'Fredoka', 'Mali', sans-serif; color: #0369A1; margin: 0 0 6px; }
+    .card {
+      background: #fff; border: 3px solid #7DD3FC; border-bottom: 6px solid #0284C7;
+      border-radius: 20px; padding: 18px; margin-bottom: 18px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    input, select, button {
+      padding: 10px 14px; border-radius: 12px; border: 2px solid #CBD5E1; font-size: .95rem; font-weight: 600;
+    }
+    button {
+      cursor: pointer; border: none; color: #fff; background: #0284C7;
+      box-shadow: 0 4px 0 #0369A1; transition: transform .1s;
+    }
+    button:active { transform: translateY(2px); box-shadow: 0 2px 0 #0369A1; }
+    button.btn-green { background: #16A34A; box-shadow: 0 4px 0 #15803D; }
+    button.btn-orange { background: #EA580C; box-shadow: 0 4px 0 #C2410C; }
+    button.btn-red { background: #E11D48; box-shadow: 0 4px 0 #BE123C; padding: 6px 10px; font-size: .8rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 10px; border-bottom: 1.5px solid #E2E8F0; text-align: left; }
+    th { background: #E0F2FE; color: #0369A1; }
+    .badge { padding: 4px 10px; border-radius: 50px; font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .badge.miss { background: #FEE2E2; color: #B91C1C; }
+    .badge.done { background: #DCFCE7; color: #15803D; }
+    /* ส่วนพิมพ์สลิปเตือน */
+    #print-slips { display: none; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      #print-slips { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .slip {
+        border: 2px dashed #475569; border-radius: 12px; padding: 14px; page-break-inside: avoid;
+      }
+      .slip h3 { margin: 0 0 6px; color: #0369A1; font-size: 1rem; }
+      .slip p { margin: 4px 0; font-size: .88rem; }
+      .sign { margin-top: 18px; border-top: 1px dotted #64748B; padding-top: 4px; font-size: .8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="no-print">
+    <a href="index.html" style="text-decoration:none;font-weight:700;color:#0284C7;">⬅ กลับหน้าหลัก</a>
+    <h1>🧾 บันทึกการส่งงาน & เช็กงานค้าง</h1>
+
+    <div class="card">
+      <div class="row">
+        <input id="stuName" placeholder="ชื่อ-นามสกุลนักเรียน (เช่น ด.ช. เอ)" style="flex:2;min-width:180px;">
+        <input id="stuRoom" placeholder="ห้อง (เช่น ป.3/1)" style="width:120px;">
+        <input id="taskName" placeholder="ชื่องาน (เช่น ใบงาน Unit 4)" style="flex:2;min-width:180px;">
+        <button onclick="addItem()">+ เพิ่มรายการ</button>
+      </div>
+      <div class="row">
+        <button class="btn-orange" onclick="printSlips()">🖨️ พิมพ์สลิปเตือนเฉพาะคนค้างงาน (A4)</button>
+        <button class="btn-green" onclick="copyLineMsg()">💬 คัดลอกสรุปส่ง LINE ห้อง</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;color:#0369A1;margin-bottom:6px;">
+        รายการทั้งหมด (คลิกที่ป้ายสถานะเพื่อสลับ ค้างส่ง ↔ ส่งแล้ว)
+      </div>
+      <table>
+        <thead>
+          <tr><th>ชื่อนักเรียน</th><th>ห้อง</th><th>ชื่องาน</th><th>สถานะ</th><th>ลบ</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="print-slips"></div>
+</div>
+
+<script>
+  let items = JSON.parse(localStorage.getItem('missingWorkData') || '[]');
+
+  function save() {
+    localStorage.setItem('missingWorkData', JSON.stringify(items));
+    render();
+  }
+  function addItem() {
+    const name = document.getElementById('stuName').value.trim();
+    const room = document.getElementById('stuRoom').value.trim() || '-';
+    const task = document.getElementById('taskName').value.trim();
+    if (!name || !task) return alert('กรุณากรอกชื่อนักเรียนและชื่องานครับ');
+    items.unshift({ id: Date.now(), name, room, task, done: false });
+    document.getElementById('stuName').value = '';
+    save();
+  }
+  function toggle(id) {
+    const it = items.find(x => x.id === id);
+    if (it) { it.done = !it.done; save(); }
+  }
+  function removeItem(id) {
+    items = items.filter(x => x.id !== id);
+    save();
+  }
+  function render() {
+    const tb = document.getElementById('tbody');
+    if (!items.length) {
+      tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94A3B8;">ยังไม่มีรายการบันทึก</td></tr>';
+      return;
+    }
+    tb.innerHTML = items.map(it => `
+      <tr>
+        <td><b>${it.name}</b></td>
+        <td>${it.room}</td>
+        <td>${it.task}</td>
+        <td><span class="badge ${it.done ? 'done' : 'miss'}" onclick="toggle(${it.id})">${it.done ? '✅ ส่งแล้ว' : '⏳ ค้างส่ง'}</span></td>
+        <td><button class="btn-red" onclick="removeItem(${it.id})">ลบ</button></td>
+      </tr>
+    `).join('');
+  }
+  function printSlips() {
+    const missed = items.filter(x => !x.done);
+    if (!missed.length) return alert('ไม่มีนักเรียนค้างส่งงานแล้วครับ 🎉');
+    const box = document.getElementById('print-slips');
+    box.innerHTML = missed.map(it => `
+      <div class="slip">
+        <h3>📌 ใบแจ้งเตือนงานค้าง (วิชาภาษาอังกฤษ)</h3>
+        <p><b>ชื่อ:</b> ${it.name} &nbsp; <b>ห้อง:</b> ${it.room}</p>
+        <p><b>งานที่ยังค้างส่ง:</b> ${it.task}</p>
+        <p>ขอความร่วมมือติดตามส่งงานในคาบเรียนถัดไปนะครับ/คะ ขอบคุณครับ</p>
+        <div class="sign">ลงชื่อผู้ปกครองรับทราบ: _________________________</div>
+      </div>
+    `).join('');
+    window.print();
+  }
+  function copyLineMsg() {
+    const missed = items.filter(x => !x.done);
+    if (!missed.length) return alert('ไม่มีรายการค้างส่งครับ');
+    const text = '📌 สรุปงานค้างวิชาภาษาอังกฤษ\n' + missed.map((x,i) => `${i+1}. ${x.name} (${x.room}) - ${x.task}`).join('\n');
+    navigator.clipboard.writeText(text).then(() => alert('คัดลอกข้อความส่ง LINE แล้วครับ!'));
+  }
+  render();
+</script>
+</body>
+</html>

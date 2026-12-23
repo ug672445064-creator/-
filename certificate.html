@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Mali',sans-serif;
+  background:linear-gradient(180deg,#E0F2FE 0%,#FEF9C3 50%,#FCE7F3 100%);
+  color:#334155;min-height:100vh;padding:24px 16px 48px;
+}
+.eng{font-family:'Fredoka',sans-serif}.wrap{max-width:920px;margin:0 auto}
+.top-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.btn-back{text-decoration:none;background:#FFF;color:#0284C7;border:2px solid #7DD3FC;padding:8px 18px;border-radius:50px;font-weight:700;box-shadow:0 3px 0 #BAE6FD}
+
+.ctrl-card{
+  background:#FFF;border-radius:28px;padding:22px;border:3px solid #BAE6FD;border-bottom:8px solid #38BDF8;
+  margin-bottom:24px;box-shadow:0 10px 24px rgba(14,165,233,.12);
+}
+.ctrl-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:720px){.ctrl-grid{grid-template-columns:1fr}}
+input,select{
+  width:100%;padding:11px 16px;border-radius:16px;border:2px solid #7DD3FC;
+  font-family:'Mali',sans-serif;font-weight:700;font-size:.98rem;background:#F0F9FF;color:#0369A1;outline:none;
+}
+.action-bar{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn-act{
+  flex:1;min-width:190px;padding:12px 20px;border-radius:50px;border:none;
+  font-family:'Mali',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:.15s;
+}
+.b-dl{background:#0284C7;color:#FFF;box-shadow:0 4px 0 #0369A1}
+.b-pr{background:#FACC15;color:#713F12;box-shadow:0 4px 0 #CA8A04}
+.btn-act:active{transform:translateY(3px);box-shadow:none}
+
+/* กรอบเกียรติบัตร */
+.cert-frame{
+  background:#FFF;border-radius:24px;padding:18px;
+  box-shadow:0 16px 36px rgba(0,0,0,.12);border:6px solid #FACC15;
+  position:relative;overflow:hidden;
+}
+.cert-inner{
+  border:4px double #38BDF8;border-radius:18px;padding:34px 26px;text-align:center;
+  background:radial-gradient(circle at top,#F0F9FF 0%,#FFFFFF 60%,#FEFCE8 100%);
+  position:relative;
+}
+.cert-inner.th-islamic{border-color:#10B981;background:radial-gradient(circle at top,#ECFDF5 0%,#FFFFFF 60%,#FEFCE8 100%)}
+.cert-inner.th-pink{border-color:#F472B6;background:radial-gradient(circle at top,#FDF2F8 0%,#FFFFFF 60%,#FEF9C3 100%)}
+
+.ribbon{display:inline-block;background:#FEF08A;color:#854D0E;padding:6px 22px;border-radius:50px;font-weight:700;border:2px dashed #EAB308;margin-bottom:10px}
+.cert-h1{font-size:2.4rem;color:#0284C7;letter-spacing:1px;margin-bottom:4px}
+.cert-sub{font-size:1.05rem;color:#64748B;font-weight:700;margin-bottom:18px}
+.stu-name{
+  font-size:2.2rem;font-weight:700;color:#BE185D;
+  border-bottom:3px dashed #38BDF8;display:inline-block;padding:4px 36px;margin:8px 0 14px;min-width:280px;
+}
+.cert-desc{font-size:1.05rem;color:#334155;line-height:1.6;max-width:640px;margin:0 auto 22px;font-weight:600}
+.cert-foot{display:flex;justify-content:space-around;align-items:flex-end;margin-top:24px;flex-wrap:wrap;gap:20px}
+.sign-box{text-align:center}
+.sign-line{border-top:2px solid #94A3B8;padding-top:6px;font-weight:700;color:#0369A1;min-width:200px}
+.seal{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#FACC15,#F59E0B);color:#FFF;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;border:4px solid #FEF08A;box-shadow:0 4px 12px rgba(245,158,11,.35);font-size:.78rem}
+
+@media print{
+  body{background:#FFF;padding:0}.top-nav,.ctrl-card{display:none!important}
+  .cert-frame{box-shadow:none;border:6px solid #EAB308}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-nav">
+    <a href="index.html" class="btn-back">⬅️ กลับหน้าหลักบทเรียน</a>
+    <span style="font-weight:700;color:#0369A1" id="star-info">⭐ ดาวสะสมของหนู: 0 ดวง</span>
+  </div>
+
+  <div class="ctrl-card">
+    <h2 class="eng" style="color:#0284C7;font-size:1.5rem">🎓 ออกแบบเกียรติบัตรคนเก่งของหนู</h2>
+    <div class="ctrl-grid">
+      <div>
+        <label style="font-size:.85rem;font-weight:700;color:#475569">1. พิมพ์ชื่อ-นามสกุลนักเรียน</label>
+        <input type="text" id="in-name" placeholder="เช่น ด.ญ.อามีนะห์ สาและ" oninput="upd()">
+      </div>
+      <div>
+        <label style="font-size:.85rem;font-weight:700;color:#475569">2. เลือกรางวัลความสำเร็จ</label>
+        <select id="in-award" onchange="upd()">
+          <option value="สำเร็จการเรียนรู้ครบทั้ง 13 ยูนิตอย่างยอดเยี่ยม">🌟 เรียนครบทั้ง 13 ยูนิต</option>
+          <option value="คนเก่งคำศัพท์ภาษาอังกฤษยอดเยี่ยม (Super Vocabulary)">📚 คนเก่งคำศัพท์ยอดเยี่ยม</option>
+          <option value="คนเก่งด้านมารยาทงามและคำศัพท์อิสลาม (Islamic Manners)">🕌 คนเก่งมารยาทงาม & อิสลาม</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:.85rem;font-weight:700;color:#475569">3. เลือกลายกรอบเกียรติบัตร</label>
+        <select id="in-theme" onchange="upd()">
+          <option value="">☁️ ลายฟ้า-ทองพาสเทล</option>
+          <option value="th-islamic">🕌 ลายเขียวมรกต-อิสลาม</option>
+          <option value="th-pink">🌸 ลายชมพูแสนหวาน</option>
+        </select>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-act b-dl" onclick="savePNG()">💾 บันทึกเป็นรูปภาพ (PNG)</button>
+      <button class="btn-act b-pr" onclick="window.print()">🖨️ สั่งพิมพ์ / บันทึกเป็น PDF</button>
+    </div>
+  </div>
+
+  <!-- ตัวอย่างเกียรติบัตร -->
+  <div class="cert-frame">
+    <div class="cert-inner" id="c-box">
+      <div class="ribbon">🌈 ENGLISH WONDER KIDS • OFFICIAL CERTIFICATE 🌈</div>
+      <h1 class="cert-h1 eng">CERTIFICATE OF EXCELLENCE</h1>
+      <div class="cert-sub">เกียรติบัตรฉบับนี้ขอมอบให้ไว้เพื่อแสดงว่า</div>
+      <div class="stu-name" id="out-name">นักเรียนคนเก่ง</div>
+      <div class="cert-desc">
+        ได้ตั้งใจเรียนรู้และฝึกฝนทักษะภาษาอังกฤษจน <span id="out-award" style="color:#0284C7">สำเร็จการเรียนรู้ครบทั้ง 13 ยูนิตอย่างยอดเยี่ยม</span><br>
+        พร้อมสะสมดาวแห่งความพยายามได้ทั้งหมด <b id="out-stars" style="color:#D97706">0 ดวง ⭐</b>
+      </div>
+      <div class="cert-foot">
+        <div class="sign-box">
+          <div style="font-weight:700;color:#475569;margin-bottom:4px" id="out-date"></div>
+          <div class="sign-line">วันที่มอบเกียรติบัตร</div>
+        </div>
+        <div class="seal"><span style="font-size:1.5rem">🏆</span>SUPER KID</div>
+        <div class="sign-box">
+          <div class="eng" style="font-size:1.25rem;color:#DB2777;margin-bottom:2px">Ilham Walaeh</div>
+          <div class="sign-line">Teacher Ilham Walaeh<br><span style="font-size:.78rem;color:#64748B">ครูผู้สอนภาษาอังกฤษ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const stars=localStorage.getItem('ewk_stars')||0;
+document.getElementById('star-info').innerText=`⭐ ดาวสะสมของหนู: ${stars} ดวง`;
+document.getElementById('out-stars').innerText=`${stars} ดวง ⭐`;
+document.getElementById('out-date').innerText=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+
+function upd(){
+  document.getElementById('out-name').innerText=document.getElementById('in-name').value.trim()||'นักเรียนคนเก่ง';
+  document.getElementById('out-award').innerText=document.getElementById('in-award').value;
+  document.getElementById('c-box').className='cert-inner '+document.getElementById('in-theme').value;
+}
+
+function savePNG(){
+  const c=document.createElement('canvas');c.width=1200;c.height=850;const ctx=c.getContext('2d');
+  const th=document.getElementById('in-theme').value;
+  ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,1200,850);
+  ctx.strokeStyle=th==='th-islamic'?'#10B981':th==='th-pink'?'#F472B6':'#FACC15';
+  ctx.lineWidth=24;ctx.strokeRect(24,24,1152,802);
+  ctx.strokeStyle='#38BDF8';ctx.lineWidth=6;ctx.strokeRect(52,52,1096,746);
+
+  ctx.textAlign='center';
+  ctx.fillStyle='#0284C7';ctx.font='bold 54px Fredoka, sans-serif';
+  ctx.fillText('CERTIFICATE OF EXCELLENCE',600,175);
+  ctx.fillStyle='#64748B';ctx.font='bold 28px Mali, sans-serif';
+  ctx.fillText('English Wonder Kids • เกียรติบัตรฉบับนี้ขอมอบให้แก่',600,240);
+
+  const nm=document.getElementById('out-name').innerText;
+  ctx.fillStyle='#BE185D';ctx.font='bold 56px Mali, sans-serif';
+  ctx.fillText(nm,600,355);
+  ctx.strokeStyle='#38BDF8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(300,380);ctx.lineTo(900,380);ctx.stroke();
+
+  ctx.fillStyle='#334155';ctx.font='bold 28px Mali, sans-serif';
+  ctx.fillText(document.getElementById('out-award').innerText,600,455);
+  ctx.fillStyle='#D97706';ctx.font='bold 26px Mali, sans-serif';
+  ctx.fillText(`สะสมดาวความสำเร็จทั้งหมด ${stars} ดวง ⭐`,600,515);
+
+  ctx.fillStyle='#0369A1';ctx.font='bold 26px Mali, sans-serif';
+  ctx.fillText(document.getElementById('out-date').innerText,320,670);
+  ctx.fillText('Teacher Ilham Walaeh',880,670);
+  ctx.fillStyle='#64748B';ctx.font='22px Mali, sans-serif';
+  ctx.fillText('วันที่มอบเกียรติบัตร',320,715);
+  ctx.fillText('ครูผู้สอนภาษาอังกฤษ',880,715);
+
+  const a=document.createElement('a');a.download=`Certificate_${nm}.png`;a.href=c.toDataURL('image/png');a.click();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz & Exam Builder - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FEFCE8 0%,#F0F9FF 55%,#ECFDF5 100%);min-height:100vh;padding:18px;color:#1E293B}
+.wrap{max-width:980px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#0369A1;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #7DD3FC;box-shadow:0 4px 0 #38BDF8;cursor:pointer;font-family:'Mali',sans-serif}
+.btn-print{background:#16A34A;color:#FFF;border-color:#15803D;box-shadow:0 4px 0 #166534}
+header{background:linear-gradient(135deg,#0D9488,#0284C7);color:#FFF;padding:20px;border-radius:28px;text-align:center;margin-bottom:18px;border-bottom:8px solid #0F766E}
+header h1{font-family:'Fredoka','Mali',sans-serif;font-size:1.85rem}
+.ctrl{background:#FFF;border:3px solid #5EEAD4;border-bottom:8px solid #0D9488;border-radius:24px;padding:16px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ctrl select,.ctrl input{padding:9px 12px;border-radius:14px;border:2px solid #99F6E4;font-family:'Mali',sans-serif;font-weight:700;outline:none}
+.btn-act{background:#0284C7;color:#FFF;border:none;padding:9px 18px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #0369A1}
+.btn-key{background:#FACC15;color:#713F12;border:none;padding:9px 18px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #CA8A04}
+
+.paper{background:#FFF;border:2px solid #CBD5E1;border-radius:18px;padding:26px 32px;font-family:'Sarabun','Mali',sans-serif;color:#0F172A;box-shadow:0 12px 24px rgba(15,23,42,.06)}
+.p-head{text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:16px}
+.p-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14.5px;margin-top:8px}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+@media(max-width:720px){.q-grid{grid-template-columns:1fr}}
+.q-item{break-inside:avoid;page-break-inside:avoid;font-size:14.5px;line-height:1.5}
+.q-title{font-weight:700;margin-bottom:4px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding-left:14px}
+.key-box{margin-top:26px;padding-top:16px;border-top:2px dashed #475569;page-break-before:always}
+.key-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.key-cell{border:1px solid #475569;padding:6px;text-align:center;border-radius:6px;font-weight:700;background:#FEFCE8}
+
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#FFF!important;padding:0!important}
+  .top-bar,header,.ctrl{display:none!important}
+  .paper{border:none!important;box-shadow:none!important;padding:0!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <button class="btn-pill btn-print" onclick="window.print()">🖨️ พิมพ์ข้อสอบ (A4)</button>
+  </div>
+  <header>
+    <h1>🧪 Quiz & Exam Builder</h1>
+    <p>ออกข้อสอบเก็บคะแนน / ควิซสั้นๆ 4 ตัวเลือก พร้อมแยกหน้าเฉลยสำหรับครูอัตโนมัติ</p>
+  </header>
+
+  <div class="ctrl">
+    <select id="e-unit">
+      <option value="all">🌈 รวมทุกยูนิต (สุ่มคละ)</option>
+      <option value="animals">🐶 Animals (สัตว์)</option>
+      <option value="fruits">🍎 Fruits (ผลไม้)</option>
+      <option value="colors">🎨 Colors (สี)</option>
+      <option value="school">🏫 At School (โรงเรียน)</option>
+      <option value="weather">☀️ Weather (อากาศ)</option>
+    </select>
+    <select id="e-count">
+      <option value="5">Quiz สั้น (5 ข้อ)</option>
+      <option value="10" selected>เก็บคะแนน (10 ข้อ)</option>
+      <option value="15">สอบกลาง/ปลายภาค (15 ข้อ)</option>
+    </select>
+    <input type="text" id="e-title" value="แบบทดสอบวิชาภาษาอังกฤษ (ป.1–ป.3)" style="flex:1;min-width:190px">
+    <button class="btn-act" onclick="buildExam()">🎲 สุ่มข้อสอบใหม่</button>
+    <button class="btn-key" onclick="toggleKey()">🔑 ซ่อน/แสดงเฉลย</button>
+  </div>
+
+  <div class="paper" id="paper"></div>
+</div>
+
+<script>
+const BANK = {
+  animals:[
+    {q:'🐶 คำศัพท์ภาษาอังกฤษคือข้อใด?', o:['Dog','Cat','Fish','Bird'], a:0},
+    {q:'🐱 คำว่า "Cat" แปลว่าอะไร?', o:['สุนัข','แมว','กระต่าย','สิงโต'], a:1},
+    {q:'🐘 สัตว์ในภาพมีชื่อเรียกว่าอะไร?', o:['Lion','Duck','Elephant','Rabbit'], a:2},
+    {q:'🐟 "Fish" คือสัตว์ชนิดใด?', o:['นก','ปลา','หมู','วัว'], a:1},
+    {q:'🦁 ข้อใดแปลว่า "สิงโต"?', o:['Tiger','Dog','Bird','Lion'], a:3}
+  ],
+  fruits:[
+    {q:'🍎 ผลไม้ในภาพคือข้อใด?', o:['Apple','Banana','Mango','Orange'], a:0},
+    {q:'🍌 "Banana" แปลว่าอะไร?', o:['ส้ม','แตงโม','กล้วย','มะม่วง'], a:2},
+    {q:'🍉 ข้อใดแปลว่า "แตงโม"?', o:['Strawberry','Watermelon','Apple','Grape'], a:1},
+    {q:'🍊 "Orange" คือผลไม้ชนิดใด?', o:['ส้ม','มะละกอ','สับปะรด','แอปเปิล'], a:0},
+    {q:'🥭 ข้อใดสะกดคำว่า "มะม่วง" ถูกต้อง?', o:['Mengo','Mango','Mungo','Mingo'], a:1}
+  ],
+  colors:[
+    {q:'🔴 สีในภาพคือข้อใด?', o:['Blue','Green','Red','Yellow'], a:2},
+    {q:'🔵 "Blue" แปลว่าสีอะไร?', o:['สีแดง','สีน้ำเงิน','สีชมพู','สีเขียว'], a:1},
+    {q:'🟢 ข้อใดแปลว่า "สีเขียว"?', o:['Green','Yellow','Purple','Pink'], a:0},
+    {q:'🟡 "Yellow" คือสีใด?', o:['สีดำ','สีขาว','สีเหลือง','สีส้ม'], a:2},
+    {q:'🟣 ข้อใดแปลว่า "สีม่วง"?', o:['Pink','Purple','Brown','Red'], a:1}
+  ],
+  school:[
+    {q:'✏️ สิ่งของในภาพคือข้อใด?', o:['Book','Ruler','Pencil','Bag'], a:2},
+    {q:'📚 "Book" แปลว่าอะไร?', o:['หนังสือ','ดินสอ','กระเป๋า','ยางลบ'], a:0},
+    {q:'🎒 ข้อใดแปลว่า "กระเป๋านักเรียน"?', o:['Chair','Desk','Bag','Pen'], a:2},
+    {q:'📏 "Ruler" คือสิ่งของใด?', o:['ไม้บรรทัด','กรรไกร','สมุด','สีเทียน'], a:0},
+    {q:'👩‍🏫 คำว่า "Teacher" แปลว่าอะไร?', o:['นักเรียน','คุณครู','คุณหมอ','ชาวนา'], a:1}
+  ],
+  weather:[
+    {q:'☀️ อากาศในภาพคือข้อใด?', o:['Rainy','Sunny','Windy','Cold'], a:1},
+    {q:'🌧️ "Rainy" แปลว่าอะไร?', o:['แดดออก','ลมแรง','ฝนตก','ร้อน'], a:2},
+    {q:'❄️ ข้อใดแปลว่า "หนาว"?', o:['Hot','Warm','Sunny','Cold'], a:3},
+    {q:'🌬️ "Windy" คือสภาพอากาศแบบใด?', o:['ลมแรง','ฝนตก','เมฆมาก','หิมะตก'], a:0},
+    {q:'☁️ ข้อใดแปลว่า "มีเมฆมาก"?', o:['Cloudy','Sunny','Hot','Rainy'], a:0}
+  ]
+};
+
+let showKey = true;
+const LABELS = ['ก','ข','ค','ง'];
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+
+function buildExam(){
+  const unit = document.getElementById('e-unit').value;
+  const count = Number(document.getElementById('e-count').value);
+  const title = document.getElementById('e-title').value;
+
+  let pool = unit==='all' ? Object.values(BANK).flat() : BANK[unit];
+  pool = shuffle(pool);
+  while(pool.length < count) pool = pool.concat(shuffle(Object.values(BANK).flat()));
+  const items = pool.slice(0, count);
+
+  const qHtml = items.map((it,idx)=>`
+    <div class="q-item">
+      <div class="q-title">${idx+1}. ${it.q}</div>
+      <div class="q-opts">
+        ${it.o.map((opt,oi)=>`<div>${LABELS[oi]}. ${opt}</div>`).join('')}
+      </div>
+    </div>`).join('');
+
+  const kHtml = items.map((it,idx)=>`<div class="key-cell">ข้อ ${idx+1}: ${LABELS[it.a]}</div>`).join('');
+
+  document.getElementById('paper').innerHTML = `
+    <div class="p-head">
+      <h2>${title}</h2>
+      <div class="p-info">
+        <span>ชื่อ-สกุล: ....................................................</span>
+        <span>ชั้น: ป......./.......</span>
+        <span>เลขที่: ........</span>
+        <span>คะแนนที่ได้: ........ / ${count}</span>
+      </div>
+    </div>
+    <div class="q-grid">${qHtml}</div>
+    <div class="key-box" id="key-box" style="display:${showKey?'block':'none'}">
+      <h3>🔑 เฉลยสำหรับคุณครู (Answer Key) — แยกหน้าตอนสั่งพิมพ์</h3>
+      <div class="key-grid">${kHtml}</div>
+    </div>`;
+}
+function toggleKey(){
+  showKey = !showKey;
+  const el = document.getElementById('key-box');
+  if(el) el.style.display = showKey ? 'block' : 'none';
+}
+buildExam();
+</script>
+</body>
+</html>

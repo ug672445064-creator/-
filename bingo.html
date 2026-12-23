@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classroom Bingo 5x5 & Print A4 - ครูอิลฮัม วาแล๊ะ</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Nunito','Mali',sans-serif;
+  background-color:#EFF6FF;
+  background-image:
+    radial-gradient(#BAE6FD 2px,transparent 2px),
+    linear-gradient(180deg,#DBEAFE 0%,#F0F9FF 50%,#ECFDF5 100%);
+  background-size:30px 30px,100% 100%;
+  color:#1E293B;
+  min-height:100vh;
+  padding:18px 16px 60px;
+}
+.eng, h1, .cell-en, .caller-word, .cat-btn, .act-btn, .p-en{font-family:'Fredoka','Mali',sans-serif}
+.wrap{max-width:1120px;margin:0 auto}
+
+.top-bar{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  background:rgba(255,255,255,.95);
+  border:3px solid #7DD3FC;border-bottom:7px solid #0284C7;
+  border-radius:26px;padding:10px 18px;margin-bottom:16px;
+  box-shadow:0 8px 18px rgba(2,132,199,.12);
+}
+.btn-back{
+  text-decoration:none;background:#0284C7;color:#FFF;
+  padding:8px 18px;border-radius:50px;font-weight:700;font-size:.92rem;
+  box-shadow:0 4px 0 #0369A1;transition:.15s;
+}
+.btn-back:hover{transform:translateY(-2px)}
+.teacher-pill{
+  background:#E0F2FE;color:#0369A1;border:2px solid #7DD3FC;
+  padding:5px 14px;border-radius:50px;font-weight:700;font-size:.88rem;
+}
+
+.hero{
+  text-align:center;margin-bottom:16px;
+  background:linear-gradient(180deg,#7DD3FC 0%,#E0F2FE 60%,#FFFFFF 100%);
+  border:4px solid #38BDF8;border-bottom:10px solid #0284C7;
+  border-radius:30px;padding:18px 18px;
+}
+.hero h1{font-size:2.1rem;color:#0369A1;text-shadow:2px 2px 0 #FFF;margin-bottom:4px}
+.hero p{font-family:'Mali',sans-serif;color:#0F766E;font-weight:700;font-size:.98rem}
+
+.cat-bar{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px;
+}
+@media(max-width:860px){.cat-bar{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:540px){.cat-bar{grid-template-columns:repeat(3,1fr)}}
+.cat-btn{
+  background:#FFFFFF;border:2.5px solid #7DD3FC;color:#0369A1;
+  padding:8px 6px;border-radius:16px;font-weight:700;font-size:.85rem;
+  cursor:pointer;box-shadow:0 3px 0 #7DD3FC;transition:.15s;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+}
+.cat-btn.active{background:#0284C7;color:#FFF;border-color:#0369A1;box-shadow:0 3px 0 #0369A1}
+.cat-btn:hover{transform:translateY(-2px)}
+
+.print-bar{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;
+  background:#FFFBEB;border:3px solid #FACC15;border-bottom:6px solid #CA8A04;
+  border-radius:24px;padding:12px 18px;margin-bottom:18px;
+}
+.print-bar label{font-family:'Mali',sans-serif;font-weight:700;color:#854D0E;font-size:.95rem}
+.print-bar select{
+  padding:7px 12px;border-radius:14px;border:2.5px solid #EAB308;
+  font-family:'Fredoka','Mali',sans-serif;font-weight:700;color:#713F12;background:#FFF;
+}
+.btn-print{
+  background:#EA580C;color:#FFF;border:none;padding:9px 20px;border-radius:50px;
+  font-family:'Fredoka','Mali',sans-serif;font-weight:700;font-size:.95rem;
+  cursor:pointer;box-shadow:0 4px 0 #C2410C;transition:.15s;
+}
+.btn-print:hover{transform:translateY(-2px)}
+
+.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+
+.panel{
+  background:#FFFFFF;border:3.5px solid #7DD3FC;border-bottom:9px solid #0284C7;
+  border-radius:28px;padding:18px;text-align:center;
+  box-shadow:0 12px 24px rgba(2,132,199,.1);
+}
+
+.caller-display{
+  background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);
+  border:3.5px dashed #F59E0B;border-radius:22px;padding:18px 12px;margin:12px 0;
+  min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.caller-emo{font-size:3.5rem;line-height:1}
+.caller-word{font-size:1.75rem;font-weight:700;color:#B45309}
+.caller-th{font-family:'Mali',sans-serif;font-size:.95rem;font-weight:700;color:#78350F}
+
+.act-btn{
+  width:100%;padding:10px 14px;border-radius:50px;border:none;
+  font-weight:700;font-size:.98rem;cursor:pointer;transition:.15s;margin-bottom:8px;
+}
+.act-btn:hover{transform:translateY(-2px)}
+.act-btn:active{transform:translateY(2px);box-shadow:none}
+.ab-blu{background:#0284C7;color:#FFF;box-shadow:0 4px 0 #0369A1}
+.ab-yel{background:#FEF08A;color:#854D0E;border:2.5px solid #FACC15;box-shadow:0 4px 0 #EAB308}
+.ab-grn{background:#16A34A;color:#FFF;box-shadow:0 4px 0 #15803D}
+
+.called-log{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px;max-height:180px;overflow-y:auto}
+.log-chip{
+  background:#E0F2FE;color:#0369A1;border:1.5px solid #7DD3FC;
+  padding:2px 8px;border-radius:16px;font-size:.76rem;font-weight:700;
+}
+
+.bingo-letters{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;margin-bottom:6px;
+}
+.bingo-l{
+  background:#0284C7;color:#FFF;font-family:'Fredoka',sans-serif;font-weight:700;
+  font-size:1.35rem;border-radius:12px;padding:4px 0;box-shadow:0 3px 0 #0369A1;
+}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.cell{
+  background:#F0F9FF;border:2.5px solid #7DD3FC;border-bottom:5px solid #38BDF8;
+  border-radius:16px;padding:8px 4px;min-height:94px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  cursor:pointer;user-select:none;transition:.15s;position:relative;
+}
+.cell:hover{transform:translateY(-2px);background:#E0F2FE}
+.cell-emo{font-size:2rem;line-height:1.1}
+.cell-en{font-size:.82rem;font-weight:700;color:#0369A1;line-height:1.1;word-break:break-word}
+.cell-th{font-family:'Mali',sans-serif;font-size:.66rem;color:#475569;font-weight:600;line-height:1.1}
+.cell.free-cell{
+  background:#FEF3C7;border-color:#F59E0B;border-bottom-color:#D97706;
+}
+.cell.marked{background:#DCFCE7;border-color:#4ADE80;border-bottom-color:#16A34A}
+.cell.marked::after{content:"✓";position:absolute;top:2px;right:5px;font-size:.9rem;font-weight:900;color:#15803D}
+.cell.win-cell{
+  background:#FEF08A !important;border-color:#FACC15 !important;border-bottom-color:#CA8A04 !important;
+  animation:winPulse .6s ease-in-out infinite alternate;
+}
+@keyframes winPulse{from{transform:scale(1)}to{transform:scale(1.04)}}
+.status-msg{font-size:1.05rem;font-weight:700;color:#0369A1;min-height:26px;margin-bottom:10px}
+
+#confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.cf-piece{
+  position:absolute;top:-16px;width:12px;height:18px;border-radius:3px;
+  animation:cfFall linear forwards;
+}
+@keyframes cfFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0}
+}
+
+/* ====== PRINT AREA (A4 Landscape, 2 Cards per Page with Cut Line) ====== */
+#print-area{display:none}
+.print-sheet{
+  width:282mm;height:192mm;
+  display:grid;grid-template-columns:1fr 1fr;gap:8mm;
+  position:relative;page-break-after:always;break-after:page;
+  margin:0 auto;padding:4mm 0;
+}
+.cut-line{
+  position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  border-left:2px dashed #64748B;display:flex;align-items:center;justify-content:center;
+}
+.cut-line::after{
+  content:"✂️";background:#FFF;padding:4px 0;font-size:14pt;
+}
+.p-card{
+  border:3px solid #0284C7;border-radius:14px;padding:8px 10px;
+  display:flex;flex-direction:column;justify-content:space-between;background:#FFF;
+}
+.p-head{text-align:center;margin-bottom:4px}
+.p-title{font-family:'Fredoka',sans-serif;font-size:15pt;color:#0284C7;font-weight:700;letter-spacing:1px}
+.p-sub{font-family:'Mali',sans-serif;font-size:8.5pt;color:#334155;font-weight:700}
+.p-name{font-family:'Mali',sans-serif;font-size:8.5pt;color:#0F172A;margin-top:3px;text-align:left;padding:0 4px}
+.p-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;flex:1;margin:5px 0;
+}
+.p-l{
+  background:#0284C7 !important;color:#FFF !important;text-align:center;
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:11pt;border-radius:6px;padding:2px 0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.p-cell{
+  border:1.5px solid #94A3B8;border-radius:8px;padding:3px 2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:24mm;
+}
+.p-cell.p-free{
+  background:#FEF3C7 !important;border-color:#D97706 !important;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.p-emo{font-size:19pt;line-height:1.1}
+.p-en{font-size:8pt;font-weight:700;color:#0F172A;line-height:1.05;word-break:break-word}
+.p-th{font-family:'Mali',sans-serif;font-size:6.5pt;color:#475569;line-height:1.05}
+.p-foot{
+  display:flex;justify-content:space-between;font-family:'Mali',sans-serif;
+  font-size:7pt;color:#64748B;font-weight:700;padding:0 2px;
+}
+
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  body{background:#FFF !important;padding:0 !important}
+  .wrap, #confetti-layer{display:none !important}
+  #print-area{display:block !important}
+}
+</style>
+</head>
+<body>
+<div id="confetti-layer"></div>
+
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-back">⬅️ กลับหน้าหลัก</a>
+    <span class="teacher-pill">👩‍🏫 คุณครูอิลฮัม วาแล๊ะ (Teacher Ilham Walaeh)</span>
+  </div>
+
+  <div class="hero">
+    <h1 class="eng">🎲 Classroom Bingo 5×5 (12 Units)</h1>
+    <p id="unit-subtitle">กระดาน 5×5 รูปภาพ + คำศัพท์ครบ 24 คำต่อยูนิต พร้อมพิมพ์ A4 แนวนอน แบ่งครึ่ง 2 ใบ/แผ่น!</p>
+  </div>
+
+  <div class="cat-bar" id="cat-bar"></div>
+
+  <div class="print-bar">
+    <label for="card-count">🖨️ จำนวนการ์ดที่ต้องการพิมพ์ (A4 แนวนอน • 2 ใบ/แผ่น มีเส้นตัดครึ่ง):</label>
+    <select id="card-count">
+      <option value="2">2 ใบ (1 แผ่น A4)</option>
+      <option value="4">4 ใบ (2 แผ่น A4)</option>
+      <option value="10">10 ใบ (5 แผ่น A4)</option>
+      <option value="20" selected>20 ใบ (10 แผ่น A4)</option>
+      <option value="30">30 ใบ (15 แผ่น A4)</option>
+      <option value="40">40 ใบ (20 แผ่น A4)</option>
+    </select>
+    <button class="btn-print" onclick="printBingoCards()">🖨️ พิมพ์การ์ด A4 เลย!</button>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="eng" style="font-size:1.2rem;color:#0369A1;font-weight:700">📢 Calling Card (ขานคำศัพท์)</div>
+      <div class="caller-display" id="caller-box">
+        <div class="caller-emo">🎙️</div>
+        <div class="caller-word">Ready?</div>
+        <div class="caller-th">กดปุ่มด้านล่างเพื่อเริ่มขานคำ</div>
+      </div>
+
+      <button class="act-btn ab-blu" onclick="callNextWord()">🔊 ขานคำศัพท์ถัดไป</button>
+      <button class="act-btn ab-yel" onclick="repeatWord()">🔁 ฟังเสียงคำนี้อีกครั้ง</button>
+
+      <div style="font-size:.84rem;font-weight:700;color:#475569;margin-top:6px">คำที่ขานแล้ว (<span id="called-count">0</span> / <span id="total-count">24</span>):</div>
+      <div class="called-log" id="called-log"></div>
+    </div>
+
+    <div class="panel">
+      <div class="eng" style="font-size:1.2rem;color:#0369A1;font-weight:700">🎯 5×5 Bingo Board (ตรงกลาง FREE!)</div>
+      <div class="bingo-letters">
+        <div class="bingo-l">B</div><div class="bingo-l">I</div><div class="bingo-l">N</div><div class="bingo-l">G</div><div class="bingo-l">O</div>
+      </div>
+      <div class="board" id="board"></div>
+      <div class="status-msg" id="status-msg">คลิกช่องที่ตรงกับคำที่ได้ยินให้ครบ 5 ช่องเรียงกัน (แนวนอน / แนวตั้ง / ทแยง)!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="act-btn ab-grn" onclick="checkBingo(true)">🎉 กด BINGO!</button>
+        <button class="act-btn ab-yel" onclick="newBoard()">🔄 สุ่มกระดานใหม่</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="print-area"></div>
+
+<script>
+const UNITS_META = [
+  {key:'u1',label:'⏰ U1',name:'Unit 1: Daily Routines (กิจวัตรประจำวัน)'},
+  {key:'u2',label:'🐶 U2',name:'Unit 2: Cute Animals (สัตว์)'},
+  {key:'u3',label:'🍔 U3',name:'Unit 3: Food & Drinks (อาหาร)'},
+  {key:'u4',label:'👨‍👩‍👧‍👦 U4',name:'Unit 4: My Family (ครอบครัว)'},
+  {key:'u5',label:'🏫 U5',name:'Unit 5: At School (โรงเรียน)'},
+  {key:'u6',label:'🌦️ U6',name:'Unit 6: Weather & Seasons (อากาศและฤดูกาล)'},
+  {key:'u7',label:'🍎 U7',name:'Unit 7: Yummy Fruits (ผลไม้)'},
+  {key:'u8',label:'🎨 U8',name:'Unit 8: Colors (สี)'},
+  {key:'u9',label:'👕 U9',name:'Unit 9: Clothes (เสื้อผ้า)'},
+  {key:'u10',label:'🔢 U10',name:'Unit 10: Numbers (นับเลข)'},
+  {key:'u11',label:'📍 U11',name:'Unit 11: Places (สถานที่)'},
+  {key:'u12',label:'🔺 U12',name:'Unit 12: Shapes (รูปทรง)'}
+];
+
+const WORD_BANK = {
+  u1: [
+    {emo:'⏰',en:'Wake up',th:'ตื่นนอน'},{emo:'🪥',en:'Brush teeth',th:'แปรงฟัน'},
+    {emo:'🧼',en:'Wash face',th:'ล้างหน้า'},{emo:'🚿',en:'Take a shower',th:'อาบน้ำ'},
+    {emo:'👕',en:'Get dressed',th:'แต่งตัว'},{emo:'🪮',en:'Comb hair',th:'หวีผม'},
+    {emo:'🍳',en:'Eat breakfast',th:'กินอาหารเช้า'},{emo:'🥛',en:'Drink milk',th:'ดื่มนม'},
+    {emo:'🎒',en:'Go to school',th:'ไปโรงเรียน'},{emo:'🚌',en:'Take the bus',th:'ขึ้นรถบัส'},
+    {emo:'📚',en:'Study',th:'เรียนหนังสือ'},{emo:'📖',en:'Read a book',th:'อ่านหนังสือ'},
+    {emo:'✍️',en:'Write',th:'เขียนหนังสือ'},{emo:'🍱',en:'Eat lunch',th:'กินมื้อกลางวัน'},
+    {emo:'⚽',en:'Play sports',th:'เล่นกีฬา'},{emo:'🏠',en:'Go home',th:'กลับบ้าน'},
+    {emo:'📝',en:'Do homework',th:'ทำการบ้าน'},{emo:'🍽️',en:'Eat dinner',th:'กินมื้อเย็น'},
+    {emo:'📺',en:'Watch TV',th:'ดูทีวี'},{emo:'🧹',en:'Clean room',th:'ทำความสะอาดห้อง'},
+    {emo:'🤲',en:'Make dua',th:'ขอดุอาอ์'},{emo:'🕌',en:'Pray',th:'ละหมาด'},
+    {emo:'📖',en:'Read Quran',th:'อ่านอัลกุรอาน'},{emo:'😴',en:'Go to bed',th:'เข้านอน'}
+  ],
+  u2: [
+    {emo:'🐶',en:'Dog',th:'สุนัข'},{emo:'🐱',en:'Cat',th:'แมว'},
+    {emo:'🐰',en:'Rabbit',th:'กระต่าย'},{emo:'🦁',en:'Lion',th:'สิงโต'},
+    {emo:'🐯',en:'Tiger',th:'เสือ'},{emo:'🐘',en:'Elephant',th:'ช้าง'},
+    {emo:'🦒',en:'Giraffe',th:'ยีราฟ'},{emo:'🐒',en:'Monkey',th:'ลิง'},
+    {emo:'🦓',en:'Zebra',th:'ม้าลาย'},{emo:'🐻',en:'Bear',th:'หมี'},
+    {emo:'🐼',en:'Panda',th:'แพนด้า'},{emo:'🐮',en:'Cow',th:'วัว'},
+    {emo:'🐔',en:'Chicken',th:'ไก่'},{emo:'🦆',en:'Duck',th:'เป็ด'},
+    {emo:'🐸',en:'Frog',th:'กบ'},{emo:'🐢',en:'Turtle',th:'เต่า'},
+    {emo:'🐬',en:'Dolphin',th:'โลมา'},{emo:'🐧',en:'Penguin',th:'เพนกวิน'},
+    {emo:'🦋',en:'Butterfly',th:'ผีเสื้อ'},{emo:'🐝',en:'Bee',th:'ผึ้ง'},
+    {emo:'🐴',en:'Horse',th:'ม้า'},{emo:'🐑',en:'Sheep',th:'แกะ'},
+    {emo:'🐐',en:'Goat',th:'แพะ'},{emo:'🦉',en:'Owl',th:'นกฮูก'}
+  ],
+  u3: [
+    {emo:'🍚',en:'Rice',th:'ข้าว'},{emo:'🍞',en:'Bread',th:'ขนมปัง'},
+    {emo:'🥚',en:'Egg',th:'ไข่'},{emo:'🍗',en:'Chicken',th:'ไก่'},
+    {emo:'🐟',en:'Fish',th:'ปลา'},{emo:'🍜',en:'Noodles',th:'ก๋วยเตี๋ยว'},
+    {emo:'🍕',en:'Pizza',th:'พิซซ่า'},{emo:'🍔',en:'Burger',th:'เบอร์เกอร์'},
+    {emo:'🍟',en:'Fries',th:'เฟรนช์ฟรายส์'},{emo:'🥗',en:'Salad',th:'สลัด'},
+    {emo:'🍲',en:'Soup',th:'ซุป'},{emo:'🥪',en:'Sandwich',th:'แซนด์วิช'},
+    {emo:'🥛',en:'Milk',th:'นม'},{emo:'💧',en:'Water',th:'น้ำเปล่า'},
+    {emo:'🧃',en:'Juice',th:'น้ำผลไม้'},{emo:'🍵',en:'Tea',th:'ชา'},
+    {emo:'🍦',en:'Ice cream',th:'ไอศกรีม'},{emo:'🍰',en:'Cake',th:'เค้ก'},
+    {emo:'🍪',en:'Cookie',th:'คุกกี้'},{emo:'🍩',en:'Donut',th:'โดนัท'},
+    {emo:'🍯',en:'Honey',th:'น้ำผึ้ง'},{emo:'🧀',en:'Cheese',th:'ชีส'},
+    {emo:'🌽',en:'Corn',th:'ข้าวโพด'},{emo:'🥕',en:'Carrot',th:'แครอท'}
+  ],
+  u4: [
+    {emo:'👨',en:'Father',th:'พ่อ'},{emo:'👩',en:'Mother',th:'แม่'},
+    {emo:'👦',en:'Brother',th:'พี่/น้องชาย'},{emo:'👧',en:'Sister',th:'พี่/น้องสาว'},
+    {emo:'👴',en:'Grandfather',th:'ปู่/ตา'},{emo:'👵',en:'Grandmother',th:'ย่า/ยาย'},
+    {emo:'👶',en:'Baby',th:'ทารก'},{emo:'👨‍🦱',en:'Uncle',th:'ลุง/น้า/อา'},
+    {emo:'👩‍🦱',en:'Aunt',th:'ป้า/น้า/อา'},{emo:'🧒',en:'Cousin',th:'ลูกพี่ลูกน้อง'},
+    {emo:'👪',en:'Family',th:'ครอบครัว'},{emo:'👫',en:'Parents',th:'พ่อแม่'},
+    {emo:'👦',en:'Son',th:'ลูกชาย'},{emo:'👧',en:'Daughter',th:'ลูกสาว'},
+    {emo:'🤝',en:'Friend',th:'เพื่อน'},{emo:'🏡',en:'Home',th:'บ้าน'},
+    {emo:'❤️',en:'Love',th:'รัก'},{emo:'🤗',en:'Hug',th:'กอด'},
+    {emo:'😊',en:'Kind',th:'ใจดี'},{emo:'😄',en:'Happy',th:'มีความสุข'},
+    {emo:'🧑‍🍳',en:'Cook',th:'ทำอาหาร'},{emo:'🧹',en:'Help',th:'ช่วยเหลือ'},
+    {emo:'🎁',en:'Share',th:'แบ่งปัน'},{emo:'🙏',en:'Respect',th:'เคารพ'}
+  ],
+  u5: [
+    {emo:'📚',en:'Book',th:'หนังสือ'},{emo:'📓',en:'Notebook',th:'สมุด'},
+    {emo:'✏️',en:'Pencil',th:'ดินสอ'},{emo:'🖊️',en:'Pen',th:'ปากกา'},
+    {emo:'📏',en:'Ruler',th:'ไม้บรรทัด'},{emo:'🧽',en:'Eraser',th:'ยางลบ'},
+    {emo:'🎒',en:'Bag',th:'กระเป๋า'},{emo:'✂️',en:'Scissors',th:'กรรไกร'},
+    {emo:'🖍️',en:'Crayon',th:'สีเทียน'},{emo:'🖌️',en:'Brush',th:'พู่กัน'},
+    {emo:'🧴',en:'Glue',th:'กาว'},{emo:'🪑',en:'Chair',th:'เก้าอี้'},
+    {emo:'🗄️',en:'Desk',th:'โต๊ะเรียน'},{emo:'🧑‍🏫',en:'Teacher',th:'คุณครู'},
+    {emo:'🧑‍🎓',en:'Student',th:'นักเรียน'},{emo:'🏫',en:'School',th:'โรงเรียน'},
+    {emo:'🚪',en:'Door',th:'ประตู'},{emo:'🪟',en:'Window',th:'หน้าต่าง'},
+    {emo:'🕐',en:'Clock',th:'นาฬิกา'},{emo:'🖥️',en:'Computer',th:'คอมพิวเตอร์'},
+    {emo:'🗺️',en:'Map',th:'แผนที่'},{emo:'🗑️',en:'Bin',th:'ถังขยะ'},
+    {emo:'🔔',en:'Bell',th:'กระดิ่ง'},{emo:'📖',en:'Library',th:'ห้องสมุด'}
+  ],
+  u6: [
+    {emo:'☀️',en:'Sunny',th:'แดดออก'},{emo:'🌧️',en:'Rainy',th:'ฝนตก'},
+    {emo:'☁️',en:'Cloudy',th:'มีเมฆมาก'},{emo:'💨',en:'Windy',th:'ลมแรง'},
+    {emo:'❄️',en:'Snowy',th:'หิมะตก'},{emo:'⛈️',en:'Stormy',th:'มีพายุ'},
+    {emo:'🌫️',en:'Foggy',th:'มีหมอก'},{emo:'⚡',en:'Lightning',th:'ฟ้าผ่า'},
+    {emo:'🥵',en:'Hot',th:'ร้อน'},{emo:'🥶',en:'Cold',th:'หนาว'},
+    {emo:'😊',en:'Warm',th:'อบอุ่น'},{emo:'🍃',en:'Cool',th:'เย็นสบาย'},
+    {emo:'🌈',en:'Rainbow',th:'สายรุ้ง'},{emo:'💧',en:'Raindrop',th:'หยดฝน'},
+    {emo:'☂️',en:'Umbrella',th:'ร่ม'},{emo:'🌸',en:'Spring',th:'ฤดูใบไม้ผลิ'},
+    {emo:'🏖️',en:'Summer',th:'ฤดูร้อน'},{emo:'🍂',en:'Autumn',th:'ฤดูใบไม้ร่วง'},
+    {emo:'⛄',en:'Winter',th:'ฤดูหนาว'},{emo:'🌙',en:'Moon',th:'พระจันทร์'},
+    {emo:'⭐',en:'Star',th:'ดาว'},{emo:'🌤️',en:'Sky',th:'ท้องฟ้า'},
+    {emo:'🌻',en:'Dry',th:'แห้งแล้ง'},{emo:'💦',en:'Wet',th:'เปียก'}
+  ],
+  u7: [
+    {emo:'🍎',en:'Apple',th:'แอปเปิล'},{emo:'🍌',en:'Banana',th:'กล้วย'},
+    {emo:'🍊',en:'Orange',th:'ส้ม'},{emo:'🍇',en:'Grape',th:'องุ่น'},
+    {emo:'🍉',en:'Watermelon',th:'แตงโม'},{emo:'🍓',en:'Strawberry',th:'สตรอว์เบอร์รี'},
+    {emo:'🥭',en:'Mango',th:'มะม่วง'},{emo:'🍍',en:'Pineapple',th:'สับปะรด'},
+    {emo:'🍒',en:'Cherry',th:'เชอร์รี'},{emo:'🍐',en:'Pear',th:'ลูกแพร์'},
+    {emo:'🍑',en:'Peach',th:'ลูกพีช'},{emo:'🥥',en:'Coconut',th:'มะพร้าว'},
+    {emo:'🍋',en:'Lemon',th:'มะนาวเหลือง'},{emo:'🍈',en:'Melon',th:'เมลอน'},
+    {emo:'🥝',en:'Kiwi',th:'กีวี'},{emo:'🫐',en:'Blueberry',th:'บลูเบอร์รี'},
+    {emo:'🥑',en:'Avocado',th:'อะโวคาโด'},{emo:'🍏',en:'Green apple',th:'แอปเปิลเขียว'},
+    {emo:'🍅',en:'Tomato',th:'มะเขือเทศ'},{emo:'🌴',en:'Date',th:'อินทผลัม'},
+    {emo:'🍊',en:'Papaya',th:'มะละกอ'},{emo:'🍯',en:'Sweet',th:'หวาน'},
+    {emo:'😖',en:'Sour',th:'เปรี้ยว'},{emo:'😋',en:'Yummy',th:'อร่อย'}
+  ],
+  u8: [
+    {emo:'🔴',en:'Red',th:'สีแดง'},{emo:'🔵',en:'Blue',th:'สีน้ำเงิน'},
+    {emo:'🟢',en:'Green',th:'สีเขียว'},{emo:'🟡',en:'Yellow',th:'สีเหลือง'},
+    {emo:'🟠',en:'Orange',th:'สีส้ม'},{emo:'🟣',en:'Purple',th:'สีม่วง'},
+    {emo:'🩷',en:'Pink',th:'สีชมพู'},{emo:'🟤',en:'Brown',th:'สีน้ำตาล'},
+    {emo:'⚫',en:'Black',th:'สีดำ'},{emo:'⚪',en:'White',th:'สีขาว'},
+    {emo:'🩶',en:'Gray',th:'สีเทา'},{emo:'⭐',en:'Gold',th:'สีทอง'},
+    {emo:'🥈',en:'Silver',th:'สีเงิน'},{emo:'🩵',en:'Sky blue',th:'สีฟ้า'},
+    {emo:'🌌',en:'Dark blue',th:'สีน้ำเงินเข้ม'},{emo:'🌿',en:'Light green',th:'สีเขียวอ่อน'},
+    {emo:'🌲',en:'Dark green',th:'สีเขียวเข้ม'},{emo:'🍑',en:'Peach',th:'สีพีช'},
+    {emo:'🍦',en:'Cream',th:'สีครีม'},{emo:'🌈',en:'Rainbow',th:'สีรุ้ง'},
+    {emo:'☀️',en:'Bright',th:'สีสดใส'},{emo:'🌑',en:'Dark',th:'สีเข้ม'},
+    {emo:'💡',en:'Light',th:'สีอ่อน'},{emo:'🎨',en:'Color',th:'สีสัน'}
+  ],
+  u9: [
+    {emo:'👕',en:'T-shirt',th:'เสื้อยืด'},{emo:'👔',en:'Shirt',th:'เสื้อเชิ้ต'},
+    {emo:'👖',en:'Pants',th:'กางเกงขายาว'},{emo:'🩳',en:'Shorts',th:'กางเกงขาสั้น'},
+    {emo:'👗',en:'Dress',th:'ชุดกระโปรง'},{emo:'🩰',en:'Skirt',th:'กระโปรง'},
+    {emo:'🧥',en:'Jacket',th:'เสื้อแจ็กเก็ต'},{emo:'🧶',en:'Sweater',th:'เสื้อกันหนาว'},
+    {emo:'🧦',en:'Socks',th:'ถุงเท้า'},{emo:'👟',en:'Shoes',th:'รองเท้าผ้าใบ'},
+    {emo:'🥿',en:'Sandals',th:'รองเท้าแตะ'},{emo:'🥾',en:'Boots',th:'รองเท้าบูต'},
+    {emo:'🧢',en:'Cap',th:'หมวกแก๊ป'},{emo:'👒',en:'Hat',th:'หมวกปีก'},
+    {emo:'🧣',en:'Scarf',th:'ผ้าพันคอ'},{emo:'🧤',en:'Gloves',th:'ถุงมือ'},
+    {emo:'🧕',en:'Hijab',th:'ฮิญาบ'},{emo:'🕶️',en:'Glasses',th:'แว่นตา'},
+    {emo:'⌚',en:'Watch',th:'นาฬิกาข้อมือ'},{emo:'👜',en:'Bag',th:'กระเป๋าถือ'},
+    {emo:'🪢',en:'Belt',th:'เข็มขัด'},{emo:'👔',en:'Tie',th:'เนกไท'},
+    {emo:'🩲',en:'Uniform',th:'ชุดนักเรียน'},{emo:'🌧️',en:'Raincoat',th:'เสื้อกันฝน'}
+  ],
+  u10: [
+    {emo:'1️⃣',en:'One',th:'1 หนึ่ง'},{emo:'2️⃣',en:'Two',th:'2 สอง'},
+    {emo:'3️⃣',en:'Three',th:'3 สาม'},{emo:'4️⃣',en:'Four',th:'4 สี่'},
+    {emo:'5️⃣',en:'Five',th:'5 ห้า'},{emo:'6️⃣',en:'Six',th:'6 หก'},
+    {emo:'7️⃣',en:'Seven',th:'7 เจ็ด'},{emo:'8️⃣',en:'Eight',th:'8 แปด'},
+    {emo:'9️⃣',en:'Nine',th:'9 เก้า'},{emo:'🔟',en:'Ten',th:'10 สิบ'},
+    {emo:'11',en:'Eleven',th:'11 สิบเอ็ด'},{emo:'12',en:'Twelve',th:'12 สิบสอง'},
+    {emo:'13',en:'Thirteen',th:'13 สิบสาม'},{emo:'14',en:'Fourteen',th:'14 สิบสี่'},
+    {emo:'15',en:'Fifteen',th:'15 สิบห้า'},{emo:'16',en:'Sixteen',th:'16 สิบหก'},
+    {emo:'17',en:'Seventeen',th:'17 สิบเจ็ด'},{emo:'18',en:'Eighteen',th:'18 สิบแปด'},
+    {emo:'19',en:'Nineteen',th:'19 สิบเก้า'},{emo:'20',en:'Twenty',th:'20 ยี่สิบ'},
+    {emo:'30',en:'Thirty',th:'30 สามสิบ'},{emo:'40',en:'Forty',th:'40 สี่สิบ'},
+    {emo:'50',en:'Fifty',th:'50 ห้าสิบ'},{emo:'💯',en:'Hundred',th:'100 ร้อย'}
+  ],
+  u11: [
+    {emo:'🏫',en:'School',th:'โรงเรียน'},{emo:'🕌',en:'Mosque',th:'มัสยิด'},
+    {emo:'🏠',en:'House',th:'บ้าน'},{emo:'🏥',en:'Hospital',th:'โรงพยาบาล'},
+    {emo:'🏪',en:'Shop',th:'ร้านค้า'},{emo:'🛒',en:'Market',th:'ตลาด'},
+    {emo:'🌳',en:'Park',th:'สวนสาธารณะ'},{emo:'🏖️',en:'Beach',th:'ชายหาด'},
+    {emo:'🦁',en:'Zoo',th:'สวนสัตว์'},{emo:'📚',en:'Library',th:'ห้องสมุด'},
+    {emo:'🍽️',en:'Restaurant',th:'ร้านอาหาร'},{emo:'✈️',en:'Airport',th:'สนามบิน'},
+    {emo:'🏦',en:'Bank',th:'ธนาคาร'},{emo:'📮',en:'Post office',th:'ไปรษณีย์'},
+    {emo:'👮',en:'Police station',th:'สถานีตำรวจ'},{emo:'🚒',en:'Fire station',th:'สถานีดับเพลิง'},
+    {emo:'🏨',en:'Hotel',th:'โรงแรม'},{emo:'🌾',en:'Farm',th:'ฟาร์ม'},
+    {emo:'🏙️',en:'City',th:'เมือง'},{emo:'🏡',en:'Village',th:'หมู่บ้าน'},
+    {emo:'⛰️',en:'Mountain',th:'ภูเขา'},{emo:'🌊',en:'Sea',th:'ทะเล'},
+    {emo:'🏞️',en:'River',th:'แม่น้ำ'},{emo:'🌉',en:'Bridge',th:'สะพาน'}
+  ],
+  u12: [
+    {emo:'⚪',en:'Circle',th:'วงกลม'},{emo:'⬜',en:'Square',th:'สี่เหลี่ยมจัตุรัส'},
+    {emo:'🔺',en:'Triangle',th:'สามเหลี่ยม'},{emo:'▭',en:'Rectangle',th:'สี่เหลี่ยมผืนผ้า'},
+    {emo:'⭐',en:'Star',th:'รูปดาว'},{emo:'❤️',en:'Heart',th:'รูปหัวใจ'},
+    {emo:'🥚',en:'Oval',th:'วงรี'},{emo:'💎',en:'Diamond',th:'ข้าวหลามตัด'},
+    {emo:'🌙',en:'Crescent',th:'พระจันทร์เสี้ยว'},{emo:'⬠',en:'Pentagon',th:'ห้าเหลี่ยม'},
+    {emo:'⬡',en:'Hexagon',th:'หกเหลี่ยม'},{emo:'📦',en:'Cube',th:'ลูกบาศก์'},
+    {emo:'🏀',en:'Sphere',th:'ทรงกลม'},{emo:'🍦',en:'Cone',th:'ทรงกรวย'},
+    {emo:'🥫',en:'Cylinder',th:'ทรงกระบอก'},{emo:'➕',en:'Cross',th:'กากบาท'},
+    {emo:'➡️',en:'Arrow',th:'ลูกศร'},{emo:'➖',en:'Line',th:'เส้นตรง'},
+    {emo:'〰️',en:'Wave',th:'เส้นคลื่น'},{emo:'🌀',en:'Spiral',th:'ก้นหอย'},
+    {emo:'🔷',en:'Big',th:'ใหญ่'},{emo:'🔹',en:'Small',th:'เล็ก'},
+    {emo:'📏',en:'Long',th:'ยาว'},{emo:'📐',en:'Corner',th:'มุม'}
+  ]
+};
+
+const WIN_LINES = [
+  [0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],
+  [0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],
+  [0,6,12,18,24],[4,8,12,16,20]
+];
+
+let currentCat = 'u1';
+let boardItems = [];
+let markedIdx = new Set([12]);
+let callPool = [];
+let calledWords = [];
+let lastWord = null;
+let hasWon = false;
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.88;
+  speechSynthesis.speak(u);
+}
+function playSfx(type){
+  try{
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ac.currentTime;
+    const tone = (f,s,d,w='sine',v=0.14)=>{
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type=w; o.frequency.setValueAtTime(f,now+s);
+      g.gain.setValueAtTime(v,now+s);
+      g.gain.exponentialRampToValueAtTime(0.001,now+s+d);
+      o.connect(g); g.connect(ac.destination); o.start(now+s); o.stop(now+s+d);
+    };
+    if(type==='pop'){ tone(660,0,0.08); tone(880,0.05,0.12); }
+    else if(type==='cheer'){ [523,659,784,1046].forEach((f,i)=>tone(f,i*0.09,0.28,'triangle')); }
+    else if(type==='oops'){ tone(260,0,0.15,'sawtooth',0.08); }
+  }catch(e){}
+}
+function launchConfetti(){
+  const layer = document.getElementById('confetti-layer');
+  const cols = ['#38BDF8','#4ADE80','#FACC15','#F472B6','#A78BFA','#FB923C'];
+  for(let i=0;i<50;i++){
+    const el = document.createElement('div');
+    el.className = 'cf-piece';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.background = cols[i%cols.length];
+    el.style.animationDuration = (1.8+Math.random()*1.5)+'s';
+    el.style.animationDelay = (Math.random()*0.3)+'s';
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(), 3800);
+  }
+}
+
+function makeCard25(bank){
+  const pick = shuffle(bank).slice(0,24);
+  pick.splice(12, 0, {emo:'⭐', en:'FREE', th:'ฟรี!', free:true});
+  return pick;
+}
+
+function renderCatBar(){
+  document.getElementById('cat-bar').innerHTML = UNITS_META.map(m =>
+    `<button class="cat-btn ${m.key===currentCat?'active':''}" onclick="selectCat('${m.key}')">${m.label}</button>`
+  ).join('');
+  const meta = UNITS_META.find(m=>m.key===currentCat);
+  document.getElementById('unit-subtitle').textContent = meta.name + ' • 24 คำศัพท์ (กระดาน 5×5)';
+}
+
+function selectCat(cat){ currentCat = cat; renderCatBar(); newBoard(); }
+
+function newBoard(){
+  const bank = WORD_BANK[currentCat];
+  boardItems = makeCard25(bank);
+  callPool = shuffle(bank);
+  calledWords = [];
+  markedIdx = new Set([12]);
+  lastWord = null;
+  hasWon = false;
+
+  document.getElementById('caller-box').innerHTML = `
+    <div class="caller-emo">🎙️</div>
+    <div class="caller-word">Ready?</div>
+    <div class="caller-th">กดปุ่มด้านล่างเพื่อเริ่มขานคำ</div>`;
+  document.getElementById('called-log').innerHTML = '';
+  document.getElementById('called-count').textContent = '0';
+  document.getElementById('total-count').textContent = bank.length;
+  document.getElementById('status-msg').textContent = 'คลิกช่องที่ตรงกับคำที่ได้ยินให้ครบ 5 ช่องเรียงกัน (แนวนอน / แนวตั้ง / ทแยง)!';
+  renderBoard();
+}
+
+function renderBoard(winLine=[]){
+  document.getElementById('board').innerHTML = boardItems.map((item,i)=>`
+    <div class="cell ${item.free?'free-cell':''} ${markedIdx.has(i)?'marked':''} ${winLine.includes(i)?'win-cell':''}" onclick="toggleCell(${i})">
+      <div class="cell-emo">${item.emo}</div>
+      <div class="cell-en">${item.en}</div>
+      <div class="cell-th">${item.th}</div>
+    </div>`).join('');
+}
+
+function toggleCell(i){
+  if(i === 12) return;
+  if(markedIdx.has(i)) markedIdx.delete(i);
+  else { markedIdx.add(i); playSfx('pop'); speak(boardItems[i].en); }
+  renderBoard();
+  checkBingo(false);
+}
+
+function callNextWord(){
+  if(callPool.length === 0){
+    document.getElementById('status-msg').textContent = 'ขานครบทั้ง 24 คำแล้ว! กด "สุ่มกระดานใหม่" เพื่อเล่นต่อ';
+    return;
+  }
+  const w = callPool.pop();
+  lastWord = w;
+  calledWords.push(w);
+  document.getElementById('caller-box').innerHTML = `
+    <div class="caller-emo">${w.emo}</div>
+    <div class="caller-word">${w.en}</div>
+    <div class="caller-th">${w.th}</div>`;
+  document.getElementById('called-count').textContent = calledWords.length;
+  document.getElementById('called-log').innerHTML = calledWords.map(c=>`<span class="log-chip">${c.emo} ${c.en}</span>`).join('');
+  speak(w.en);
+}
+
+function repeatWord(){ if(!lastWord) callNextWord(); else speak(lastWord.en); }
+
+function checkBingo(manual){
+  const found = WIN_LINES.find(line => line.every(idx => markedIdx.has(idx)));
+  if(found){
+    if(!hasWon || manual){
+      hasWon = true;
+      renderBoard(found);
+      document.getElementById('status-msg').textContent = '🎉 BINGO!! เก่งมากเลยครับ Masha Allah!';
+      playSfx('cheer');
+      launchConfetti();
+      speak('Bingo! Great job! Masha Allah!');
+    }
+  } else if(manual){
+    playSfx('oops');
+    document.getElementById('status-msg').textContent = 'ยังไม่ครบ 5 ช่องเรียงกันนะครับ สู้ๆ ลองหาอีกนิด!';
+  }
+}
+
+function printBingoCards(){
+  const count = Number(document.getElementById('card-count').value);
+  const meta = UNITS_META.find(m=>m.key===currentCat);
+  const bank = WORD_BANK[currentCat];
+  const area = document.getElementById('print-area');
+  let html = '';
+
+  for(let i=0; i<count; i+=2){
+    const c1 = makeCard25(bank);
+    const c2 = (i+1 < count) ? makeCard25(bank) : null;
+    html += `<div class="print-sheet">
+      ${renderPrintCard(c1, meta.name, i+1)}
+      <div class="cut-line"></div>
+      ${c2 ? renderPrintCard(c2, meta.name, i+2) : '<div></div>'}
+    </div>`;
+  }
+  area.innerHTML = html;
+  window.print();
+}
+
+function renderPrintCard(items, title, num){
+  const letters = ['B','I','N','G','O'].map(l=>`<div class="p-l">${l}</div>`).join('');
+  const cells = items.map(it=>`
+    <div class="p-cell ${it.free?'p-free':''}">
+      <div class="p-emo">${it.emo}</div>
+      <div class="p-en">${it.en}</div>
+      <div class="p-th">${it.th}</div>
+    </div>`).join('');
+  return `<div class="p-card">
+    <div class="p-head">
+      <div class="p-title">⭐ ENGLISH BINGO 5×5 ⭐</div>
+      <div class="p-sub">${title}</div>
+      <div class="p-name">ชื่อ-สกุล: ________________________ ชั้น: _______ เลขที่: _____</div>
+    </div>
+    <div class="p-grid">${letters}${cells}</div>
+    <div class="p-foot">
+      <span>Teacher Ilham Walaeh • Card #${num}</span>
+      <span>เรียงครบ 5 ช่อง (นอน/ตั้ง/ทแยง) = BINGO!</span>
+    </div>
+  </div>`;
+}
+
+renderCatBar();
+newBoard();
+</script>
+</body>
+</html>

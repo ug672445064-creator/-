@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-Z Phonics & Slides - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Nunito','Mali',sans-serif;
+  background-color:#FFF7ED;
+  background-image:radial-gradient(#FED7AA 2px,transparent 2px),linear-gradient(180deg,#FFEDD5 0%,#FFF7ED 55%,#FEFCE8 100%);
+  background-size:30px 30px,100% 100%;
+  color:#1E293B;min-height:100vh;padding:20px 16px 64px;
+}
+.eng,h1,h2,.pill-link,.btn,.l-char{font-family:'Fredoka','Mali',sans-serif}
+.wrap{max-width:1020px;margin:0 auto}
+
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.pill-link{
+  text-decoration:none;background:#FFF;color:#C2410C;border:2.5px solid #FDBA74;
+  box-shadow:0 4px 0 #FB923C;padding:8px 18px;border-radius:50px;font-weight:700;font-size:.94rem;
+}
+.star-pill{background:#FEF9C3;border:2.5px solid #FACC15;box-shadow:0 4px 0 #EAB308;color:#854D0E;padding:8px 18px;border-radius:50px;font-weight:700}
+
+header{
+  background:linear-gradient(180deg,#FDBA74 0%,#FFEDD5 55%,#FFF 100%);
+  border:4px solid #FB923C;border-bottom:10px solid #EA580C;border-radius:32px;
+  padding:24px 20px;text-align:center;margin-bottom:22px;
+}
+h1{font-size:2.1rem;color:#C2410C;text-shadow:2px 2px 0 #FFF}
+.sub{font-family:'Mali',sans-serif;color:#9A3412;font-weight:700;margin-top:6px;font-size:1rem}
+
+.mode-bar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{
+  border:none;padding:10px 22px;border-radius:50px;font-weight:700;font-size:.98rem;
+  color:#FFF;cursor:pointer;transition:.15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.b-orange{background:#EA580C;box-shadow:0 4px 0 #C2410C}
+.b-blue{background:#0284C7;box-shadow:0 4px 0 #0369A1}
+.b-green{background:#16A34A;box-shadow:0 4px 0 #15803D}
+
+/* โหมดตาราง A-Z */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+.card{
+  background:#FFF;border:3px solid #FDBA74;border-bottom:8px solid #EA580C;
+  border-radius:24px;padding:16px 12px;text-align:center;cursor:pointer;
+  transition:.15s;display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.card:hover{transform:translateY(-4px);background:#FFF7ED}
+.l-char{font-size:2.4rem;color:#EA580C;font-weight:700;line-height:1}
+.l-snd{
+  font-family:'Fredoka',sans-serif;font-size:.9rem;background:#FEF08A;color:#854D0E;
+  padding:2px 10px;border-radius:20px;font-weight:700;margin:2px 0;
+}
+.l-ico{font-size:2.5rem;margin:4px 0}
+.l-word{font-family:'Fredoka',sans-serif;font-size:1.25rem;color:#0369A1;font-weight:700}
+.l-th{font-family:'Mali',sans-serif;font-size:.88rem;color:#475569;font-weight:700}
+
+/* โหมดสไลด์เต็มจอ */
+.slide-view{
+  display:none;background:#FFF;border:5px solid #FB923C;border-bottom:12px solid #EA580C;
+  border-radius:36px;padding:34px 24px;text-align:center;
+  box-shadow:0 16px 32px rgba(234,88,12,.14);
+}
+.s-meta{font-family:'Fredoka',sans-serif;color:#64748B;font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.s-big{font-family:'Fredoka',sans-serif;font-size:5.5rem;color:#EA580C;line-height:1;font-weight:700}
+.s-snd{
+  display:inline-block;background:#FEF08A;color:#854D0E;border:2.5px solid #FACC15;
+  padding:6px 20px;border-radius:50px;font-family:'Fredoka',sans-serif;font-size:1.35rem;font-weight:700;
+  margin:10px 0 14px;
+}
+.s-ico{font-size:5.2rem;margin:6px 0}
+.s-word{font-family:'Fredoka',sans-serif;font-size:2.6rem;color:#0369A1;font-weight:700}
+.s-th{font-family:'Mali',sans-serif;font-size:1.4rem;color:#15803D;font-weight:700;margin-bottom:20px}
+.s-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.s-hint{font-family:'Mali',sans-serif;font-size:.86rem;color:#94A3B8;margin-top:14px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="pill-link">🏠 กลับหน้าหลัก</a>
+    <div class="star-pill" id="star-disp">⭐ Stars: 0</div>
+  </div>
+
+  <header>
+    <h1>🔤 A–Z Phonics & Slides</h1>
+    <p class="sub">กดที่การ์ดเพื่อฟังเสียงออกเสียงโฟนิกส์ หรือเปิดโหมดสไลด์สอนหน้าห้องได้เลยครับ</p>
+    <div class="mode-bar">
+      <button type="button" class="btn b-orange" onclick="setMode('grid')">📋 ดูทั้งหมด A–Z</button>
+      <button type="button" class="btn b-blue" onclick="setMode('slide')">📽️ โหมดสไลด์หน้าห้อง</button>
+      <button type="button" class="btn b-green" onclick="giveStar()">⭐ ให้ดาว (+1)</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid-view"></div>
+
+  <div class="slide-view" id="slide-view">
+    <div class="s-meta" id="s-meta">1 / 26</div>
+    <div class="s-big" id="s-big">A a</div>
+    <div class="s-snd" id="s-snd">/æ/ แอะ</div>
+    <div class="s-ico" id="s-ico">🍎</div>
+    <div class="s-word" id="s-word">Apple</div>
+    <div class="s-th" id="s-th">แอปเปิล</div>
+    <div class="s-nav">
+      <button type="button" class="btn b-orange" onclick="moveSlide(-1)">← ก่อนหน้า</button>
+      <button type="button" class="btn b-blue" onclick="speakCur(0.9)">🔊 ฟังเสียง</button>
+      <button type="button" class="btn b-green" onclick="speakCur(0.6)">🐢 ฟังช้าๆ</button>
+      <button type="button" class="btn b-orange" onclick="moveSlide(1)">ถัดไป →</button>
+    </div>
+    <div class="s-hint">💡 กดปุ่มลูกศร ← → บนคีย์บอร์ดเพื่อเปลี่ยนสไลด์ได้ครับ</div>
+  </div>
+</div>
+
+<script>
+const PHONICS = [
+  ['A a','/æ/ แอะ','🍎','Apple','แอปเปิล'],
+  ['B b','/b/ เบอะ','⚽','Ball','ลูกบอล'],
+  ['C c','/k/ เคอะ','🐱','Cat','แมว'],
+  ['D d','/d/ เดอะ','🐶','Dog','สุนัข'],
+  ['E e','/e/ เอะ','🥚','Egg','ไข่'],
+  ['F f','/f/ เฟอะ','🐟','Fish','ปลา'],
+  ['G g','/g/ เกอะ','🐐','Goat','แพะ'],
+  ['H h','/h/ เฮอะ','🎩','Hat','หมวก'],
+  ['I i','/ɪ/ อิ','🍦','Igloo','กระท่อมน้ำแข็ง'],
+  ['J j','/dʒ/ เจอะ','🧃','Juice','น้ำผลไม้'],
+  ['K k','/k/ เคอะ','🪁','Kite','ว่าว'],
+  ['L l','/l/ เลอะ','🦁','Lion','สิงโต'],
+  ['M m','/m/ เมอะ','🐒','Monkey','ลิง'],
+  ['N n','/n/ เนอะ','🪹','Nest','รังนก'],
+  ['O o','/ɒ/ เอาะ','🍊','Orange','ส้ม'],
+  ['P p','/p/ เพอะ','✏️','Pencil','ดินสอ'],
+  ['Q q','/kw/ ควอ','👑','Queen','พระราชินี'],
+  ['R r','/r/ เรอะ','🐰','Rabbit','กระต่าย'],
+  ['S s','/s/ เสอะ','☀️','Sun','ดวงอาทิตย์'],
+  ['T t','/t/ เทอะ','🐯','Tiger','เสือ'],
+  ['U u','/ʌ/ อะ','☂️','Umbrella','ร่ม'],
+  ['V v','/v/ เวอะ','🚐','Van','รถตู้'],
+  ['W w','/w/ เวอะ','💧','Water','น้ำ'],
+  ['X x','/ks/ กซึ','📦','Box','กล่อง'],
+  ['Y y','/j/ เยอะ','🟡','Yellow','สีเหลือง'],
+  ['Z z','/z/ เซอะ','🦓','Zebra','ม้าลาย']
+];
+
+let stars = Number(localStorage.getItem('ewk_stars') || 0);
+let curIdx = 0;
+let curMode = 'grid';
+
+function updateStars(){
+  document.getElementById('star-disp').textContent = `⭐ Stars: ${stars}`;
+}
+function giveStar(){
+  stars++;
+  localStorage.setItem('ewk_stars', stars);
+  updateStars();
+}
+function say(text, rate=0.85){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = rate;
+  speechSynthesis.speak(u);
+}
+
+function renderGrid(){
+  document.getElementById('grid-view').innerHTML = PHONICS.map((p, i)=>`
+    <div class="card" onclick="openSlideAt(${i})">
+      <div class="l-char">${p[0]}</div>
+      <div class="l-snd">${p[1]}</div>
+      <div class="l-ico">${p[2]}</div>
+      <div class="l-word">${p[3]}</div>
+      <div class="l-th">${p[4]}</div>
+    </div>
+  `).join('');
+}
+
+function renderSlide(){
+  const p = PHONICS[curIdx];
+  document.getElementById('s-meta').textContent = `ตัวที่ ${curIdx+1} / ${PHONICS.length}`;
+  document.getElementById('s-big').textContent = p[0];
+  document.getElementById('s-snd').textContent = p[1];
+  document.getElementById('s-ico').textContent = p[2];
+  document.getElementById('s-word').textContent = p[3];
+  document.getElementById('s-th').textContent = p[4];
+}
+
+function speakCur(rate=0.85){
+  const p = PHONICS[curIdx];
+  const letter = p[0].split(' ')[0];
+  say(`${letter}... ${p[3]}`, rate);
+}
+
+function openSlideAt(i){
+  curIdx = i;
+  setMode('slide');
+  speakCur(0.85);
+}
+
+function moveSlide(step){
+  curIdx = (curIdx + step + PHONICS.length) % PHONICS.length;
+  renderSlide();
+  speakCur(0.85);
+}
+
+function setMode(m){
+  curMode = m;
+  document.getElementById('grid-view').style.display = m==='grid' ? 'grid' : 'none';
+  document.getElementById('slide-view').style.display = m==='slide' ? 'block' : 'none';
+  if(m==='slide') renderSlide();
+}
+
+document.addEventListener('keydown', e => {
+  if(curMode !== 'slide') return;
+  if(e.key === 'ArrowRight') moveSlide(1);
+  if(e.key === 'ArrowLeft') moveSlide(-1);
+});
+
+updateStars();
+renderGrid();
+</script>
+</body>
+</html>

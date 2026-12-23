@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1: Daily Routine - 12 Full A4 Worksheets</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fredoka', 'Mali', sans-serif;
+    background: linear-gradient(180deg, #E0F2FE 0%, #FEFCE8 50%, #F0F9FF 100%);
+    color: #1E293B;
+    padding: 20px 14px 60px;
+  }
+
+  /* แถบปุ่มด้านบน */
+  .top-bar {
+    max-width: 820px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    background: #FFF;
+    color: #0369A1;
+    border: 2.5px solid #7DD3FC;
+    box-shadow: 0 4px 0 #0284C7;
+    padding: 9px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-print {
+    background: #0284C7;
+    color: #FFF;
+    border-color: #0284C7;
+    box-shadow: 0 4px 0 #0369A1;
+  }
+
+  /* กล่องเมนูเลือกใบงาน 1-12 (ไม่พิมพ์ออกกระดาษ) */
+  .nav-hub {
+    max-width: 820px;
+    margin: 0 auto 28px;
+    background: #FFFFFF;
+    border: 4px solid #7DD3FC;
+    border-bottom: 8px solid #0284C7;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 24px rgba(2,132,199,0.12);
+  }
+  .nav-hub h1 { text-align: center; color: #0284C7; font-size: 1.75rem; margin-bottom: 4px; }
+  .nav-hub p { text-align: center; color: #64748B; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hub-box {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    text-decoration: none; background: #F0F9FF; border: 2.5px solid #BAE6FD;
+    border-bottom: 5px solid #38BDF8; border-radius: 16px; padding: 10px 8px; color: #0369A1;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .hub-box:hover { transform: translateY(-4px); background: #E0F2FE; border-color: #0EA5E9; }
+  .hub-num { background: #0284C7; color: #FFF; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 4px; }
+  .hub-ico { font-size: 1.5rem; margin-bottom: 2px; }
+  .hub-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+
+  .back-top {
+    font-size: 0.8rem; color: #0369A1; text-decoration: none; font-weight: 700;
+    background: #E0F2FE; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* หน้ากระดาษ A4 เต็มแผ่นพอดี */
+  .page {
+    background: #FFF;
+    width: 100%;
+    max-width: 794px;
+    min-height: 1120px;
+    margin: 0 auto 34px;
+    padding: 30px 36px 24px;
+    border: 4px solid #7DD3FC;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(2,132,199,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .page-top { width: 100%; }
+
+  /* หัวกระดาษ + กล่องใส่คะแนนมุมขวาบน */
+  .a4-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3.5px dashed #7DD3FC;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .ws-pill {
+    display: inline-block;
+    background: #E0F2FE;
+    color: #0369A1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+    border: 1.5px solid #7DD3FC;
+  }
+  .a4-title-wrap h2 { font-size: 1.7rem; color: #0284C7; line-height: 1.2; }
+  .a4-title-wrap p { color: #64748B; font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+
+  /* กล่องใส่คะแนนมุมขวาบน */
+  .score-corner {
+    border: 3px solid #0284C7;
+    background: #F0F9FF;
+    border-radius: 16px;
+    padding: 8px 18px;
+    text-align: center;
+    min-width: 125px;
+    box-shadow: 0 4px 0 #0284C7;
+  }
+  .score-corner small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0369A1;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .score-corner strong {
+    font-size: 1.25rem;
+    color: #0C4A6E;
+    white-space: nowrap;
+  }
+
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #F0F9FF;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    border: 2px solid #BAE6FD;
+  }
+
+  /* พื้นที่กิจกรรมขยายเต็มแผ่น A4 */
+  .activities-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .act-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2.5px solid #BAE6FD;
+    border-radius: 18px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+  }
+  .act-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #0284C7;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .inst { font-size: 1.04rem; font-weight: 700; color: #0369A1; margin-bottom: 10px; }
+  .content { font-size: 1.1rem; line-height: 2.05; }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #FEF9C3;
+    padding: 9px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    justify-content: center;
+    border: 2px dashed #FACC15;
+  }
+  .word-bank span {
+    background: #FFF;
+    padding: 3px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #EAB308;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .line { display: inline-block; border-bottom: 2px dotted #64748B; min-width: 125px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .draw-box {
+    height: 190px;
+    border: 3px dashed #7DD3FC;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    margin: 8px 0;
+    font-size: 1.08rem;
+  }
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 14px;
+    border: 2px solid #E0F2FE;
+    border-radius: 10px;
+    margin-bottom: 7px;
+  }
+  .story-box {
+    background: #F0F9FF;
+    border: 2px dashed #38BDF8;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1.12rem;
+    line-height: 1.9;
+  }
+
+  .page-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 2px dashed #BAE6FD;
+    font-size: 0.88rem;
+    color: #64748B;
+    font-weight: 600;
+  }
+
+  @media (max-width: 680px) {
+    .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .page { min-height: auto; padding: 20px 16px; }
+  }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .top-bar, .nav-hub, .back-top { display: none !important; }
+    .page {
+      border: 2.5px solid #0284C7;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      height: 280mm;
+      min-height: 280mm;
+      max-width: 100%;
+      padding: 20px 26px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="top">
+  <a href="exercises.html" class="btn">← Back to All Units</a>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Print All 12 Worksheets (A4)</button>
+</div>
+
+<!-- ========== กล่องเมนูเลือกใบงาน 1–12 ========== -->
+<div class="nav-hub">
+  <h1>⏰ Unit 1: Daily Routine</h1>
+  <p>Select a worksheet box below to jump right to it • 12 Full A4 Worksheets (3 Activities Each)</p>
+  <div class="hub-grid">
+    <a href="#ws1" class="hub-box"><span class="hub-num">WS 1</span><span class="hub-ico">🌅</span><span class="hub-title">Morning Routine</span></a>
+    <a href="#ws2" class="hub-box"><span class="hub-num">WS 2</span><span class="hub-ico">🪥</span><span class="hub-title">Brush & Wash</span></a>
+    <a href="#ws3" class="hub-box"><span class="hub-num">WS 3</span><span class="hub-ico">🍳</span><span class="hub-title">Breakfast Time</span></a>
+    <a href="#ws4" class="hub-box"><span class="hub-num">WS 4</span><span class="hub-ico">🎒</span><span class="hub-title">Get Ready for School</span></a>
+    <a href="#ws5" class="hub-box"><span class="hub-num">WS 5</span><span class="hub-ico">🏫</span><span class="hub-title">At School Routine</span></a>
+    <a href="#ws6" class="hub-box"><span class="hub-num">WS 6</span><span class="hub-ico">📚</span><span class="hub-title">Afternoon Activities</span></a>
+    <a href="#ws7" class="hub-box"><span class="hub-num">WS 7</span><span class="hub-ico">🌙</span><span class="hub-title">Evening & Bedtime</span></a>
+    <a href="#ws8" class="hub-box"><span class="hub-num">WS 8</span><span class="hub-ico">⏰</span><span class="hub-title">What Time Is It?</span></a>
+    <a href="#ws9" class="hub-box"><span class="hub-num">WS 9</span><span class="hub-ico">🔤</span><span class="hub-title">Missing Letters</span></a>
+    <a href="#ws10" class="hub-box"><span class="hub-num">WS 10</span><span class="hub-ico">✅</span><span class="hub-title">True or False</span></a>
+    <a href="#ws11" class="hub-box"><span class="hub-num">WS 11</span><span class="hub-ico">📖</span><span class="hub-title">Reading Story</span></a>
+    <a href="#ws12" class="hub-box"><span class="hub-num">WS 12</span><span class="hub-ico">✏️</span><span class="hub-title">Draw My Day</span></a>
+  </div>
+</div>
+
+<!-- ========== WORKSHEET 1 ========== -->
+<div class="page" id="ws1">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 1 / 12</span>
+        <h2>🌅 Morning Routine</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Trace & Copy</span>
+      <div class="inst">Write each morning activity 2 times neatly.</div>
+      <div class="content grid2">
+        <div>1. wake up : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>2. get up : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>3. make the bed : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>4. wash face : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>5. comb hair : <span class="line"></span></div><div><span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Picture & Word</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. ⏰</span><span>( &nbsp;&nbsp; ) brush teeth</span></div>
+        <div class="match-row"><span>2. 🪥</span><span>( &nbsp;&nbsp; ) wake up</span></div>
+        <div class="match-row"><span>3. 🚿</span><span>( &nbsp;&nbsp; ) get dressed</span></div>
+        <div class="match-row"><span>4. 👕</span><span>( &nbsp;&nbsp; ) eat breakfast</span></div>
+        <div class="match-row"><span>5. 🍳</span><span>( &nbsp;&nbsp; ) take a shower</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Morning Word</span>
+      <div class="inst">Find and circle the morning routine in each line.</div>
+      <div class="content">
+        <p>1. <b>wake up</b> &nbsp;&nbsp;&nbsp;&nbsp; lion &nbsp;&nbsp;&nbsp;&nbsp; pencil &nbsp;&nbsp;&nbsp;&nbsp; blue</p>
+        <p>2. apple &nbsp;&nbsp;&nbsp;&nbsp; <b>wash face</b> &nbsp;&nbsp;&nbsp;&nbsp; chair &nbsp;&nbsp;&nbsp;&nbsp; cat</p>
+        <p>3. book &nbsp;&nbsp;&nbsp;&nbsp; fish &nbsp;&nbsp;&nbsp;&nbsp; <b>comb hair</b> &nbsp;&nbsp;&nbsp;&nbsp; bus</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 2 ========== -->
+<div class="page" id="ws2">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 2 / 12</span>
+        <h2>🪥 Brush & Wash</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write the correct word under each clue.</div>
+      <div class="word-bank"><span>toothbrush</span><span>soap</span><span>towel</span><span>water</span></div>
+      <div class="content">
+        <p>1. I brush my teeth with a <span class="line" style="min-width:160px;"></span>.</p>
+        <p>2. I wash my hands with <span class="line" style="min-width:160px;"></span>.</p>
+        <p>3. I dry my face with a <span class="line" style="min-width:160px;"></span>.</p>
+        <p>4. I rinse my mouth with <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Correct Action</span>
+      <div class="inst">Choose the best action for each body part.</div>
+      <div class="content grid2">
+        <div>1. teeth → ( brush / comb )</div><div>2. hair → ( brush / wash )</div>
+        <div>3. face → ( wash / read )</div><div>4. body → ( shower / sleep )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw Your Toothbrush</span>
+      <div class="inst">Draw and color your favorite toothbrush.</div>
+      <div class="draw-box">Draw here! 🪥✨</div>
+      <p style="text-align:center;">My toothbrush is <span class="line" style="min-width:180px;"></span> (color).</p>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 3 ========== -->
+<div class="page" id="ws3">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 3 / 12</span>
+        <h2>🍳 Breakfast Time</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Match Food & Emoji</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 🥚</span><span>( &nbsp;&nbsp; ) bread</span></div>
+        <div class="match-row"><span>2. 🥛</span><span>( &nbsp;&nbsp; ) juice</span></div>
+        <div class="match-row"><span>3. 🍞</span><span>( &nbsp;&nbsp; ) egg</span></div>
+        <div class="match-row"><span>4. 🥣</span><span>( &nbsp;&nbsp; ) milk</span></div>
+        <div class="match-row"><span>5. 🧃</span><span>( &nbsp;&nbsp; ) cereal</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Eat or Drink?</span>
+      <div class="inst">Circle <b>eat</b> or <b>drink</b> for each item.</div>
+      <div class="content grid2">
+        <div>1. milk → ( eat / drink )</div><div>2. egg → ( eat / drink )</div>
+        <div>3. bread → ( eat / drink )</div><div>4. juice → ( eat / drink )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="inst">Write what you like for breakfast.</div>
+      <div class="content">
+        <p>In the morning, I eat <span class="line" style="min-width:160px;"></span> and I drink <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 4 ========== -->
+<div class="page" id="ws4">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 4 / 12</span>
+        <h2>🎒 Get Ready for School</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Fill in the blanks with the correct word.</div>
+      <div class="word-bank"><span>dressed</span><span>shoes</span><span>bag</span><span>bus</span></div>
+      <div class="content">
+        <p>1. I get <span class="line" style="min-width:150px;"></span> in my uniform.</p>
+        <p>2. I put on my socks and <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. I pack my books in my <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. I go to school by <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Number the Order (1–4)</span>
+      <div class="inst">Put your morning steps in order from first (1) to last (4).</div>
+      <div class="content">
+        <p>( &nbsp;&nbsp; ) Say goodbye to mom and dad.</p>
+        <p>( &nbsp;&nbsp; ) Wake up and brush my teeth.</p>
+        <p>( &nbsp;&nbsp; ) Eat a yummy breakfast.</p>
+        <p>( &nbsp;&nbsp; ) Put on my shoes and go to school.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw Your School Bag</span>
+      <div class="draw-box" style="height:175px;">Draw your backpack here! 🎒</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 5 ========== -->
+<div class="page" id="ws5">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 5 / 12</span>
+        <h2>🏫 At School Routine</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Circle the Correct Verb</span>
+      <div class="inst">Choose the right school activity.</div>
+      <div class="content">
+        <p>1. I ( <b>read</b> / <b>sleep</b> ) a book in the library.</p>
+        <p>2. I ( <b>write</b> / <b>shower</b> ) with a pencil.</p>
+        <p>3. I ( <b>eat lunch</b> / <b>wake up</b> ) at 12:00 p.m.</p>
+        <p>4. I ( <b>play</b> / <b>comb</b> ) with my friends at break time.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer Yes or No</span>
+      <div class="inst">Read and circle <b>Yes</b> or <b>No</b>.</div>
+      <div class="content grid2">
+        <div>1. Do you study English? ( Yes / No )</div>
+        <div>2. Do you sleep in class? ( Yes / No )</div>
+        <div>3. Do you listen to your teacher? ( Yes / No )</div>
+        <div>4. Do you brush teeth on the slide? ( Yes / No )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: My Favorite School Activity</span>
+      <div class="content">
+        <p>At school, I like to <span class="line" style="min-width:220px;"></span>.</p>
+        <p>My favorite subject is <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 6 ========== -->
+<div class="page" id="ws6">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 6 / 12</span>
+        <h2>📚 Afternoon Activities</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Match the Phrase</span>
+      <div class="inst">Write the correct letter (A–E) inside the brackets.</div>
+      <div class="content">
+        <p>1. do ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; A. a bike</p>
+        <p>2. ride ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; B. soccer</p>
+        <p>3. play ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; C. homework</p>
+        <p>4. water ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; D. the room</p>
+        <p>5. clean ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; E. the plants</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check What You Do After School</span>
+      <div class="inst">Put a ✓ in front of the things you do.</div>
+      <div class="content grid2">
+        <div>☐ go home</div><div>☐ do homework</div>
+        <div>☐ ride a bike</div><div>☐ play sports</div>
+        <div>☐ help mom and dad</div><div>☐ take a nap</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Write a Sentence</span>
+      <div class="content">
+        <p>After school, I <span class="line" style="min-width:250px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 7 ========== -->
+<div class="page" id="ws7">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 7 / 12</span>
+        <h2>🌙 Evening & Bedtime</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write the correct evening activity.</div>
+      <div class="word-bank"><span>dinner</span><span>TV</span><span>pajamas</span><span>bed</span></div>
+      <div class="content">
+        <p>1. I eat <span class="line" style="min-width:150px;"></span> with my family.</p>
+        <p>2. I watch <span class="line" style="min-width:150px;"></span> in the living room.</p>
+        <p>3. I put on my <span class="line" style="min-width:150px;"></span> before sleep.</p>
+        <p>4. I go to <span class="line" style="min-width:150px;"></span> at 9:00 p.m.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Morning or Night?</span>
+      <div class="inst">Circle <b>Morning</b> or <b>Night</b>.</div>
+      <div class="content grid2">
+        <div>1. 🌅 wake up → ( Morning / Night )</div>
+        <div>2. 🌙 go to sleep → ( Morning / Night )</div>
+        <div>3. 🍳 eat breakfast → ( Morning / Night )</div>
+        <div>4. 🌌 see the moon → ( Morning / Night )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>Before I sleep, I say "<span class="line" style="min-width:160px;"></span>!" to my family.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 8 ========== -->
+<div class="page" id="ws8">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 8 / 12</span>
+        <h2>⏰ What Time Is It?</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Match the Time</span>
+      <div class="inst">Write the correct number (1–4) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 6:00 a.m.</span><span>( &nbsp;&nbsp; ) I go to bed.</span></div>
+        <div class="match-row"><span>2. 8:00 a.m.</span><span>( &nbsp;&nbsp; ) I wake up.</span></div>
+        <div class="match-row"><span>3. 12:00 p.m.</span><span>( &nbsp;&nbsp; ) I go to school.</span></div>
+        <div class="match-row"><span>4. 9:00 p.m.</span><span>( &nbsp;&nbsp; ) I eat lunch.</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write Your Own Time</span>
+      <div class="inst">Fill in the time for your daily routine.</div>
+      <div class="content">
+        <p>1. I wake up at <span class="line" style="min-width:120px;"></span>.</p>
+        <p>2. I go to school at <span class="line" style="min-width:120px;"></span>.</p>
+        <p>3. I go home at <span class="line" style="min-width:120px;"></span>.</p>
+        <p>4. I go to bed at <span class="line" style="min-width:120px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Answer the Question</span>
+      <div class="content">
+        <p>What time do you eat dinner? → I eat dinner at <span class="line" style="min-width:140px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 9 ========== -->
+<div class="page" id="ws9">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 9 / 12</span>
+        <h2>🔤 Missing Letters & Spelling</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Fill in the Missing Letter</span>
+      <div class="inst">Complete each daily routine word.</div>
+      <div class="content grid2">
+        <div>1. W _ K E &nbsp; U P</div><div>2. B R _ S H</div>
+        <div>3. W _ S H</div><div>4. R _ A D</div>
+        <div>5. P L _ Y</div><div>6. S L _ _ P</div>
+        <div>7. S C H _ _ L</div><div>8. D _ N N E R</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Unscramble the Words</span>
+      <div class="inst">Put the letters in the correct order.</div>
+      <div class="content grid2">
+        <div>1. E - T - A → <span class="line"></span></div>
+        <div>2. A - W - K - E → <span class="line"></span></div>
+        <div>3. E - L - E - S - P → <span class="line"></span></div>
+        <div>4. D - A - E - R → <span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Correct Spelling</span>
+      <div class="content">
+        <p>1. ( <b>shower</b> / <b>shover</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 2. ( <b>homwork</b> / <b>homework</b> )</p>
+        <p>3. ( <b>breakfast</b> / <b>brekfast</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 4. ( <b>mornng</b> / <b>morning</b> )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 10 ========== -->
+<div class="page" id="ws10">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 10 / 12</span>
+        <h2>✅ True or False</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read & Decide</span>
+      <div class="inst">Write <b>T</b> (True) or <b>F</b> (False).</div>
+      <div class="content">
+        <p>1. ( ____ ) I eat breakfast in the morning.</p>
+        <p>2. ( ____ ) I go to school at midnight.</p>
+        <p>3. ( ____ ) I brush my teeth to keep them clean.</p>
+        <p>4. ( ____ ) I wear pajamas to go to school.</p>
+        <p>5. ( ____ ) I do my homework after school.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Fix the Silly Sentence</span>
+      <div class="inst">Write the correct word.</div>
+      <div class="content">
+        <p>1. I brush my <b>shoes</b> in the morning. → <span class="line" style="min-width:150px;"></span></p>
+        <p>2. I read a <b>banana</b> at school. → <span class="line" style="min-width:150px;"></span></p>
+        <p>3. I sleep in the <b>bus</b> at night. → <span class="line" style="min-width:150px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check the True Sentence</span>
+      <div class="content">
+        <p>☐ Good habits make us healthy. &nbsp;&nbsp;&nbsp;&nbsp; ☐ Sleeping in class is good.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 11 ========== -->
+<div class="page" id="ws11">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 11 / 12</span>
+        <h2>📖 Reading Story</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read the Short Story</span>
+      <div class="story-box">
+        Hello! My name is Anna. Every day, I <b>wake up</b> at 6:30 a.m.
+        First, I brush my teeth and wash my face. Next, I eat eggs and toast for <b>breakfast</b>.
+        I go to school at 7:30 a.m. At school, I study English and play with my friends.
+        In the evening, I eat dinner and do my homework. I <b>go to bed</b> at 9:00 p.m.
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="inst">Write short answers from the story.</div>
+      <div class="content">
+        <p>1. What time does Anna wake up? → At <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. What does she eat for breakfast? → <span class="line" style="min-width:160px;"></span>.</p>
+        <p>3. What time does she go to school? → At <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. What time does she go to bed? → At <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: True or False</span>
+      <div class="inst">Circle <b>True</b> or <b>False</b>.</div>
+      <div class="content">
+        <p>1. Anna plays with her friends at school. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+        <p>2. Anna wakes up at 9:00 p.m. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 12 ========== -->
+<div class="page" id="ws12">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 12 / 12</span>
+        <h2>✏️ Draw My Day</h2>
+        <p>Unit 1: Daily Routine • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Draw Your Favorite Time of Day</span>
+      <div class="inst">Draw and color your favorite daily routine below!</div>
+      <div class="draw-box" style="height:260px;">Draw your favorite routine here! 🎨</div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write About Your Day</span>
+      <div class="inst">Complete the sentences about your daily routine.</div>
+      <div class="content">
+        <p>1. In the morning, I <span class="line" style="min-width:220px;"></span>.</p>
+        <p>2. At school, I <span class="line" style="min-width:240px;"></span>.</p>
+        <p>3. In the afternoon, I <span class="line" style="min-width:200px;"></span>.</p>
+        <p>4. At night, I <span class="line" style="min-width:240px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check Yourself!</span>
+      <div class="inst">How much do you love this unit? Color the stars!</div>
+      <div class="content" style="text-align:center; font-size:2rem; letter-spacing:10px;">
+        ☆ ☆ ☆ ☆ ☆
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 1</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+</body>
+</html>

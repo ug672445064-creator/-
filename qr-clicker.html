@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Clicker Cards • การ์ดหมุน 4 ด้าน A/B/C/D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Fredoka', 'Mali', sans-serif; }
+    body { margin: 0; padding: 24px; background: #F5F3FF; color: #1E293B; }
+    .controls {
+      max-width: 900px; margin: 0 auto 20px; background: #fff;
+      border: 3px solid #C4B5FD; border-bottom: 6px solid #7C3AED;
+      border-radius: 20px; padding: 18px;
+    }
+    input, button { padding: 10px 14px; border-radius: 12px; border: 2px solid #CBD5E1; font-size: 1rem; font-weight: 700; }
+    button { background: #7C3AED; color: #fff; border: none; box-shadow: 0 4px 0 #5B21B6; cursor: pointer; }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+      max-width: 900px; margin: 0 auto;
+    }
+    .qr-card {
+      background: #fff; border: 3px dashed #64748B; border-radius: 16px;
+      padding: 18px; text-align: center; position: relative; aspect-ratio: 1 / 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      page-break-inside: avoid;
+    }
+    .opt { position: absolute; font-size: 1.5rem; font-weight: 700; color: #0F172A; }
+    .opt.top { top: 8px; left: 50%; transform: translateX(-50%); }
+    .opt.right { right: 12px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+    .opt.bottom { bottom: 8px; left: 50%; transform: translateX(-50%) rotate(180deg); }
+    .opt.left { left: 12px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+    .qr-card img { width: 170px; height: 170px; image-rendering: pixelated; }
+    .stu-num { font-size: 1.1rem; color: #6D28D9; margin-top: 8px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls { display: none; }
+      .grid { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="controls">
+  <a href="index.html" style="text-decoration:none;color:#6D28D9;">⬅ กลับหน้าหลัก</a>
+  <h2 style="margin:6px 0 12px;color:#5B21B6;">📱 สร้างการ์ด QR หมุน 4 ด้าน (A / B / C / D)</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+    <label>จำนวนนักเรียน (คน): <input id="count" type="number" value="10" min="1" max="50" style="width:90px;"></label>
+    <label>ห้อง: <input id="room" value="P3/1" style="width:100px;"></label>
+    <button onclick="generate()">⚡ สร้างการ์ด</button>
+    <button onclick="window.print()" style="background:#16A34A;box-shadow:0 4px 0 #15803D;">🖨️ พิมพ์ A4</button>
+  </div>
+  <p style="font-size:.85rem;color:#475569;margin:10px 0 0;">วิธีใช้: ตัดตามรอยประแจกเด็กคนละ 1 ใบ เมื่อตอบคำถามให้เด็กหมุนเอาตัวอักษรที่เลือก (A, B, C หรือ D) ไว้ด้านบนครับ</p>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+  function generate() {
+    const n = Math.min(50, Math.max(1, parseInt(document.getElementById('count').value) || 10));
+    const room = document.getElementById('room').value.trim() || 'CLASS';
+    const grid = document.getElementById('grid');
+    let html = '';
+    for (let i = 1; i <= n; i++) {
+      const code = encodeURIComponent(`${room}-NO${i}`);
+      const url = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${code}`;
+      html += `
+        <div class="qr-card">
+          <div class="opt top">A</div>
+          <div class="opt right">B</div>
+          <div class="opt bottom">C</div>
+          <div class="opt left">D</div>
+          <img src="${url}" alt="QR ${i}">
+          <div class="stu-num">${room} • เลขที่ ${i}</div>
+        </div>
+      `;
+    }
+    grid.innerHTML = html;
+  }
+  generate();
+</script>
+</body>
+</html>

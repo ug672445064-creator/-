@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listen & Pick Quiz - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FEFCE8,#E0F2FE);min-height:100vh;padding:20px;color:#1E293B}
+.wrap{max-width:780px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#854D0E;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #FDE047;box-shadow:0 4px 0 #EAB308;cursor:pointer;font-family:'Mali',sans-serif}
+header{background:linear-gradient(135deg,#FACC15,#EA580C);color:#FFF;padding:22px;border-radius:30px;text-align:center;margin-bottom:18px;border-bottom:8px solid #C2410C}
+header h1{font-family:'Fredoka','Mali',sans-serif;font-size:2rem}
+.card{background:#FFF;border:3.5px solid #FDE047;border-bottom:9px solid #CA8A04;border-radius:30px;padding:26px;text-align:center}
+.btn-listen{background:#0284C7;color:#FFF;border:none;padding:16px 36px;border-radius:50px;font-family:'Fredoka','Mali',sans-serif;font-size:1.3rem;font-weight:700;cursor:pointer;box-shadow:0 6px 0 #0369A1;margin:10px 0 20px;transition:.15s}
+.btn-listen:hover{transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.opt{background:#F8FAFC;border:3px solid #BAE6FD;border-bottom:6px solid #38BDF8;border-radius:22px;padding:18px 10px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.opt:hover{background:#E0F2FE;transform:translateY(-3px)}
+.opt.right{background:#DCFCE7;border-color:#22C55E;border-bottom-color:#15803D}
+.opt.wrong{background:#FEE2E2;border-color:#EF4444;border-bottom-color:#B91C1C}
+.opt-ico{font-size:3.2rem}
+.opt-txt{font-family:'Fredoka',sans-serif;font-size:1.15rem;font-weight:700;color:#0F172A}
+#msg{margin-top:16px;font-size:1.15rem;font-weight:700;min-height:28px}
+.btn-next{margin-top:12px;background:#16A34A;color:#FFF;border:none;padding:11px 28px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 4px 0 #15803D;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <div class="btn-pill" id="score-box">⭐ คะแนน: 0</div>
+  </div>
+  <header>
+    <h1>🎧 Listen & Pick • เกมฟังเสียงทายภาพ</h1>
+    <p>กดปุ่มฟังเสียง แล้วเลือกรูปให้ตรงกับคำที่ได้ยิน (คลังโจทย์ 36 คำ)</p>
+  </header>
+  <div class="card">
+    <div id="cat" style="font-size:.9rem;font-weight:700;color:#EA580C"></div>
+    <button class="btn-listen" onclick="speakAns()">🔊 กดฟังเสียงคำศัพท์</button>
+    <div class="grid" id="opts"></div>
+    <div id="msg"></div>
+    <button class="btn-next" id="btn-next" onclick="nextQ()">➡️ ข้อถัดไป</button>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  ['🐶','Dog','สัตว์'],['🐱','Cat','สัตว์'],['🐰','Rabbit','สัตว์'],['🦁','Lion','สัตว์'],['🐘','Elephant','สัตว์'],['🐟','Fish','สัตว์'],
+  ['🍎','Apple','ผลไม้'],['🍌','Banana','ผลไม้'],['🍊','Orange','ผลไม้'],['🍉','Watermelon','ผลไม้'],['🍓','Strawberry','ผลไม้'],['🥭','Mango','ผลไม้'],
+  ['🔴','Red','สี'],['🔵','Blue','สี'],['🟢','Green','สี'],['🟡','Yellow','สี'],['🩷','Pink','สี'],['🟣','Purple','สี'],
+  ['1️⃣','One','ตัวเลข'],['2️⃣','Two','ตัวเลข'],['3️⃣','Three','ตัวเลข'],['5️⃣','Five','ตัวเลข'],['🔟','Ten','ตัวเลข'],
+  ['🍔','Burger','อาหาร'],['🍕','Pizza','อาหาร'],['🍜','Noodles','อาหาร'],['🥛','Milk','อาหาร'],['🍞','Bread','อาหาร'],
+  ['☀️','Sunny','อากาศ'],['🌧️','Rainy','อากาศ'],['🌬️','Windy','อากาศ'],
+  ['📚','Book','โรงเรียน'],['✏️','Pencil','โรงเรียน'],['🎒','Bag','โรงเรียน'],
+  ['⭕','Circle','รูปทรง'],['⭐','Star','รูปทรง']
+];
+
+let score = 0, cur = null, locked = false;
+function say(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.88;speechSynthesis.speak(u);}}
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+
+function nextQ(){
+  locked = false;
+  document.getElementById('msg').textContent = '';
+  document.getElementById('btn-next').style.display = 'none';
+  const pool = shuffle(ITEMS);
+  cur = pool[0];
+  const choices = shuffle([cur, pool[1], pool[2], pool[3]]);
+  document.getElementById('cat').textContent = `หมวด: ${cur[2]}`;
+  document.getElementById('opts').innerHTML = choices.map((c,i)=>`
+    <button class="opt" id="o-${i}" onclick="pick(${i},'${c[1]}')">
+      <span class="opt-ico">${c[0]}</span>
+      <span class="opt-txt">${c[1]}</span>
+    </button>`).join('');
+  speakAns();
+}
+function speakAns(){ if(cur) say(cur[1]); }
+function pick(i, val){
+  if(locked) return;
+  locked = true;
+  const btn = document.getElementById('o-'+i);
+  if(val === cur[1]){
+    btn.classList.add('right');
+    score++;
+    const st = Number(localStorage.getItem('ewk_stars')||0) + 1;
+    localStorage.setItem('ewk_stars', st);
+    document.getElementById('score-box').textContent = `⭐ คะแนน: ${score}`;
+    document.getElementById('msg').style.color = '#15803D';
+    document.getElementById('msg').textContent = `🎉 ถูกต้อง! "${cur[1]}" (+1⭐)`;
+    say('Great job! ' + cur[1]);
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById('msg').style.color = '#B91C1C';
+    document.getElementById('msg').textContent = `❌ ยังไม่ใช่นะครับ คำตอบคือ "${cur[1]}"`;
+    say('Try again. The answer is ' + cur[1]);
+  }
+  document.getElementById('btn-next').style.display = 'inline-block';
+}
+nextQ();
+</script>
+</body>
+</html>

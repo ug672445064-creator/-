@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1: Daily Routine (36 Words) - Teacher Ilham Walaeh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Mali', sans-serif;
+            background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 100%);
+            color: #1E293B;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .eng { font-family: 'Fredoka', sans-serif; }
+        .container { max-width: 1040px; margin: 0 auto; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 3px solid #7DD3FC;
+            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.1);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-back {
+            text-decoration: none;
+            background: #0284C7;
+            color: #FFF;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #0369A1;
+        }
+        .btn-back:hover { transform: translateY(-2px); background: #0369A1; }
+        .btn-back:active { transform: translateY(2px); box-shadow: none; }
+
+        .teacher-tag {
+            background: #FEF08A;
+            color: #854D0E;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 2px dashed #FACC15;
+        }
+
+        .lesson-header { text-align: center; margin-bottom: 25px; }
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: #0284C7;
+            text-shadow: 2px 2px 0 #BAE6FD;
+            margin-bottom: 6px;
+        }
+        .lesson-header p { color: #475569; font-size: 1.1rem; font-weight: 600; }
+
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .btn-game-link {
+            display: inline-block;
+            background: #FACC15;
+            color: #713F12;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.08rem;
+            box-shadow: 0 5px 0 #CA8A04;
+            transition: 0.2s;
+        }
+        .btn-game-link:hover { transform: translateY(-3px); background: #FDE047; }
+        .btn-game-link:active { transform: translateY(2px); box-shadow: none; }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 900px) { .vocab-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 580px) { .vocab-grid { grid-template-columns: 1fr; } }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 24px 18px;
+            text-align: center;
+            border: 3px solid #BAE6FD;
+            border-bottom: 7px solid #7DD3FC;
+            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.08);
+            transition: 0.25s;
+            position: relative;
+        }
+        .card:hover { transform: translateY(-6px); }
+        .word-num {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            background: #E0F2FE;
+            color: #0369A1;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .emoji {
+            font-size: 4.3rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .card:hover .emoji { transform: scale(1.15) rotate(-5deg); }
+        .word { font-size: 1.65rem; color: #0369A1; font-weight: 700; }
+        .read { color: #64748B; font-size: 0.95rem; margin-bottom: 4px; }
+        .meaning { font-size: 1.18rem; font-weight: 700; color: #1E293B; margin-bottom: 12px; }
+        .sentence {
+            background: #E0F2FE;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            color: #0369A1;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .btn-group { display: flex; justify-content: center; gap: 8px; }
+        .btn-sound {
+            background: #FACC15;
+            color: #713F12;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #CA8A04;
+            transition: 0.15s;
+        }
+        .btn-sound.sentence-btn {
+            background: #38BDF8;
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 #0284C7;
+        }
+        .btn-sound:active { transform: translateY(3px); box-shadow: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="btn-back">⬅️ กลับหน้าหลัก</a>
+            <span class="teacher-tag">👩‍🏫 Teacher Ilham Walaeh</span>
+        </div>
+
+        <div class="lesson-header">
+            <h1 class="eng">⏰ Unit 1: Daily Routine</h1>
+            <p>กิจวัตรประจำวันของฉัน — การ์ดคำศัพท์จัดเต็ม 36 คำ พร้อมเสียงอ่านและเกมทบทวน 12 โหมด!</p>
+        </div>
+
+        <div class="action-bar">
+            <a href="routine-game.html" class="btn-game-link">
+                🎮 เล่นเกม Daily Routine (12 เกมสลับแนวสุดสนุก เล่นได้ทั้งหมดเลยจ้า!)
+            </a>
+        </div>
+
+        <div class="vocab-grid" id="vocabList"></div>
+    </div>
+
+    <script>
+        const vocabData = [
+            { emoji: "⏰", word: "Wake up", read: "(เวค อัพ)", meaning: "ตื่นนอน", sentence: "I wake up early every morning." },
+            { emoji: "🛏️", word: "Make the bed", read: "(เมค เดอะ เบด)", meaning: "เก็บที่นอน", sentence: "I make the bed after waking up." },
+            { emoji: "🪥", word: "Brush my teeth", read: "(บรัช มาย ทีธ)", meaning: "แปรงฟัน", sentence: "I brush my teeth twice a day." },
+            { emoji: "🧼", word: "Wash my face", read: "(วอช มาย เฟซ)", meaning: "ล้างหน้า", sentence: "I wash my face with clean water." },
+            { emoji: "💧", word: "Make wudu", read: "(เมค วู-ดู)", meaning: "อาบน้ำละหมาด", sentence: "I make wudu before praying." },
+            { emoji: "🕌", word: "Pray Fajr", read: "(เพรย์ ฟัจร์)", meaning: "ละหมาดซุบฮิ (ยามเช้า)", sentence: "I pray Fajr in the early morning." },
+            { emoji: "📖", word: "Read the Quran", read: "(รีด เดอะ กุร-อาน)", meaning: "อ่านอัลกุรอาน", sentence: "I read the Quran after Fajr prayer." },
+            { emoji: "🤲", word: "Make dua", read: "(เมค ดุ-อา)", meaning: "ขอดุอาอ์ / วิงวอน", sentence: "I make dua for my beloved family." },
+            { emoji: "🚿", word: "Take a shower", read: "(เทค อะ ชาว-เออะ)", meaning: "อาบน้ำ", sentence: "I take a shower before school." },
+            { emoji: "👕", word: "Get dressed", read: "(เก็ท เดรสท)", meaning: "แต่งตัว", sentence: "I get dressed in my clean clothes." },
+            { emoji: "💇", word: "Comb my hair", read: "(โคม มาย แฮร์)", meaning: "หวีผม", sentence: "I comb my hair neatly every day." },
+            { emoji: "🍳", word: "Eat breakfast", read: "(อีท เบรค-เฟิสท)", meaning: "กินอาหารเช้า", sentence: "I say Bismillah before eating breakfast." },
+            { emoji: "🎒", word: "Pack my bag", read: "(แพค มาย แบก)", meaning: "จัดกระเป๋านักเรียน", sentence: "I pack my school bag carefully." },
+            { emoji: "👋", word: "Say Salam", read: "(เซย์ สะ-ลาม)", meaning: "กล่าวสลาม", sentence: "I say Assalamu Alaikum to my parents." },
+            { emoji: "🚌", word: "Go to school", read: "(โก ทู สคูล)", meaning: "ไปโรงเรียน", sentence: "I go to school with a happy smile." },
+            { emoji: "📚", word: "Study", read: "(สตัด-ดี)", meaning: "เรียนหนังสือ", sentence: "We study English in the classroom." },
+            { emoji: "🍱", word: "Have lunch", read: "(แฮฟ ลันช)", meaning: "กินอาหารกลางวัน", sentence: "I have halal lunch at twelve o'clock." },
+            { emoji: "🕌", word: "Pray Dhuhr", read: "(เพรย์ ซุฮ์ร)", meaning: "ละหมาดซุฮฺริ (ตอนเที่ยง)", sentence: "We pray Dhuhr together at school." },
+            { emoji: "🏡", word: "Go home", read: "(โก โฮม)", meaning: "กลับบ้าน", sentence: "I go home after finishing classes." },
+            { emoji: "🕌", word: "Pray Asr", read: "(เพรย์ อัศร์)", meaning: "ละหมาดอัศริ (ตอนบ่าย)", sentence: "I pray Asr in the afternoon." },
+            { emoji: "⚽", word: "Play sports", read: "(เพลย์ สพอร์ทส)", meaning: "เล่นกีฬา", sentence: "I play football with my friends." },
+            { emoji: "🧹", word: "Clean the room", read: "(คลีน เดอะ รูม)", meaning: "ทำความสะอาดห้อง", sentence: "I help my mother clean the room." },
+            { emoji: "🌱", word: "Water the plants", read: "(วอ-เทอะ เดอะ แพลนทส)", meaning: "รดน้ำต้นไม้", sentence: "I water the green plants in the garden." },
+            { emoji: "💝", word: "Give charity", read: "(กิฟ แช-ริ-ที)", meaning: "บริจาคทาน / ซอดาเกาะฮ์", sentence: "I love to give charity to the poor." },
+            { emoji: "🌅", word: "Pray Maghrib", read: "(เพรย์ มัฆ-ริบ)", meaning: "ละหมาดมัฆริบ (ยามพลบค่ำ)", sentence: "My family prays Maghrib at sunset." },
+            { emoji: "🕌", word: "Go to the mosque", read: "(โก ทู เดอะ มอสค)", meaning: "ไปมัสยิด", sentence: "I go to the mosque with my father." },
+            { emoji: "🍽️", word: "Have dinner", read: "(แฮฟ ดิน-เนอะ)", meaning: "กินอาหารเย็น", sentence: "We have dinner together at home." },
+            { emoji: "📝", word: "Do homework", read: "(ดู โฮม-เวิร์ค)", meaning: "ทำการบ้าน", sentence: "I do my homework every evening." },
+            { emoji: "🌙", word: "Pray Isha", read: "(เพรย์ อิ-ชาอ์)", meaning: "ละหมาดอิชาอ์ (ตอนกลางคืน)", sentence: "I pray Isha at night before resting." },
+            { emoji: "📺", word: "Watch TV", read: "(ว็อทช ทีวี)", meaning: "ดูทีวี", sentence: "I watch cartoons for a short time." },
+            { emoji: "📕", word: "Read a book", read: "(รีด อะ บุค)", meaning: "อ่านหนังสือ", sentence: "I read a good storybook every night." },
+            { emoji: "🥛", word: "Drink milk", read: "(ดริงค มิลค)", meaning: "ดื่มนม", sentence: "I drink warm milk to stay strong." },
+            { emoji: "🤲", word: "Say Alhamdulillah", read: "(เซย์ อัล-ฮัม-ดุ-ลิล-ละฮ์)", meaning: "กล่าวขอบคุณอัลลอฮ์", sentence: "I say Alhamdulillah for every blessing." },
+            { emoji: "🌜", word: "Fast in Ramadan", read: "(ฟาสท อิน รอ-มะ-ฎอน)", meaning: "ถือศีลอดในเดือนรอมฎอน", sentence: "Muslims fast in Ramadan with patience." },
+            { emoji: "🌴", word: "Break the fast", read: "(เบรค เดอะ ฟาสท)", meaning: "ละศีลอด (อิฟฏอร)", sentence: "We break the fast with sweet dates." },
+            { emoji: "😴", word: "Go to bed", read: "(โก ทู เบด)", meaning: "เข้านอน", sentence: "I recite dua and go to bed early." }
+        ];
+
+        const container = document.getElementById('vocabList');
+        vocabData.forEach((item, index) => {
+            container.innerHTML += `
+                <div class="card">
+                    <span class="word-num">#${index + 1}</span>
+                    <span class="emoji">${item.emoji}</span>
+                    <div class="word eng">${item.word}</div>
+                    <div class="read">${item.read}</div>
+                    <div class="meaning">${item.meaning}</div>
+                    <div class="sentence eng">"${item.sentence}"</div>
+                    <div class="btn-group">
+                        <button class="btn-sound" onclick="speak('${item.word}')">🔊 คำศัพท์</button>
+                        <button class="btn-sound sentence-btn" onclick="speak('${item.sentence}')">🗣️ ประโยค</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US';
+            msg.rate = 0.85;
+            window.speechSynthesis.speak(msg);
+        }
+    </script>
+</body>
+</html>

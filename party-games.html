@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom Arena • 4 เกมใหม่หน้าห้อง</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Fredoka', 'Mali', sans-serif; }
+    body { margin: 0; padding: 20px; background: #FFF7ED; color: #1E293B; text-align: center; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 20px; }
+    .tab {
+      padding: 10px 18px; border-radius: 50px; border: 3px solid #FDBA74;
+      background: #fff; color: #C2410C; font-weight: 700; cursor: pointer; font-size: .95rem;
+    }
+    .tab.active { background: #EA580C; color: #fff; border-color: #C2410C; }
+    .panel {
+      display: none; background: #fff; border: 3px solid #FDBA74; border-bottom: 7px solid #EA580C;
+      border-radius: 26px; padding: 28px; min-height: 360px;
+    }
+    .panel.active { display: block; }
+    .big-word { font-size: 3.4rem; color: #C2410C; margin: 18px 0; letter-spacing: 1px; }
+    .btn {
+      padding: 12px 24px; border-radius: 16px; border: none; font-size: 1.1rem; font-weight: 700;
+      color: #fff; background: #EA580C; box-shadow: 0 5px 0 #C2410C; cursor: pointer; margin: 6px;
+    }
+    .btn.blue { background: #0284C7; box-shadow: 0 5px 0 #0369A1; }
+    .btn.green { background: #16A34A; box-shadow: 0 5px 0 #15803D; }
+    /* ชักเย่อ */
+    .rope-track {
+      width: 100%; height: 24px; background: #E2E8F0; border-radius: 50px;
+      position: relative; margin: 28px 0; overflow: hidden;
+    }
+    .rope-marker {
+      width: 36px; height: 36px; background: #E11D48; border: 4px solid #fff;
+      border-radius: 50%; position: absolute; top: -6px; left: 50%;
+      transform: translateX(-50%); transition: left .25s ease;
+    }
+    /* จับผิดคำ */
+    .odd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+    .odd-card {
+      padding: 24px; border-radius: 18px; border: 3px solid #CBD5E1; font-size: 1.8rem;
+      background: #F8FAFC; cursor: pointer; transition: transform .15s;
+    }
+    .odd-card:hover { transform: scale(1.03); border-color: #EA580C; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html" style="text-decoration:none;color:#C2410C;font-weight:700;">⬅ กลับหน้าหลัก</a>
+  <h1 style="margin:6px 0;color:#C2410C;">🎮 Classroom Arena • 4 เกมใหม่หน้าห้อง</h1>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('g1', this)">🎭 1. ใบ้คำหน้าห้อง</button>
+    <button class="tab" onclick="openTab('g2', this)">🚂 2. รถไฟคำศัพท์</button>
+    <button class="tab" onclick="openTab('g3', this)">⚖️ 3. ชักเย่อ 2 ทีม</button>
+    <button class="tab" onclick="openTab('g4', this)">🕵️ 4. จับผิดคำไม่เข้าพวก</button>
+  </div>
+
+  <!-- เกม 1: ใบ้คำ -->
+  <div id="g1" class="panel active">
+    <h2>🎭 เกมใบ้คำ / แสดงท่าทาง (Charades)</h2>
+    <p>ให้ตัวแทน 1 คนหันหลังให้จอ เพื่อนทั้งห้องทำท่าทางใบ้คำนี้!</p>
+    <div id="charadeWord" class="big-word">ELEPHANT 🐘</div>
+    <div style="font-size:1.5rem;margin-bottom:14px;">เวลา: <span id="timer">30</span> วิ | คะแนน: <span id="cScore">0</span></div>
+    <button class="btn green" onclick="nextCharade(true)">✅ ทายถูก (+1)</button>
+    <button class="btn" onclick="nextCharade(false)">⏭ ข้ามคำ</button>
+    <button class="btn blue" onclick="startTimer()">⏱️ เริ่มจับเวลา 30 วิ</button>
+  </div>
+
+  <!-- เกม 2: รถไฟคำศัพท์ -->
+  <div id="g2" class="panel">
+    <h2>🚂 เกมต่อขบวนรถไฟคำศัพท์ (Word Chain)</h2>
+    <p>ต่อคำศัพท์ที่ขึ้นต้นด้วย <b>ตัวอักษรสุดท้าย</b> ของคำก่อนหน้า!</p>
+    <div id="chainList" style="font-size:1.5rem;margin:18px 0;color:#0369A1;line-height:1.8;">🍎 apple</div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+      <input id="chainInput" placeholder="พิมพ์คำถัดไป..." style="padding:12px 16px;border-radius:14px;border:3px solid #7DD3FC;font-size:1.2rem;">
+      <button class="btn blue" onclick="addChain()">ต่อขบวน!</button>
+      <button class="btn" onclick="resetChain()">เริ่มใหม่</button>
+    </div>
+    <div id="chainMsg" style="margin-top:12px;font-weight:700;color:#E11D48;"></div>
+  </div>
+
+  <!-- เกม 3: ชักเย่อ -->
+  <div id="g3" class="panel">
+    <h2>⚖️ เกมชักเย่อ 2 ทีม (Tug-of-War)</h2>
+    <div id="tugQ" class="big-word" style="font-size:2.4rem;">"A cat has 4 legs." (True?)</div>
+    <div class="rope-track"><div id="marker" class="rope-marker"></div></div>
+    <button class="btn blue" onclick="pull(-15)">⬅ ทีมฟ้าดึง</button>
+    <button class="btn" onclick="pull(15)">ทีมส้มดึง ➡</button>
+    <div id="tugStatus" style="margin-top:12px;font-size:1.2rem;font-weight:700;"></div>
+  </div>
+
+  <!-- เกม 4: จับผิดคำ -->
+  <div id="g4" class="panel">
+    <h2>🕵️ เกมจับผิดคำศัพท์ (Find the Impostor)</h2>
+    <p>คลิกคำที่ <b>ไม่เข้าพวก</b> ที่สุด!</p>
+    <div class="odd-grid" id="oddGrid"></div>
+    <div id="oddMsg" style="font-size:1.3rem;font-weight:700;margin:10px 0;"></div>
+    <button class="btn blue" onclick="nextOdd()">ข้อถัดไป ➜</button>
+  </div>
+</div>
+
+<script>
+  function openTab(id, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // เกม 1
+  const charades = ['ELEPHANT 🐘','SWIMMING 🏊','BANANA 🍌','ROBOT 🤖','AIRPLANE ✈️','SLEEPING 😴','JUMPING 🦘','MONKEY 🐒','PIZZA 🍕','DOCTOR 👩‍⚕️'];
+  let cIdx = 0, cScore = 0, tInt;
+  function nextCharade(win) {
+    if (win) cScore++;
+    cIdx = (cIdx + 1) % charades.length;
+    document.getElementById('charadeWord').textContent = charades[cIdx];
+    document.getElementById('cScore').textContent = cScore;
+  }
+  function startTimer() {
+    clearInterval(tInt);
+    let t = 30;
+    document.getElementById('timer').textContent = t;
+    tInt = setInterval(() => {
+      t--;
+      document.getElementById('timer').textContent = t;
+      if (t <= 0) { clearInterval(tInt); alert('หมดเวลา! ⏰'); }
+    }, 1000);
+  }
+
+  // เกม 2
+  let chain = ['apple'];
+  function addChain() {
+    const inp = document.getElementById('chainInput');
+    const w = inp.value.trim().toLowerCase();
+    const lastChar = chain[chain.length - 1].slice(-1);
+    const msg = document.getElementById('chainMsg');
+    if (!w) return;
+    if (w[0] !== lastChar) {
+      msg.textContent = `❌ ต้องขึ้นต้นด้วยตัว "${lastChar.toUpperCase()}" นะครับ!`;
+      return;
+    }
+    if (chain.includes(w)) {
+      msg.textContent = '❌ คำนี้ใช้ไปแล้วครับ!';
+      return;
+    }
+    chain.push(w);
+    inp.value = '';
+    msg.textContent = `✅ เยี่ยมมาก! ตัวต่อไปขึ้นต้นด้วย "${w.slice(-1).toUpperCase()}"`;
+    document.getElementById('chainList').textContent = chain.join(' ➔ ');
+  }
+  function resetChain() {
+    chain = ['apple'];
+    document.getElementById('chainList').textContent = '🍎 apple';
+    document.getElementById('chainMsg').textContent = '';
+  }
+
+  // เกม 3
+  let pos = 50;
+  function pull(delta) {
+    pos = Math.max(5, Math.min(95, pos + delta));
+    document.getElementById('marker').style.left = pos + '%';
+    const st = document.getElementById('tugStatus');
+    if (pos <= 10) { st.textContent = '🏆 ทีมฟ้าชนะ!'; pos = 50; }
+    else if (pos >= 90) { st.textContent = '🏆 ทีมส้มชนะ!'; pos = 50; }
+    else st.textContent = '';
+  }
+
+  // เกม 4
+  const odds = [
+    { items: ['Apple','Banana','Mango','Tiger'], ans: 3, why: 'Tiger เป็นสัตว์ นอกนั้นเป็นผลไม้' },
+    { items: ['Red','Blue','Chair','Green'], ans: 2, why: 'Chair เป็นเฟอร์นิเจอร์ นอกนั้นเป็นสี' },
+    { items: ['Dog','Cat','Bus','Bird'], ans: 2, why: 'Bus เป็นยานพาหนะ นอกนั้นเป็นสัตว์' }
+  ];
+  let oIdx = 0;
+  function renderOdd() {
+    const q = odds[oIdx];
+    document.getElementById('oddMsg').textContent = '';
+    document.getElementById('oddGrid').innerHTML = q.items.map((w, i) =>
+      `<div class="odd-card" onclick="checkOdd(${i})">${w}</div>`
+    ).join('');
+  }
+  function checkOdd(i) {
+    const q = odds[oIdx];
+    document.getElementById('oddMsg').textContent = i === q.ans
+      ? `✅ ถูกต้อง! ${q.why}` : '❌ ยังไม่ใช่ ลองดูใหม่นะ!';
+  }
+  function nextOdd() { oIdx = (oIdx + 1) % odds.length; renderOdd(); }
+  renderOdd();
+</script>
+</body>
+</html>

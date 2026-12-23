@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile • อิลฮัม วาแล๊ะ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Mali', sans-serif; }
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #F0F9FF 0%, #FDF2F8 50%, #FEFCE8 100%);
+      color: #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      color: #0284C7;
+      background: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 50px;
+      border: 2px solid #7DD3FC;
+      box-shadow: 0 3px 0 #0284C7;
+      margin-bottom: 18px;
+      transition: transform .1s;
+    }
+    .back-link:active { transform: translateY(2px); box-shadow: 0 1px 0 #0284C7; }
+
+    .profile-card {
+      background: #FFFFFF;
+      border: 3px solid #7DD3FC;
+      border-bottom: 8px solid #0284C7;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
+    }
+    .banner {
+      height: 130px;
+      background: linear-gradient(120deg, #0284C7, #38BDF8, #818CF8);
+      position: relative;
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #E0F2FE;
+      border: 5px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+    }
+    .content {
+      padding: 74px 28px 32px;
+      text-align: center;
+    }
+    .name {
+      font-family: 'Fredoka', 'Mali', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #0369A1;
+      margin: 0 0 6px;
+    }
+    .role-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #B45309;
+      border: 2px solid #FCD34D;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    .info-box {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .info-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+    .info-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .info-box.c1 { border-color: #7DD3FC; background: #F0F9FF; }
+    .info-box.c2 { border-color: #C4B5FD; background: #F5F3FF; }
+    .info-box.c3 { border-color: #86EFAC; background: #F0FDF4; }
+
+    .note {
+      background: #FFFBEB;
+      border: 2px dashed #FCD34D;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.95rem;
+      color: #92400E;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-link">⬅ กลับหน้าหลัก</a>
+
+    <div class="profile-card">
+      <div class="banner">
+        <!-- เปลี่ยนอีโมจิเป็นรูปจริงได้โดยแทนที่ด้วย <img src="me.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"> -->
+        <div class="avatar">👩‍🏫</div>
+      </div>
+
+      <div class="content">
+        <h1 class="name">อิลฮัม วาแล๊ะ</h1>
+        <div class="role-badge">✨ ผู้พัฒนาสื่อการสอนภาษาอังกฤษประถม</div>
+
+        <div class="info-grid">
+          <div class="info-box c1">
+            <div class="info-label">📚 สาขาวิชา</div>
+            <div class="info-value">วิชาภาษาอังกฤษ</div>
+          </div>
+
+          <div class="info-box c2">
+            <div class="info-label">🎓 คณะ</div>
+            <div class="info-value">คณะศึกษาศาสตร์</div>
+          </div>
+
+          <div class="info-box c3">
+            <div class="info-label">🏛️ สถาบัน</div>
+            <div class="info-value">มหาวิทยาลัยฟาฎอนี</div>
+          </div>
+        </div>
+
+        <div class="note">
+          💡 <b>เกี่ยวกับเว็บไซต์นี้:</b> รวบรวมบทเรียน เกมหน้าห้อง ใบงาน และเครื่องมือช่วยครูภาษาอังกฤษระดับประถมศึกษา เพื่อส่งเสริมการเรียนรู้อย่างสนุกสนานและมีประสิทธิภาพ
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

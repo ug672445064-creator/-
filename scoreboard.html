@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Scoreboard - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Fredoka','Mali',sans-serif;
+  background:linear-gradient(180deg,#E0F2FE 0%,#F0FDF4 60%,#FEFCE8 100%);
+  min-height:100vh;padding:20px 16px 64px;color:#1E293B;
+}
+.wrap{max-width:1020px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pill-link,.reset-btn{
+  text-decoration:none;background:#FFF;color:#0369A1;border:2.5px solid #7DD3FC;
+  box-shadow:0 4px 0 #38BDF8;padding:8px 18px;border-radius:50px;font-weight:700;cursor:pointer;
+  font-family:'Fredoka','Mali',sans-serif;font-size:.95rem;
+}
+.reset-btn{color:#BE123C;border-color:#FDA4AF;box-shadow:0 4px 0 #FB7185}
+h1{text-align:center;font-size:2.2rem;color:#0369A1;margin-bottom:6px;text-shadow:2px 2px 0 #FFF}
+.sub{text-align:center;font-family:'Mali',sans-serif;color:#475569;font-weight:700;margin-bottom:24px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.team{
+  border-radius:30px;padding:26px 20px;text-align:center;background:#FFF;
+  border:5px solid #CBD5E1;border-bottom:12px solid #94A3B8;
+  box-shadow:0 12px 24px rgba(15,23,42,.08);
+}
+.t-red{border-color:#FCA5A5;border-bottom-color:#EF4444;background:#FEF2F2}
+.t-blue{border-color:#7DD3FC;border-bottom-color:#0284C7;background:#F0F9FF}
+.t-green{border-color:#86EFAC;border-bottom-color:#16A34A;background:#F0FDF4}
+.t-yellow{border-color:#FDE047;border-bottom-color:#EAB308;background:#FEFCE8}
+
+.t-name{
+  font-size:1.6rem;font-weight:700;border:none;background:transparent;
+  text-align:center;width:100%;outline:none;font-family:'Fredoka','Mali',sans-serif;color:#0F172A;
+}
+.score{font-size:4.5rem;font-weight:700;line-height:1.1;margin:10px 0 18px;color:#0F172A}
+.btns{display:flex;justify-content:center;gap:14px}
+.b-num{
+  border:none;width:68px;height:68px;border-radius:50%;font-size:1.8rem;font-weight:700;
+  color:#FFF;cursor:pointer;font-family:'Fredoka',sans-serif;transition:.12s;
+}
+.b-num:active{transform:translateY(3px)}
+.b-plus{background:#16A34A;box-shadow:0 6px 0 #15803D}
+.b-minus{background:#F43F5E;box-shadow:0 6px 0 #BE123C}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="pill-link">🏠 กลับหน้าหลัก</a>
+    <button type="button" class="reset-btn" onclick="resetAll()">🔄 รีเซ็ตคะแนนเป็น 0</button>
+  </div>
+  <h1>🏆 Classroom Team Scoreboard</h1>
+  <p class="sub">กดเปลี่ยนชื่อทีมได้โดยตรง • คะแนนบันทึกไว้ในเครื่องอัตโนมัติครับ</p>
+
+  <div class="grid" id="board"></div>
+</div>
+
+<script>
+const DEFAULT = [
+  {cls:'t-red', name:'🔴 Team Red', s:0},
+  {cls:'t-blue', name:'🔵 Team Blue', s:0},
+  {cls:'t-green', name:'🟢 Team Green', s:0},
+  {cls:'t-yellow', name:'🟡 Team Yellow', s:0}
+];
+let teams = JSON.parse(localStorage.getItem('ewk_teams') || 'null') || JSON.parse(JSON.stringify(DEFAULT));
+
+function save(){ localStorage.setItem('ewk_teams', JSON.stringify(teams)); }
+function add(i, d){
+  teams[i].s = Math.max(0, teams[i].s + d);
+  save(); render();
+}
+function rename(i, v){ teams[i].name = v; save(); }
+function resetAll(){
+  if(!confirm('ต้องการรีเซ็ตคะแนนทุกทีมเป็น 0 ใช่ไหมครับ?')) return;
+  teams.forEach(t=>t.s=0); save(); render();
+}
+function render(){
+  document.getElementById('board').innerHTML = teams.map((t,i)=>`
+    <div class="team ${t.cls}">
+      <input class="t-name" value="${t.name}" onchange="rename(${i}, this.value)">
+      <div class="score">⭐ ${t.s}</div>
+      <div class="btns">
+        <button type="button" class="b-num b-minus" onclick="add(${i}, -1)">-1</button>
+        <button type="button" class="b-num b-plus" onclick="add(${i}, 1)">+1</button>
+      </div>
+    </div>
+  `).join('');
+}
+render();
+</script>
+</body>
+</html>

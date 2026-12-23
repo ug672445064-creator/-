@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5: At School - English Exercises</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(180deg, #EDE9FE 0%, #FEFCE8 100%);
+    color: #1E293B;
+    padding: 20px 16px 40px;
+  }
+  .eng { font-family: 'Fredoka', sans-serif; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 18px; flex-wrap: wrap;
+  }
+  .btn {
+    border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer;
+    font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-back { background: #FFF; color: #6D28D9; border: 2px solid #C4B5FD; box-shadow: 0 3px 0 #7C3AED; }
+  .btn-print { background: #16A34A; color: #FFF; box-shadow: 0 4px 0 #15803D; }
+
+  .sheet {
+    background: #FFF; border: 3px solid #1E293B; border-radius: 16px;
+    padding: 28px 34px; box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  }
+  .header {
+    border-bottom: 3px dashed #1E293B; padding-bottom: 14px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .score-box {
+    border: 2.5px solid #1E293B; border-radius: 12px; padding: 6px 16px; text-align: center;
+  }
+  .info-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px;
+    font-weight: 800; font-size: 0.95rem; margin-bottom: 20px;
+  }
+  .line { border-bottom: 2px dotted #1E293B; display: inline-block; width: 65%; }
+
+  .ex-block {
+    border: 2px solid #CBD5E1; border-radius: 14px; padding: 16px 18px;
+    margin-bottom: 18px; page-break-inside: avoid;
+  }
+  .ex-title {
+    font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: #7C3AED;
+    margin-bottom: 4px;
+  }
+  .ex-dir { font-size: 0.9rem; font-weight: 700; color: #475569; margin-bottom: 12px; }
+
+  /* Exercise 1: Match */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 40px; }
+  .m-item {
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1.5px solid #94A3B8; border-radius: 10px; padding: 8px 12px; font-weight: 700;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #1E293B; display: inline-block; }
+
+  /* Exercise 2: This is / These are */
+  .q-list { display: flex; flex-direction: column; gap: 10px; font-size: 0.98rem; font-weight: 700; }
+  .blank { border-bottom: 2px solid #1E293B; display: inline-block; width: 110px; }
+  .word-bank {
+    background: #F5F3FF; border: 2px dashed #C4B5FD; border-radius: 10px;
+    padding: 8px 12px; text-align: center; font-weight: 800; margin-bottom: 12px;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Exercise 3: Circle the correct preposition */
+  .opt-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-weight: 700; }
+  .pill { border: 1.8px solid #1E293B; border-radius: 20px; padding: 2px 14px; font-size: 0.88rem; margin-left: 6px; }
+
+  /* Exercise 4: Unscramble */
+  .scr-row { display: flex; flex-direction: column; gap: 10px; font-weight: 700; }
+  .scr-line { border-bottom: 1.5px solid #475569; height: 22px; margin-top: 2px; }
+
+  /* Exercise 5: Reading */
+  .story-box {
+    background: #F5F3FF; border: 2px solid #A78BFA; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 12px; font-weight: 700; line-height: 1.65;
+  }
+  .tf-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-weight: 700; }
+
+  /* Exercise 6: Draw & Write */
+  .draw-write { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; }
+  .draw-box {
+    height: 160px; border: 2px dashed #64748B; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 700; color: #64748B; text-align: center; padding: 8px;
+  }
+
+  .footer {
+    text-align: center; font-size: 0.82rem; font-weight: 700; color: #64748B;
+    margin-top: 18px; border-top: 2px solid #E2E8F0; padding-top: 10px;
+  }
+
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .top-bar { display: none; }
+    .sheet { border: none; box-shadow: none; padding: 10px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn btn-back">← Back to Home</a>
+    <button onclick="window.print()" class="btn btn-print">🖨️ Print Worksheet (A4)</button>
+  </div>
+
+  <div class="sheet">
+    <div class="header">
+      <div>
+        <div class="eng" style="font-size: 0.85rem; color: #7C3AED;">ENGLISH WONDER KIDS • TEACHER ILHAM WALAEH</div>
+        <h1 class="eng" style="font-size: 1.65rem;">Unit 5: At School Exercises</h1>
+      </div>
+      <div class="score-box">
+        <div style="font-size: 0.72rem; font-weight: 800;">TOTAL SCORE</div>
+        <div class="eng" style="font-size: 1.2rem;">_____ / 30</div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div>Name: <span class="line"></span></div>
+      <div>Class: <span class="line" style="width: 55%;"></span></div>
+      <div>No.: <span class="line" style="width: 50%;"></span></div>
+    </div>
+
+    <!-- Exercise 1 -->
+    <div class="ex-block">
+      <div class="ex-title">Exercise 1: Match the School Supplies with the Words (5 points)</div>
+      <div class="ex-dir">Directions: Draw a line to match each picture on the left with the correct word on the right.</div>
+      <div class="match-grid">
+        <div class="m-item"><span>1. 📚</span><span class="dot"></span></div>
+        <div class="m-item"><span class="dot"></span><span>Scissors</span></div>
+
+        <div class="m-item"><span>2. ✏️</span><span class="dot"></span></div>
+        <div class="m-item"><span class="dot"></span><span>Ruler</span></div>
+
+        <div class="m-item"><span>3. 📏</span><span class="dot"></span></div>
+        <div class="m-item"><span class="dot"></span><span>School bag</span></div>
+
+        <div class="m-item"><span>4. ✂️</span><span class="dot"></span></div>
+        <div class="m-item"><span class="dot"></span><span>Book</span></div>
+
+        <div class="m-item"><span>5. 🎒</span><span class="dot"></span></div>
+        <div class="m-item"><span class="dot"></span><span>Pencil</span></div>
+      </div>
+    </div>
+
+    <!-- Exercise 2 -->
+    <div class="ex-block">
+      <div class="ex-title">Exercise 2: Fill in the Blanks with "This is" or "These are" (5 points)</div>
+      <div class="ex-dir">Directions: Look at singular or plural nouns and complete each sentence.</div>
+      <div class="word-bank">
+        <span>This is</span> <span>These are</span>
+      </div>
+      <div class="q-list">
+        <div>1. <span class="blank"></span> my blue pencil.</div>
+        <div>2. <span class="blank"></span> two yellow rulers.</div>
+        <div>3. <span class="blank"></span> a big school bag.</div>
+        <div>4. <span class="blank"></span> my English books.</div>
+        <div>5. <span class="blank"></span> a sharp pair of scissors.</div>
+      </div>
+    </div>
+
+    <!-- Exercise 3 -->
+    <div class="ex-block">
+      <div class="ex-title">Exercise 3: Circle the Correct Preposition (5 points)</div>
+      <div class="ex-dir">Directions: Read each sentence and circle "in", "on", or "under".</div>
+      <div class="opt-row"><span>1. The books are ____ my school bag.</span><span><span class="pill">in</span><span class="pill">on</span><span class="pill">under</span></span></div>
+      <div class="opt-row"><span>2. The pencil is ____ the desk.</span><span><span class="pill">in</span><span class="pill">on</span><span class="pill">under</span></span></div>
+      <div class="opt-row"><span>3. My shoes are ____ the chair.</span><span><span class="pill">in</span><span class="pill">on</span><span class="pill">under</span></span></div>
+      <div class="opt-row"><span>4. The crayons are ____ the box.</span><span><span class="pill">in</span><span class="pill">on</span><span class="pill">under</span></span></div>
+      <div class="opt-row"><span>5. The ruler is ____ the table.</span><span><span class="pill">in</span><span class="pill">on</span><span class="pill">under</span></span></div>
+    </div>
+
+    <!-- Exercise 4 -->
+    <div class="ex-block">
+      <div class="ex-title">Exercise 4: Unscramble the Sentences (5 points)</div>
+      <div class="ex-dir">Directions: Put the words in the correct order to make sentences.</div>
+      <div class="scr-row">
+        <div>1. book / Open / your / . <div class="scr-line"></div></div>
+        <div>2. write / I / a / with / pencil / . <div class="scr-line"></div></div>
+        <div>3. my / This / is / ruler / . <div class="scr-line"></div></div>
+        <div>4. study / We / school / at / . <div class="scr-line"></div></div>
+        <div>5. carefully / Use / scissors / . <div class="scr-line"></div></div>
+      </div>
+    </div>
+
+    <!-- Exercise 5 -->
+    <div class="ex-block">
+      <div class="ex-title">Exercise 5: Reading Comprehension (5 points)</div>
+      <div class="ex-dir">Directions: Read the short passage and circle T (True) or F (False).</div>
+      <div class="story-box">
+        "Hello! My name is Omar. I am in my classroom. I have a green school bag. Inside my bag, there are three books, two pencils, one ruler, and a box of crayons. My teacher says, 'Open your book and write neatly!' I love studying at school."
+      </div>
+      <div class="tf-row"><span>1. Omar is in his classroom.</span><span><span class="pill">T</span><span class="pill">F</span></span></div>
+      <div class="tf-row"><span>2. His school bag is red.</span><span><span class="pill">T</span><span class="pill">F</span></span></div>
+      <div class="tf-row"><span>3. There are three books inside his bag.</span><span><span class="pill">T</span><span class="pill">F</span></span></div>
+      <div class="tf-row"><span>4. He has ten rulers in his bag.</span><span><span class="pill">T</span><span class="pill">F</span></span></div>
+      <div class="tf-row"><span>5. Omar loves studying at school.</span><span><span class="pill">T</span><span class="pill">F</span></span></div>
+    </div>
+
+    <!-- Exercise 6 -->
+    <div class="ex-block">
+      <div class="ex-title">Exercise 6: Draw and Write About Your School Bag (5 points)</div>
+      <div class="ex-dir">Directions: Draw your school bag and items inside it, then complete the sentences.</div>
+      <div class="draw-write">
+        <div class="draw-box">Draw & color your<br>school bag here!</div>
+        <div class="q-list">
+          <div>1. My school bag is <span class="blank" style="width: 48%;"></span>. (color)</div>
+          <div>2. I have <span class="blank" style="width: 30%;"></span> book(s) in my bag.</div>
+          <div>3. I have <span class="blank" style="width: 30%;"></span> pencil(s) in my bag.</div>
+          <div>4. My favorite item is my <span class="blank" style="width: 40%;"></span>.</div>
+          <div>5. I use it to <span class="blank" style="width: 55%;"></span>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      English Wonder Kids • Teacher Ilham Walaeh • Unit 5: At School
+    </div>
+  </div>
+</div>
+</body>
+</html>

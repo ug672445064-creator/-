@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทเรียน This, That, These, Those - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito','Mali',sans-serif;background:linear-gradient(180deg,#F0FDFA 0%,#F0F9FF 100%);color:#334155;min-height:100vh;padding:20px 16px 64px}
+.eng,h1,h2,.pill-link,.btn-spk,.q-opt,.btn-next,.btn-go{font-family:'Fredoka','Mali',sans-serif}
+.wrap{max-width:920px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.pill-link{text-decoration:none;background:#FFF;color:#0F766E;border:2px solid #99F6E4;box-shadow:0 3px 0 #5EEAD4;padding:8px 18px;border-radius:50px;font-weight:700;font-size:.92rem}
+.star-pill{background:#FEF9C3;border:2px solid #FEF08A;box-shadow:0 3px 0 #FDE047;color:#854D0E;padding:8px 18px;border-radius:50px;font-weight:700}
+
+header{background:linear-gradient(135deg,#FFFFFF 0%,#CCFBF1 60%,#E0F2FE 100%);border:3px solid #99F6E4;border-bottom:8px solid #5EEAD4;border-radius:32px;padding:24px;text-align:center;margin-bottom:22px}
+h1{font-size:2rem;color:#115E59}
+.sub{font-family:'Mali',sans-serif;color:#64748B;font-weight:600;margin-top:6px}
+
+.rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:640px){.rule-grid{grid-template-columns:1fr}}
+.rule-box{background:var(--bg);border:2.5px solid var(--bd);border-bottom:6px solid var(--sh);border-radius:22px;padding:18px;text-align:center}
+.rule-word{font-family:'Fredoka',sans-serif;font-size:2rem;color:var(--tx);font-weight:700}
+.btn-spk{border:none;background:#FFFFFF;color:var(--tx);border:2px solid var(--bd);padding:5px 12px;border-radius:50px;font-weight:700;font-size:.82rem;cursor:pointer;margin-top:6px}
+
+.card{background:#FFF;border:3px solid #E2E8F0;border-bottom:7px solid #CBD5E1;border-radius:26px;padding:22px;margin-bottom:20px}
+.card h2{font-size:1.3rem;color:#0F766E;margin-bottom:12px}
+.ex-item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#F0FDFA;border:2px solid #CCFBF1;border-radius:16px;padding:12px 16px;margin-bottom:10px}
+.ex-en{font-family:'Fredoka',sans-serif;font-size:1.25rem;color:#115E59;font-weight:700}
+
+.quiz-card{background:#FEFCE8;border:3px solid #FEF08A;border-bottom:8px solid #FDE047;border-radius:28px;padding:22px;text-align:center;margin-bottom:20px}
+.q-text{font-family:'Fredoka','Mali',sans-serif;font-size:1.3rem;color:#854D0E;margin:12px 0;font-weight:700}
+.q-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:480px;margin:0 auto}
+.q-opt{background:#FFF;border:2px solid #FDE047;border-bottom:4px solid #FACC15;color:#854D0E;padding:10px;border-radius:14px;font-size:1.08rem;font-weight:700;cursor:pointer}
+.q-fb{margin-top:10px;font-family:'Mali',sans-serif;font-weight:700;min-height:24px}
+.btn-next{margin-top:10px;border:none;background:#86EFAC;color:#166534;padding:9px 22px;border-radius:50px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #4ADE80}
+.hidden{display:none}
+.next-zone{text-align:center;margin-top:18px}
+.btn-go{text-decoration:none;display:inline-flex;background:#FEF9C3;color:#854D0E;border:2px solid #FEF08A;box-shadow:0 4px 0 #FDE047;padding:11px 24px;border-radius:50px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="grammar.html#p2" class="pill-link">⬅️ กลับหน้า Grammar ป.2</a>
+    <div class="star-pill" id="star-disp">⭐ Stars: 0</div>
+  </div>
+  <header>
+    <h1>👉 บทเรียน: This, That, These, Those</h1>
+    <p class="sub">คำชี้เฉพาะ ใช้บอกสิ่งของที่อยู่ "ใกล้ - ไกล" และ "มี 1 สิ่ง - หลายสิ่ง"</p>
+  </header>
+
+  <div class="rule-grid">
+    <div class="rule-box" style="--bg:#F0F9FF;--bd:#BAE6FD;--sh:#7DD3FC;--tx:#075985">
+      <div style="font-size:1.8rem">👇📘</div>
+      <div class="rule-word">This is</div>
+      <div style="font-family:'Mali',sans-serif;font-size:.95rem;color:#475569"><b>ใกล้ • 1 สิ่ง</b> (สิ่งนี้คือ...)</div>
+      <button class="btn-spk" onclick="say('This is a book.')">🔊 This is a book.</button>
+    </div>
+    <div class="rule-box" style="--bg:#FFF7ED;--bd:#FED7AA;--sh:#FDBA74;--tx:#9A3412">
+      <div style="font-size:1.8rem">👉  🌳</div>
+      <div class="rule-word">That is</div>
+      <div style="font-family:'Mali',sans-serif;font-size:.95rem;color:#475569"><b>ไกล • 1 สิ่ง</b> (สิ่งนั้นคือ...)</div>
+      <button class="btn-spk" onclick="say('That is a tree.')">🔊 That is a tree.</button>
+    </div>
+    <div class="rule-box" style="--bg:#F0FDF4;--bd:#BBF7D0;--sh:#86EFAC;--tx:#166534">
+      <div style="font-size:1.8rem">👇🍎🍎</div>
+      <div class="rule-word">These are</div>
+      <div style="font-family:'Mali',sans-serif;font-size:.95rem;color:#475569"><b>ใกล้ • หลายสิ่ง</b> (สิ่งเหล่านี้คือ...)</div>
+      <button class="btn-spk" onclick="say('These are apples.')">🔊 These are apples.</button>
+    </div>
+    <div class="rule-box" style="--bg:#FAF5FF;--bd:#E9D5FF;--sh:#D8B4FE;--tx:#6B21A8">
+      <div style="font-size:1.8rem">👉  ✏️✏️</div>
+      <div class="rule-word">Those are</div>
+      <div style="font-family:'Mali',sans-serif;font-size:.95rem;color:#475569"><b>ไกล • หลายสิ่ง</b> (สิ่งเหล่านั้นคือ...)</div>
+      <button class="btn-spk" onclick="say('Those are pencils.')">🔊 Those are pencils.</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🗣️ ข้อควรจำง่ายๆ</h2>
+    <div class="ex-item"><div><div class="ex-en"><b>This / That</b> + <b>is</b> + นามเอกพจน์</div><small>เช่น This is a cat. / That is a bird.</small></div><button class="btn-spk" style="--bd:#99F6E4;--tx:#0F766E" onclick="say('This is a cat. That is a bird.')">🔊 ฟังเสียง</button></div>
+    <div class="ex-item"><div><div class="ex-en"><b>These / Those</b> + <b>are</b> + นามพหูพจน์</div><small>เช่น These are my pens. / Those are books.</small></div><button class="btn-spk" style="--bd:#99F6E4;--tx:#0F766E" onclick="say('These are my pens. Those are books.')">🔊 ฟังเสียง</button></div>
+  </div>
+
+  <div class="quiz-card">
+    <h2>🎮 มินิเกมท้ายบท (เก็บดาว)</h2>
+    <p id="q-prog" style="font-family:'Mali',sans-serif;color:#854D0E;font-weight:600">ข้อที่ 1 / 4</p>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-opts" id="q-opts"></div>
+    <div class="q-fb" id="q-fb"></div>
+    <button class="btn-next hidden" id="btn-next" onclick="nextQ()">➡️ ข้อต่อไป</button>
+  </div>
+
+  <div class="next-zone"><a href="grammar-possessives.html" class="btn-go">➡️ บทต่อไป: Possessive Adjectives</a></div>
+</div>
+
+<script>
+const QUIZ = [
+  {q:'____ is a book. (อยู่ใกล้ 1 เล่ม)',opts:['This','That','These','Those'],ans:'This'},
+  {q:'____ are apples. (อยู่ใกล้ หลายลูก)',opts:['This','That','These','Those'],ans:'These'},
+  {q:'____ is a tree. (อยู่ไกล 1 ต้น)',opts:['This','That','These','Those'],ans:'That'},
+  {q:'____ are pencils. (อยู่ไกล หลายแท่ง)',opts:['This','That','These','Those'],ans:'Those'}
+];
+let stars=Number(localStorage.getItem('ewk_stars')||0), idx=0;
+function upStars(n=0){stars+=n;localStorage.setItem('ewk_stars',stars);document.getElementById('star-disp').textContent=`⭐ Stars: ${stars}`;}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.9;speechSynthesis.speak(u);}
+function loadQ(){
+  const it=QUIZ[idx];
+  document.getElementById('q-prog').textContent=`ข้อที่ ${idx+1} / ${QUIZ.length}`;
+  document.getElementById('q-text').textContent=it.q;
+  document.getElementById('q-fb').textContent='';
+  document.getElementById('btn-next').classList.add('hidden');
+  document.getElementById('q-opts').innerHTML=it.opts.map(o=>`<button class="q-opt" onclick="chk('${o}')">${o}</button>`).join('');
+}
+function chk(p){
+  const fb=document.getElementById('q-fb'), ans=QUIZ[idx].ans;
+  if(p===ans){upStars(1);fb.style.color='#16A34A';fb.textContent=`🎉 ถูกต้อง! "${ans}" (+1⭐)`;document.getElementById('btn-next').classList.remove('hidden');}
+  else{fb.style.color='#E11D48';fb.textContent='❌ ยังไม่ถูก ลองเลือกใหม่อีกครั้งนะครับ';}
+}
+function nextQ(){idx=(idx+1)%QUIZ.length;loadQ();}
+upStars(0);loadQ();
+</script>
+</body>
+</html>

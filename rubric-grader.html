@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking & Reading Rubric Grader - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#F0FDF4,#EFF6FF);min-height:100vh;padding:18px;color:#1E293B}
+.wrap{max-width:1100px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#0F766E;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #5EEAD4;box-shadow:0 4px 0 #0D9488;cursor:pointer;font-family:'Mali',sans-serif}
+header{background:linear-gradient(135deg,#0D9488,#2563EB);color:#FFF;padding:20px;border-radius:26px;text-align:center;margin-bottom:16px;border-bottom:8px solid #1E40AF}
+header h1{font-family:'Fredoka','Mali',sans-serif;font-size:1.9rem}
+.card{background:#FFF;border:3px solid #7DD3FC;border-bottom:8px solid #0284C7;border-radius:24px;padding:18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:10px 8px;border-bottom:1.5px solid #E2E8F0;text-align:center}
+th{background:#E0F2FE;color:#0369A1;font-weight:700}
+select.sc{padding:5px 10px;border-radius:10px;border:2px solid #7DD3FC;font-family:'Mali',sans-serif;font-weight:700}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-weight:700;font-size:.85rem;color:#FFF}
+.b-a{background:#16A34A}.b-b{background:#0284C7}.b-c{background:#F59E0B}
+@media print{.top-bar{display:none!important}header{background:#FFF!important;color:#000!important;border:2px solid #000!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-pill" style="background:#16A34A;color:#FFF;border-color:#15803D;box-shadow:0 4px 0 #166534" onclick="exportCSV()">📥 ส่งออก Excel (CSV)</button>
+      <button class="btn-pill" onclick="window.print()">🖨️ ปริ้นตารางคะแนน</button>
+    </div>
+  </div>
+  <header>
+    <h1>📊 Quick Rubric & Speaking Grader</h1>
+    <p>ตารางประเมินการพูด/อ่านหน้าห้อง (ดึงรายชื่อนักเรียนจากหน้าหลักอัตโนมัติ)</p>
+  </header>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left">ชื่อนักเรียน</th>
+          <th>การออกเสียง (5)</th>
+          <th>ความมั่นใจ (5)</th>
+          <th>ความถูกต้อง (5)</th>
+          <th>รวม (15)</th>
+          <th>ระดับคุณภาพ</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem('ewk_students') || '[{"name":"Ali","pts":2},{"name":"Amina","pts":3},{"name":"Yusuf","pts":1}]');
+let scores = JSON.parse(localStorage.getItem('ewk_rubric') || '{}');
+
+function opts(val, idx, key){
+  return `<select class="sc" onchange="setSc(${idx},'${key}',this.value)">${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(val)===n?'selected':''}>${n}</option>`).join('')}</select>`;
+}
+function setSc(idx, key, val){
+  const name = students[idx].name;
+  if(!scores[name]) scores[name] = {p:3,c:3,a:3};
+  scores[name][key] = Number(val);
+  localStorage.setItem('ewk_rubric', JSON.stringify(scores));
+  render();
+}
+function gradeOf(sum){
+  if(sum>=13) return ['ดีมาก (A)','b-a'];
+  if(sum>=9) return ['ดี (B)','b-b'];
+  return ['ควรพัฒนา (C)','b-c'];
+}
+function render(){
+  document.getElementById('tb').innerHTML = students.map((s,i)=>{
+    const sc = scores[s.name] || {p:3,c:3,a:3};
+    const sum = sc.p + sc.c + sc.a;
+    const [g, cls] = gradeOf(sum);
+    return `<tr>
+      <td style="text-align:left;font-weight:700">${s.name}</td>
+      <td>${opts(sc.p,i,'p')}</td>
+      <td>${opts(sc.c,i,'c')}</td>
+      <td>${opts(sc.a,i,'a')}</td>
+      <td style="font-weight:700;font-size:1.1rem;color:#0369A1">${sum}</td>
+      <td><span class="badge ${cls}">${g}</span></td>
+    </tr>`;
+  }).join('');
+}
+function exportCSV(){
+  const rows = [['Name','Pronunciation (5)','Confidence (5)','Accuracy (5)','Total (15)','Grade']];
+  students.forEach(s=>{
+    const sc = scores[s.name] || {p:3,c:3,a:3};
+    const sum = sc.p+sc.c+sc.a;
+    rows.push([s.name,sc.p,sc.c,sc.a,sum,gradeOf(sum)[0]]);
+  });
+  const csv = rows.map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));
+  a.download = 'speaking-rubric-scores.csv'; a.click();
+}
+render();
+</script>
+</body>
+</html>

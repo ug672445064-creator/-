@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4: My Family (21 Words) - Teacher Ilham Walaeh</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Mali', sans-serif; background: linear-gradient(180deg, #FCE7F3 0%, #FFF1F2 100%); color: #1E293B; padding: 20px; }
+.eng { font-family: 'Fredoka', sans-serif; }
+.container { max-width: 1020px; margin: 0 auto; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; background: #FFF; padding: 14px 22px; border-radius: 25px; border: 3px solid #F9A8D4; margin-bottom: 22px; flex-wrap: wrap; gap: 10px; }
+.btn-back { text-decoration: none; background: #DB2777; color: #FFF; padding: 10px 20px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 0 #9D174D; }
+.teacher-tag { background: #FEF08A; color: #854D0E; padding: 6px 16px; border-radius: 50px; font-weight: 700; border: 2px dashed #FACC15; }
+.lesson-header { text-align: center; margin-bottom: 22px; }
+.lesson-header h1 { font-size: 2.4rem; color: #DB2777; margin-bottom: 6px; }
+.lesson-header p { color: #475569; font-size: 1.05rem; font-weight: 700; }
+.action-bar { text-align: center; margin-bottom: 26px; }
+.btn-game { display: inline-block; background: #FACC15; color: #713F12; text-decoration: none; padding: 13px 28px; border-radius: 50px; font-weight: 700; font-size: 1.05rem; box-shadow: 0 4px 0 #CA8A04; }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-bottom: 40px; }
+.card { background: #FFF; border-radius: 26px; padding: 20px 16px; text-align: center; border: 3px solid #FBCFE8; border-bottom: 6px solid #F9A8D4; }
+.emoji { font-size: 4rem; display: block; margin-bottom: 8px; }
+.word { font-size: 1.65rem; color: #BE185D; font-weight: 700; }
+.read { color: #64748B; font-size: 0.92rem; margin-bottom: 4px; }
+.meaning { font-size: 1.15rem; font-weight: 700; color: #1E293B; margin-bottom: 10px; }
+.sentence { background: #FCE7F3; padding: 9px 12px; border-radius: 14px; font-size: 0.92rem; color: #9D174D; margin-bottom: 14px; }
+.btn-group { display: flex; justify-content: center; gap: 8px; }
+.btn-sound { background: #FACC15; color: #713F12; border: none; padding: 9px 14px; border-radius: 50px; font-family: 'Mali', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; box-shadow: 0 3px 0 #CA8A04; }
+.btn-sound.s-btn { background: #F472B6; color: #FFF; box-shadow: 0 3px 0 #DB2777; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="top-bar"><a href="index.html" class="btn-back">⬅️ กลับหน้าหลัก</a><span class="teacher-tag">👩‍🏫 Teacher Ilham Walaeh</span></div>
+<div class="lesson-header"><h1 class="eng">👨‍👩‍👧‍👦 Unit 4: My Family</h1><p>ครอบครัวแสนอบอุ่น — คำศัพท์ครบทั้ง 21 คำ</p></div>
+<div class="action-bar"><a href="family-game.html" class="btn-game">🎮 เล่นเกม My Family (6 เกมสลับแนวสุดสนุก!)</a></div>
+<div class="vocab-grid">
+<div class="card"><span class="emoji">👨‍👩‍👧‍👦</span><div class="word eng">1. Family</div><div class="read">(แฟม-มิ-ลี)</div><div class="meaning">ครอบครัว</div><div class="sentence eng">"I love my warm family."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Family')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('I love my warm family.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👨</span><div class="word eng">2. Father</div><div class="read">(ฟา-เธอะ)</div><div class="meaning">คุณพ่อ</div><div class="sentence eng">"My father drives me to school."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Father')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My father drives me to school.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👩</span><div class="word eng">3. Mother</div><div class="read">(มา-เธอะ)</div><div class="meaning">คุณแม่</div><div class="sentence eng">"My mother cooks delicious food."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Mother')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My mother cooks delicious food.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👫</span><div class="word eng">4. Parents</div><div class="read">(แพ-เรินทส)</div><div class="meaning">พ่อและแม่</div><div class="sentence eng">"My parents take care of me."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Parents')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My parents take care of me.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👦</span><div class="word eng">5. Brother</div><div class="read">(บรา-เธอะ)</div><div class="meaning">พี่ชาย / น้องชาย</div><div class="sentence eng">"I play football with my brother."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Brother')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('I play football with my brother.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👧</span><div class="word eng">6. Sister</div><div class="read">(ซิส-เทอะ)</div><div class="meaning">พี่สาว / น้องสาว</div><div class="sentence eng">"My sister likes drawing pictures."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Sister')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My sister likes drawing pictures.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👴</span><div class="word eng">7. Grandfather</div><div class="read">(แกรนด-ฟา-เธอะ)</div><div class="meaning">คุณปู่ / คุณตา</div><div class="sentence eng">"Grandfather reads the newspaper."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Grandfather')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Grandfather reads the newspaper.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👵</span><div class="word eng">8. Grandmother</div><div class="read">(แกรนด-มา-เธอะ)</div><div class="meaning">คุณย่า / คุณยาย</div><div class="sentence eng">"Grandmother tells bedtime stories."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Grandmother')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Grandmother tells bedtime stories.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🧓</span><div class="word eng">9. Grandparents</div><div class="read">(แกรนด-แพ-เรินทส)</div><div class="meaning">ปู่ย่าตายาย</div><div class="sentence eng">"We visit our grandparents on Sunday."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Grandparents')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('We visit our grandparents on Sunday.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🧔</span><div class="word eng">10. Uncle</div><div class="read">(อัง-เคิล)</div><div class="meaning">คุณลุง / คุณอา</div><div class="sentence eng">"My uncle is very funny and kind."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Uncle')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My uncle is very funny and kind.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👩‍🦱</span><div class="word eng">11. Aunt</div><div class="read">(อานท)</div><div class="meaning">คุณป้า / คุณน้า</div><div class="sentence eng">"My aunt gives me a birthday gift."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Aunt')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My aunt gives me a birthday gift.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🧒</span><div class="word eng">12. Cousin</div><div class="read">(คัซ-เซิน)</div><div class="meaning">ลูกพี่ลูกน้อง</div><div class="sentence eng">"My cousin and I are the same age."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Cousin')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My cousin and I are the same age.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👶</span><div class="word eng">13. Baby</div><div class="read">(เบ-บี)</div><div class="meaning">ทารก / น้องเล็ก</div><div class="sentence eng">"The little baby is sleeping."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Baby')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('The little baby is sleeping.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🧑</span><div class="word eng">14. Son</div><div class="read">(ซัน)</div><div class="meaning">ลูกชาย</div><div class="sentence eng">"He is their only son."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Son')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('He is their only son.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👧</span><div class="word eng">15. Daughter</div><div class="read">(ดอ-เทอะ)</div><div class="meaning">ลูกสาว</div><div class="sentence eng">"She is a sweet daughter."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Daughter')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('She is a sweet daughter.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👦</span><div class="word eng">16. Nephew</div><div class="read">(เนฟ-ฟิว)</div><div class="meaning">หลานชาย</div><div class="sentence eng">"My nephew loves toy cars."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Nephew')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My nephew loves toy cars.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👧</span><div class="word eng">17. Niece</div><div class="read">(นีซ)</div><div class="meaning">หลานสาว</div><div class="sentence eng">"My niece wears a pink dress."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Niece')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('My niece wears a pink dress.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🤵</span><div class="word eng">18. Husband</div><div class="read">(ฮัซ-เบินด)</div><div class="meaning">สามี</div><div class="sentence eng">"Her husband works at a hospital."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Husband')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Her husband works at a hospital.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👰</span><div class="word eng">19. Wife</div><div class="read">(ไวฟ)</div><div class="meaning">ภรรยา</div><div class="sentence eng">"His wife is a kind teacher."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Wife')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('His wife is a kind teacher.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">👯</span><div class="word eng">20. Twins</div><div class="read">(ทวินส)</div><div class="meaning">ฝาแฝด</div><div class="sentence eng">"The twin sisters look alike!"</div><div class="btn-group"><button class="btn-sound" onclick="speak('Twins')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('The twin sisters look alike!')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🐶</span><div class="word eng">21. Pet</div><div class="read">(เพ็ท)</div><div class="meaning">สัตว์เลี้ยงในครอบครัว</div><div class="sentence eng">"Our puppy is part of the family."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Pet')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Our puppy is part of the family.')">🗣️ ประโยค</button></div></div>
+</div>
+</div>
+<script>function speak(t){window.speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang='en-US';m.rate=0.85;window.speechSynthesis.speak(m);}</script>
+</body>
+</html>

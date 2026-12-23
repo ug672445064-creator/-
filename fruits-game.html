@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 7: Yummy Fruits — 12 Fun Games (Teacher Ilham Walaeh)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FFE4E6 0%,#FEF9C3 50%,#DCFCE7 100%);color:#1E293B;min-height:100vh;padding:20px}
+.eng{font-family:'Fredoka',sans-serif}.wrap{max-width:1060px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;background:#FFF;padding:14px 22px;border-radius:26px;border:4px solid #FB7185;box-shadow:0 6px 0 #FDA4AF;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.btn{text-decoration:none;background:#E11D48;color:#FFF;padding:10px 20px;border-radius:50px;font-weight:700;display:inline-block;border:none;font-family:'Mali',sans-serif;cursor:pointer;box-shadow:0 4px 0 #9F1239;transition:.15s}
+.btn:hover{transform:translateY(-2px)}.btn.y{background:#FACC15;color:#713F12;box-shadow:0 4px 0 #CA8A04}
+.tag{background:#FEF08A;color:#854D0E;padding:6px 16px;border-radius:50px;font-weight:700;border:2px dashed #EAB308}
+h1{text-align:center;color:#E11D48;font-size:2.3rem;text-shadow:2px 2px 0 #FECDD3;margin-bottom:6px}
+.sub{text-align:center;color:#475569;margin-bottom:24px;font-weight:600;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+@media(max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:#FFF1F2;border-radius:28px;padding:22px 18px;text-align:center;border:4px solid #FB7185;border-bottom:8px solid #E11D48;box-shadow:0 8px 16px rgba(0,0,0,.08);cursor:pointer;transition:.2s;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+.card:nth-child(6n+2){background:#FEFCE8;border-color:#FACC15;border-bottom-color:#EAB308}
+.card:nth-child(6n+3){background:#F0F9FF;border-color:#38BDF8;border-bottom-color:#0284C7}
+.card:nth-child(6n+4){background:#F0FDF4;border-color:#4ADE80;border-bottom-color:#16A34A}
+.card:nth-child(6n+5){background:#FAF5FF;border-color:#C084FC;border-bottom-color:#9333EA}
+.card:nth-child(6n+6){background:#FFF7ED;border-color:#FB923C;border-bottom-color:#EA580C}
+.num{position:absolute;top:12px;left:14px;background:#FFF;color:#1E293B;font-family:'Fredoka',sans-serif;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:14px;border:2px solid rgba(0,0,0,.08)}
+.ico-ring{width:84px;height:84px;margin:4px auto 12px;background:#FFF;border-radius:50%;border:4px solid #FDE047;box-shadow:0 4px 0 rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;font-size:2.9rem}
+.ttl{font-size:1.35rem;font-weight:700;color:#BE123C;margin-bottom:6px}
+.card:nth-child(6n+2) .ttl{color:#A16207}.card:nth-child(6n+3) .ttl{color:#0369A1}.card:nth-child(6n+4) .ttl{color:#15803D}.card:nth-child(6n+5) .ttl{color:#7E22CE}.card:nth-child(6n+6) .ttl{color:#C2410C}
+.dsc{font-size:.94rem;color:#475569;margin-bottom:16px;line-height:1.45}
+.play-btn{width:100%;padding:11px;border-radius:50px;border:none;font-family:'Mali',sans-serif;font-weight:700;font-size:1rem;color:#FFF;background:#E11D48;box-shadow:0 4px 0 #9F1239;cursor:pointer}
+.card:nth-child(6n+2) .play-btn{background:#EAB308;color:#422006;box-shadow:0 4px 0 #A16207}.card:nth-child(6n+3) .play-btn{background:#0284C7;box-shadow:0 4px 0 #0369A1}.card:nth-child(6n+4) .play-btn{background:#16A34A;box-shadow:0 4px 0 #15803D}.card:nth-child(6n+5) .play-btn{background:#9333EA;box-shadow:0 4px 0 #7E22CE}.card:nth-child(6n+6) .play-btn{background:#EA580C;box-shadow:0 4px 0 #C2410C}
+.arena{display:none;background:#FFF;max-width:680px;margin:0 auto;padding:26px;border-radius:30px;border:4px solid #FB7185;box-shadow:0 12px 24px rgba(0,0,0,.1);text-align:center}
+.atop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.bemo{width:110px;height:110px;margin:10px auto 14px;background:#FFF1F2;border:5px solid #FDE047;border-radius:50%;box-shadow:0 6px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:4.2rem}
+.tbox{display:inline-block;background:#FFF1F2;color:#BE123C;padding:8px 22px;border-radius:18px;border:3px dashed #FB7185;font-size:1.45rem;font-weight:700;margin:8px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.obtn{font-family:'Fredoka',sans-serif;font-size:1.18rem;font-weight:700;padding:15px 10px;border-radius:20px;border:3px solid #FECDD3;background:#FFF1F2;color:#BE123C;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.obtn.ok{background:#4ADE80!important;border-color:#16A34A!important;color:#FFF!important}.obtn.no{background:#F87171!important;border-color:#DC2626!important;color:#FFF!important}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mcard{height:78px;border-radius:16px;border:3px solid #FB7185;background:#E11D48;color:#FFF;font-size:1.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mcard.flip{background:#FFF;color:#1E293B}.mcard.done{background:#DCFCE7;color:#15803D;border-color:#22C55E}
+.slots,.pool{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}.slots{min-height:48px;padding:8px;background:#F8FAFC;border-radius:14px;border:2px dashed #94A3B8}
+.tile{min-width:38px;height:38px;padding:0 10px;font-family:'Fredoka',sans-serif;font-size:1.15rem;font-weight:700;border-radius:10px;border:none;background:#E11D48;color:#FFF;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tile.pk{background:#16A34A}.tile:disabled{opacity:.3}.fb{font-size:1.15rem;font-weight:700;min-height:28px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><a href="index.html" class="btn">⬅️ กลับหน้าหลัก</a> <a href="unit7.html" class="btn y">📖 คำศัพท์ Unit 7</a></div>
+    <span class="tag">👩‍🏫 Teacher Ilham Walaeh</span>
+  </div>
+  <h1 class="eng">🍓 Yummy Fruits — 12 Fun Games!</h1>
+  <p class="sub">เลือกเล่นเกมสนุกๆ ครบทั้ง 12 เกม (แถวละ 3 เกม) สลับแนวฝึกคำศัพท์ผลไม้ได้เลยจ้า 🎮</p>
+  <div class="grid" id="menu"></div>
+  <div class="arena" id="arena">
+    <div class="atop"><button class="btn" style="background:#64748B;box-shadow:0 4px 0 #475569" onclick="back()">⬅️ เลือกเกมอื่น</button><span class="tag">⭐ คะแนน: <b id="sc">0</b></span></div>
+    <div id="body"></div><div class="fb" id="fb"></div><button class="btn" id="nxt" style="display:none" onclick="next()">ข้อถัดไป ➡️</button>
+  </div>
+</div>
+<script>
+const G=[
+["🃏","Flip & Match","พลิกการ์ดจับคู่ภาพผลไม้กับคำศัพท์ภาษาอังกฤษ 6 คู่"],["🖼️","Fruit Quiz","ดูภาพผลไม้ขนาดใหญ่แล้วทายคำศัพท์ภาษาอังกฤษ"],["🎧","Listen & Pick","ฟังเสียงอ่านคำศัพท์ผลไม้แล้วกดเลือกภาพให้ถูก"],["✅","True or False?","ดูภาพผลไม้กับคำศัพท์ที่แสดงว่าตรงกันหรือไม่"],
+["🔤","Word Spelling","เรียงตัวอักษรภาษาอังกฤษสะกดคำศัพท์ผลไม้"],["📖","Word & Meaning","อ่านคำศัพท์ภาษาอังกฤษแล้วเลือกความหมายภาษาไทย"],["🧺","Fruit Baskets","เลือกคำศัพท์ผลไม้ให้ตรงกับตะกร้าหมวดหมู่"],["⚡","Fruit Rush (30s)","แข่งทายผลไม้ทำคะแนนสูงสุดในเวลา 30 วินาที!"],
+["🔎","Guess the Fruit","อ่านคำใบ้สั้นๆ ภาษาอังกฤษแล้วทายว่าคือผลไม้อะไร"],["🧠","Odd One Out","หาข้อที่อยู่คนละกลุ่มกับเพื่อนอีก 3 ข้อในกลุ่ม"],["🍎🍰","Fresh or Treat?","แยกประเภทว่าเป็นผลไม้สดหรือขนม/รสชาติ"],["🧩","Sentence Builder","เรียงคำศัพท์เป็นประโยคภาษาอังกฤษเรื่องผลไม้"]
+];
+const D=[
+["🍎","Apple","แอปเปิล","Fresh","Fruit","A round red crunchy fruit.","I eat a red apple"],["🍏","Green apple","แอปเปิลเขียว","Fresh","Fruit","A green crunchy apple.","Green apple is crunchy"],
+["🍌","Banana","กล้วย","Fresh","Fruit","Long yellow fruit monkeys love.","Monkeys love yellow bananas"],["🍊","Orange","ส้ม","Fresh","Fruit","Round orange juicy fruit.","I like sweet oranges"],
+["🍇","Grape","องุ่น","Fresh","Fruit","Small purple fruits in a bunch.","Purple grapes are sweet"],["🍉","Watermelon","แตงโม","Fresh","Fruit","Big green outside red inside.","Watermelon is big and red"],
+["🥭","Mango","มะม่วง","Fresh","Fruit","Sweet yellow tropical fruit.","Yellow mango is yummy"],["🍍","Pineapple","สับปะรด","Fresh","Fruit","Yellow fruit with green crown.","Pineapple is sweet and sour"],
+["🍓","Strawberry","สตรอว์เบอร์รี","Fresh","Fruit","Small red heart-shaped berry.","Red strawberries are cute"],["🥥","Coconut","มะพร้าว","Fresh","Fruit","Brown shell with sweet water.","Coconut water is fresh"],
+["🍒","Cherry","เชอร์รี","Fresh","Fruit","Small red fruit on cakes.","Red cherries are sweet"],["🍑","Peach","ลูกพีช","Fresh","Fruit","Soft pink sweet fruit.","A pink peach is soft"],
+["🍐","Pear","ลูกแพร์","Fresh","Fruit","Sweet green juicy fruit.","A green pear is juicy"],["🥝","Kiwi","กีวี","Fresh","Fruit","Brown outside green inside.","Kiwi is green inside"],
+["🍋","Lemon","เลมอน","Fresh","Fruit","Yellow fruit that is very sour.","Yellow lemon is sour"],["🫐","Blueberry","บลูเบอร์รี","Fresh","Fruit","Tiny round dark blue berries.","Blueberries are dark blue"],
+["🥑","Avocado","อะโวคาโด","Fresh","Fruit","Green fruit with one big seed.","Green avocado is healthy"],["🍈","Melon","เมลอน","Fresh","Fruit","Round sweet green melon.","Sweet melon smells good"],
+["🍅","Tomato","มะเขือเทศ","Fresh","Fruit","Soft round red juicy fruit.","A red tomato is juicy"],["🫒","Olive","มะกอก","Fresh","Fruit","Small green oval fruit.","Green olives are small"],
+["🧃","Juice","น้ำผลไม้","Treat","Treat","Sweet drink made from fruit.","I drink cold fruit juice"],["🥗","Fruit salad","สลัดผลไม้","Treat","Treat","Cut fruits mixed in a bowl.","We eat healthy fruit salad"],
+["🍯","Jam","แยมผลไม้","Treat","Treat","Sweet fruit spread on bread.","Put strawberry jam on bread"],["🥧","Apple pie","พายแอปเปิล","Treat","Treat","Warm baked pie with apples.","Mom bakes an apple pie"],
+["🍰","Fruit cake","เค้กผลไม้","Treat","Treat","Soft cake with strawberries.","This fruit cake is yummy"],["🍦","Ice cream","ไอศกรีม","Treat","Treat","Cold sweet fruit dessert.","Mango ice cream is sweet"],
+["🥤","Smoothie","น้ำปั่น","Treat","Treat","Cold blended fruit drink.","Banana smoothie is yummy"],["🧺","Basket","ตะกร้า","Treat","Treat","We put fruits inside this.","Put apples in the basket"],
+["🍬","Sweet","หวาน","Taste","Treat","Tastes like sugar or mango.","Ripe bananas are very sweet"],["😖","Sour","เปรี้ยว","Taste","Treat","Tastes sharp like a lemon.","Lemons are yellow and sour"],
+["💦","Juicy","ฉ่ำน้ำ","Taste","Treat","Full of sweet water inside.","Watermelon is sweet and juicy"],["😋","Yummy","อร่อย","Taste","Treat","Tastes very good.","All fruits are very yummy"],
+["✨","Fresh","สดใหม่","Taste","Treat","Just picked from the tree.","Eat fresh fruit every day"],["🐘","Big","ใหญ่","Taste","Treat","Very large like a watermelon.","A watermelon is very big"],
+["🐜","Small","เล็ก","Taste","Treat","Very tiny like a cherry.","A cherry is very small"],["🌳","Tree","ต้นไม้","Taste","Treat","Tall plant where apples grow.","Apples grow on a tree"]
+];
+document.getElementById('menu').innerHTML=G.map((g,i)=>`<div class="card" onclick="play(${i+1})"><div><span class="num">GAME ${i+1}</span><div class="ico-ring">${g[0]}</div><div class="ttl eng">${g[1]}</div><div class="dsc">${g[2]}</div></div><button class="play-btn">เล่นเกมนี้ 🎮</button></div>`).join('');
+const GN={Fresh:"ผลไม้สด",Treat:"ของอร่อยจากผลไม้",Taste:"รสชาติและลักษณะ"};let sc=0,gm=1,tm=null,tl=30,cb=0;
+const sp=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)},sh=a=>[...a].sort(()=>Math.random()-.5),pts=p=>{sc+=p;document.getElementById('sc').innerText=sc};
+function play(id){gm=id;document.getElementById('menu').style.display='none';document.getElementById('arena').style.display='block';id===8?rush():next()}
+function back(){clearInterval(tm);document.getElementById('arena').style.display='none';document.getElementById('menu').style.display='grid'}
+function next(){
+  if(gm===8)return rush();const b=document.getElementById('body'),fb=document.getElementById('fb'),nx=document.getElementById('nxt');fb.innerHTML='';nx.style.display='none';
+  const tg=D[Math.floor(Math.random()*D.length)],ot=sh(D.filter(x=>x[1]!==tg[1])).slice(0,3),op=sh([tg,...ot]);
+  if(gm===1){const six=sh(D).slice(0,6);let dk=[];six.forEach((x,i)=>{dk.push({i,tp:'e',v:x[0],w:x[1]});dk.push({i,tp:'w',v:x[1],w:x[1]})});dk=sh(dk);window.fl=[];window.mt=0;b.innerHTML=`<b>🃏 จับคู่ภาพกับคำศัพท์ให้ครบ 6 คู่!</b><div class="mgrid">${dk.map((c,k)=>`<div class="mcard" id="m${k}" onclick="flip(${k},${c.i},'${c.tp}','${c.v}','${c.w}')">?</div>`).join('')}</div>`}
+  else if(gm===2){b.innerHTML=`<b>🖼️ ภาพนี้คือคำศัพท์ข้อใด?</b><div class="bemo">${tg[0]}</div><div class="opts">${op.map(o=>`<button class="obtn" onclick="chk(this,'${o[1]}','${tg[1]}')">${o[1]}</button>`).join('')}</div>`}
+  else if(gm===3){sp(tg[1]);b.innerHTML=`<b>🎧 ฟังเสียงอ่านแล้วกดเลือกภาพ!</b><br><button class="btn" style="margin:8px" onclick="sp('${tg[1]}')">🔊 ฟังอีกครั้ง</button><div class="opts">${op.map(o=>`<button class="obtn" style="font-size:2.6rem" onclick="chk(this,'${o[1]}','${tg[1]}')">${o[0]}</button>`).join('')}</div>`}
+  else if(gm===4){const m=Math.random()>.5,sw=m?tg[1]:ot[0][1];sp(sw);b.innerHTML=`<b>✅ ภาพนี้ตรงกับคำศัพท์หรือไม่?</b><div class="bemo">${tg[0]}</div><div class="tbox eng">${sw}</div><div class="opts"><button class="obtn" style="background:#DCFCE7;color:#15803D" onclick="tf(true,${m},'${tg[1]}')">✅ ใช่</button><button class="obtn" style="background:#FEE2E2;color:#B91C1C" onclick="tf(false,${m},'${tg[1]}')">❌ ไม่ใช่</button></div>`}
+  else if(gm===5){const cl=tg[1].replace(/\s+/g,'').toUpperCase();window.sa=cl;window.scu=[];b.innerHTML=`<b>🔤 เรียงตัวอักษร (${tg[2]})</b><div class="bemo">${tg[0]}</div><div class="slots" id="sl"></div><div class="pool">${sh(cl.split('')).map((c,i)=>`<button class="tile" id="l${i}" onclick="al('${c}',${i})">${c}</button>`).join('')}</div><button class="btn y" onclick="next()">🔄 ล้างคำตอบ</button>`}
+  else if(gm===6){sp(tg[1]);b.innerHTML=`<b>📖 "${tg[1]}" แปลว่าอะไร?</b><div class="bemo">${tg[0]}</div><div class="opts">${op.map(o=>`<button class="obtn" style="font-family:'Mali',sans-serif" onclick="chk(this,'${o[2]}','${tg[2]}')">${o[2]}</button>`).join('')}</div>`}
+  else if(gm===7){const df=sh(D.filter(x=>x[3]!==tg[3])).slice(0,3);b.innerHTML=`<b>🧺 คำใดอยู่ในหมวดนี้?</b><br><div class="tbox">${GN[tg[3]]}</div><div class="opts">${sh([tg,...df]).map(o=>`<button class="obtn" onclick="chk(this,'${o[1]}','${tg[1]}')">${o[0]} ${o[1]}</button>`).join('')}</div>`}
+  else if(gm===9){sp(tg[5]);b.innerHTML=`<b>🔎 อ่านคำใบ้แล้วทายคำศัพท์!</b><br><div class="tbox eng" style="font-size:1.15rem">"${tg[5]}"</div><div class="opts">${op.map(o=>`<button class="obtn" onclick="chk(this,'${o[1]}','${tg[1]}')">${o[0]} ${o[1]}</button>`).join('')}</div>`}
+  else if(gm===10){const gs=["Fresh","Treat","Taste"],mg=gs[Math.floor(Math.random()*3)],th=sh(D.filter(x=>x[3]===mg)).slice(0,3),od=sh(D.filter(x=>x[3]!==mg))[0];b.innerHTML=`<b>🧠 ข้อใดอยู่คนละกลุ่มกับเพื่อนอีก 3 ข้อ?</b><div>(อีก 3 ข้อคือ <b>${GN[mg]}</b>)</div><div class="opts">${sh([...th,od]).map(o=>`<button class="obtn" onclick="chk(this,'${o[1]}','${od[1]}')">${o[0]} ${o[1]}</button>`).join('')}</div>`}
+  else if(gm===11){sp(tg[1]);b.innerHTML=`<b>🍎🍰 คำนี้เป็นผลไม้สด หรือ ขนม/รสชาติ?</b><div class="bemo">${tg[0]}</div><div class="tbox eng">${tg[1]} (${tg[2]})</div><div class="opts"><button class="obtn" style="background:#DCFCE7;color:#15803D" onclick="chk(this,'Fruit','${tg[4]}')">🍎 ผลไม้สด</button><button class="obtn" style="background:#FEF3C7;color:#B45309" onclick="chk(this,'Treat','${tg[4]}')">🍰 ขนม / รสชาติ</button></div>`}
+  else if(gm===12){const ws=tg[6].split(' ');window.sna=ws.join(' ');window.snc=[];b.innerHTML=`<b>🧩 เรียงคำเป็นประโยค (${tg[2]})</b><div class="bemo">${tg[0]}</div><div class="slots" id="ws"></div><div class="pool">${sh(ws).map((w,i)=>`<button class="tile" id="w${i}" onclick="aw('${w}',${i})">${w}</button>`).join('')}</div><button class="btn y" onclick="next()">🔄 ล้างประโยค</button>`}
+}
+function rush(){clearInterval(tm);tl=30;cb=0;document.getElementById('nxt').style.display='none';document.getElementById('fb').innerHTML='';rQ();tm=setInterval(()=>{tl--;const e=document.getElementById('rt');if(e)e.innerText=tl;if(tl<=0){clearInterval(tm);document.getElementById('body').innerHTML=`<div style="font-size:4rem">⏱️🏆</div><h2>หมดเวลา 30 วิ!</h2><p style="margin:10px 0">คะแนน: <b>${sc}</b></p><button class="btn" onclick="rush()">⚡ เล่นอีกครั้ง!</button>`;document.getElementById('fb').innerHTML=''}},1000)}
+function rQ(){if(tl<=0)return;const tg=D[Math.floor(Math.random()*D.length)],op=sh([tg,...sh(D.filter(x=>x[1]!==tg[1])).slice(0,3)]);document.getElementById('body').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:700"><span>🔥 Combo x${cb+1}</span><span>⏱️ <span id="rt">${tl}</span> วิ</span></div><div class="bemo">${tg[0]}</div><div class="opts">${op.map(o=>`<button class="obtn" onclick="rC('${o[1]}','${tg[1]}')">${o[1]}</button>`).join('')}</div>`}
+function rC(c,a){const fb=document.getElementById('fb');if(c===a){cb++;const p=10+cb*2;pts(p);sp(a);fb.innerHTML=`⚡ +${p}!`;fb.style.color='#16A34A'}else{cb=0;fb.innerHTML=`❌ คือ "${a}"`;fb.style.color='#DC2626'}rQ()}
+function flip(k,i,tp,v,w){const el=document.getElementById('m'+k);if(el.classList.contains('flip')||el.classList.contains('done')||window.fl.length>=2)return;el.classList.add('flip');el.innerHTML=tp==='e'?v:`<span style="font-size:.9rem">${v}</span>`;if(tp==='w')sp(w);window.fl.push({k,i,w});if(window.fl.length===2){const[a,b]=window.fl;if(a.i===b.i){setTimeout(()=>{document.getElementById('m'+a.k).classList.add('done');document.getElementById('m'+b.k).classList.add('done');window.fl=[];window.mt++;pts(10);sp(a.w);if(window.mt===6){document.getElementById('fb').innerHTML='🎉 ครบ 6 คู่แล้ว!';document.getElementById('nxt').style.display='inline-block'}},300)}else{setTimeout(()=>{[a,b].forEach(x=>{const e=document.getElementById('m'+x.k);e.classList.remove('flip');e.innerHTML='?'});window.fl=[]},650)}}}
+function chk(btn,c,a){const fb=document.getElementById('fb');if(c===a){btn.classList.add('ok');pts(10);sp(a);fb.innerHTML='🎉 ถูกต้อง! (+10)';fb.style.color='#16A34A';document.getElementById('nxt').style.display='inline-block';document.querySelectorAll('.obtn').forEach(b=>b.disabled=true)}else{btn.classList.add('no');fb.innerHTML='❌ ลองใหม่นะ!';fb.style.color='#DC2626'}}
+function tf(ch,m,r){const fb=document.getElementById('fb');document.querySelectorAll('.obtn').forEach(b=>b.disabled=true);if(ch===m){pts(10);sp(r);fb.innerHTML='🎉 ถูกต้อง! (+10)';fb.style.color='#16A34A'}else{fb.innerHTML=`❌ คือ "${r}"`;fb.style.color='#DC2626'}document.getElementById('nxt').style.display='inline-block'}
+function al(c,i){document.getElementById('l'+i).disabled=true;window.scu.push(c);document.getElementById('sl').innerHTML+=`<div class="tile pk">${c}</div>`;if(window.scu.length===window.sa.length){const fb=document.getElementById('fb');if(window.scu.join('')===window.sa){pts(15);sp(window.sa);fb.innerHTML='🌟 สะกดถูก! (+15)';fb.style.color='#16A34A';document.getElementById('nxt').style.display='inline-block'}else{fb.innerHTML='❌ ยังไม่ถูก กดล้างคำตอบนะ!';fb.style.color='#DC2626'}}}
+function aw(w,i){document.getElementById('w'+i).disabled=true;window.snc.push(w);document.getElementById('ws').innerHTML+=`<div class="tile pk">${w}</div>`;if(window.snc.length===window.sna.split(' ').length){const fb=document.getElementById('fb'),bt=window.snc.join(' ');if(bt===window.sna){pts(20);sp(bt);fb.innerHTML=`🎉 "${bt}." (+20)`;fb.style.color='#16A34A';document.getElementById('nxt').style.display='inline-block'}else{fb.innerHTML='❌ ลองเรียงใหม่นะ!';fb.style.color='#DC2626'}}}
+</script>
+</body>
+</html>

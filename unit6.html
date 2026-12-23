@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6: Weather & Seasons (21 Words) - Teacher Ilham Walaeh</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Mali', sans-serif; background: linear-gradient(180deg, #EDE9FE 0%, #F5F3FF 100%); color: #1E293B; padding: 20px; }
+.eng { font-family: 'Fredoka', sans-serif; }
+.container { max-width: 1020px; margin: 0 auto; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; background: #FFF; padding: 14px 22px; border-radius: 25px; border: 3px solid #C4B5FD; margin-bottom: 22px; flex-wrap: wrap; gap: 10px; }
+.btn-back { text-decoration: none; background: #7C3AED; color: #FFF; padding: 10px 20px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 0 #5B21B6; }
+.teacher-tag { background: #FEF08A; color: #854D0E; padding: 6px 16px; border-radius: 50px; font-weight: 700; border: 2px dashed #FACC15; }
+.lesson-header { text-align: center; margin-bottom: 22px; }
+.lesson-header h1 { font-size: 2.4rem; color: #7C3AED; margin-bottom: 6px; }
+.lesson-header p { color: #475569; font-size: 1.05rem; font-weight: 700; }
+.action-bar { text-align: center; margin-bottom: 26px; }
+.btn-game { display: inline-block; background: #FACC15; color: #713F12; text-decoration: none; padding: 13px 28px; border-radius: 50px; font-weight: 700; font-size: 1.05rem; box-shadow: 0 4px 0 #CA8A04; }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-bottom: 40px; }
+.card { background: #FFF; border-radius: 26px; padding: 20px 16px; text-align: center; border: 3px solid #DDD6FE; border-bottom: 6px solid #C4B5FD; }
+.emoji { font-size: 4rem; display: block; margin-bottom: 8px; }
+.word { font-size: 1.65rem; color: #6D28D9; font-weight: 700; }
+.read { color: #64748B; font-size: 0.92rem; margin-bottom: 4px; }
+.meaning { font-size: 1.15rem; font-weight: 700; color: #1E293B; margin-bottom: 10px; }
+.sentence { background: #EDE9FE; padding: 9px 12px; border-radius: 14px; font-size: 0.92rem; color: #5B21B6; margin-bottom: 14px; }
+.btn-group { display: flex; justify-content: center; gap: 8px; }
+.btn-sound { background: #FACC15; color: #713F12; border: none; padding: 9px 14px; border-radius: 50px; font-family: 'Mali', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; box-shadow: 0 3px 0 #CA8A04; }
+.btn-sound.s-btn { background: #8B5CF6; color: #FFF; box-shadow: 0 3px 0 #6D28D9; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="top-bar"><a href="index.html" class="btn-back">⬅️ กลับหน้าหลัก</a><span class="teacher-tag">👩‍🏫 Teacher Ilham Walaeh</span></div>
+<div class="lesson-header"><h1 class="eng">⛅ Unit 6: Weather & Seasons</h1><p>สภาพอากาศและฤดูกาล — การ์ดคำศัพท์ครบทั้ง 21 คำ</p></div>
+<div class="action-bar"><a href="weather-game.html" class="btn-game">🎮 เล่นเกม Weather & Seasons (6 เกมสลับแนวสุดสนุก!)</a></div>
+<div class="vocab-grid">
+<div class="card"><span class="emoji">☀️</span><div class="word eng">1. Sunny</div><div class="read">(ซัน-นี)</div><div class="meaning">แดดจ้า / มีแดดออก</div><div class="sentence eng">"It is bright and sunny today."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Sunny')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('It is bright and sunny today.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">☁️</span><div class="word eng">2. Cloudy</div><div class="read">(คลาว-ดี)</div><div class="meaning">มีเมฆมาก</div><div class="sentence eng">"The sky looks very cloudy."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Cloudy')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('The sky looks very cloudy.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🌧️</span><div class="word eng">3. Rainy</div><div class="read">(เร-นี)</div><div class="meaning">ฝนตก</div><div class="sentence eng">"Take an umbrella on a rainy day."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Rainy')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Take an umbrella on a rainy day.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">💨</span><div class="word eng">4. Windy</div><div class="read">(วิน-ดี)</div><div class="meaning">ลมแรง</div><div class="sentence eng">"It is windy, let's fly a kite!"</div><div class="btn-group"><button class="btn-sound" onclick="speak('Windy')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('It is windy, let us fly a kite!')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">❄️</span><div class="word eng">5. Snowy</div><div class="read">(สโน-วี)</div><div class="meaning">หิมะตก</div><div class="sentence eng">"Children build a snowman on snowy days."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Snowy')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Children build a snowman on snowy days.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">⛈️</span><div class="word eng">6. Stormy</div><div class="read">(สตอร์-มี)</div><div class="meaning">มีพายุ</div><div class="sentence eng">"Stay indoors when it is stormy."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Stormy')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Stay indoors when it is stormy.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🌫️</span><div class="word eng">7. Foggy</div><div class="read">(ฟอก-กี)</div><div class="meaning">มีหมอกลงจัด</div><div class="sentence eng">"The mountain road is foggy."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Foggy')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('The mountain road is foggy.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🥵</span><div class="word eng">8. Hot</div><div class="read">(ฮ็อท)</div><div class="meaning">ร้อน</div><div class="sentence eng">"I drink cold water when it is hot."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Hot')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('I drink cold water when it is hot.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🥶</span><div class="word eng">9. Cold</div><div class="read">(โคลด)</div><div class="meaning">หนาว</div><div class="sentence eng">"Wear a thick coat when it is cold."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Cold')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Wear a thick coat when it is cold.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🌤️</span><div class="word eng">10. Warm</div><div class="read">(วอร์ม)</div><div class="meaning">อบอุ่น</div><div class="sentence eng">"The morning sunshine feels warm."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Warm')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('The morning sunshine feels warm.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🍃</span><div class="word eng">11. Cool</div><div class="read">(คูล)</div><div class="meaning">เย็นสบาย</div><div class="sentence eng">"The evening breeze is nice and cool."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Cool')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('The evening breeze is nice and cool.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🌸</span><div class="word eng">12. Spring</div><div class="read">(สปริง)</div><div class="meaning">ฤดูใบไม้ผลิ</div><div class="sentence eng">"Colorful flowers bloom in spring."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Spring')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Colorful flowers bloom in spring.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🏖️</span><div class="word eng">13. Summer</div><div class="read">(ซัม-เมอะ)</div><div class="meaning">ฤดูร้อน</div><div class="sentence eng">"We go to the beach in summer."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Summer')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('We go to the beach in summer.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🍂</span><div class="word eng">14. Autumn</div><div class="read">(ออ-ทัม)</div><div class="meaning">ฤดูใบไม้ร่วง</div><div class="sentence eng">"Leaves turn orange and fall in autumn."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Autumn')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Leaves turn orange and fall in autumn.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">⛄</span><div class="word eng">15. Winter</div><div class="read">(วิน-เทอะ)</div><div class="meaning">ฤดูหนาว</div><div class="sentence eng">"Winter is the coldest season."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Winter')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Winter is the coldest season.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🌈</span><div class="word eng">16. Rainbow</div><div class="read">(เรน-โบ)</div><div class="meaning">รุ้งกินน้ำ</div><div class="sentence eng">"A pretty rainbow appears after the rain."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Rainbow')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('A pretty rainbow appears after the rain.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">⚡</span><div class="word eng">17. Lightning</div><div class="read">(ไลท-นิง)</div><div class="meaning">ฟ้าแลบ / ฟ้าผ่า</div><div class="sentence eng">"We saw bright lightning in the sky."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Lightning')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('We saw bright lightning in the sky.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🔊</span><div class="word eng">18. Thunder</div><div class="read">(ธัน-เดอะ)</div><div class="meaning">ฟ้าร้อง</div><div class="sentence eng">"The loud thunder scared my puppy."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Thunder')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('The loud thunder scared my puppy.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">☂️</span><div class="word eng">19. Umbrella</div><div class="read">(อัม-เบรล-ละ)</div><div class="meaning">ร่ม</div><div class="sentence eng">"Open your umbrella so you stay dry."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Umbrella')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('Open your umbrella so you stay dry.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🧥</span><div class="word eng">20. Raincoat</div><div class="read">(เรน-โคท)</div><div class="meaning">เสื้อกันฝน</div><div class="sentence eng">"I wear a yellow raincoat to school."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Raincoat')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('I wear a yellow raincoat to school.')">🗣️ ประโยค</button></div></div>
+<div class="card"><span class="emoji">🌡️</span><div class="word eng">21. Temperature</div><div class="read">(เทม-พระ-เชอะ)</div><div class="meaning">อุณหภูมิ</div><div class="sentence eng">"The temperature is 30 degrees today."</div><div class="btn-group"><button class="btn-sound" onclick="speak('Temperature')">🔊 คำศัพท์</button><button class="btn-sound s-btn" onclick="speak('The temperature is 30 degrees today.')">🗣️ ประโยค</button></div></div>
+</div>
+</div>
+<script>function speak(t){window.speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(t);m.lang='en-US';m.rate=0.85;window.speechSynthesis.speak(m);}</script>
+</body>
+</html>

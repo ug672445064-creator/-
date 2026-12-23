@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonus Unit: Islamic & Good Manners (36 Words) - Teacher Ilham Walaeh</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#E0F2FE 0%,#FEF9C3 50%,#DCFCE7 100%);color:#1E293B;min-height:100vh;padding:18px}
+.eng{font-family:'Fredoka',sans-serif}.wrap{max-width:1060px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;background:#FFF;padding:14px 22px;border-radius:26px;border:4px solid #0284C7;box-shadow:0 6px 0 #7DD3FC;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.btn{text-decoration:none;background:#0284C7;color:#FFF;padding:10px 20px;border-radius:50px;font-weight:700;box-shadow:0 4px 0 #075985;display:inline-block}
+.tag{background:#FEF08A;color:#854D0E;padding:6px 16px;border-radius:50px;font-weight:700;border:2px dashed #EAB308}
+.hero{text-align:center;margin-bottom:26px}
+.hero h1{font-size:2.35rem;color:#075985;text-shadow:2px 2px 0 #BAE6FD;margin-bottom:6px}
+.hero p{color:#475569;font-size:1.08rem;font-weight:600;margin-bottom:16px}
+.btn-y{display:inline-block;background:#FACC15;color:#713F12;text-decoration:none;padding:14px 28px;border-radius:50px;font-weight:700;font-size:1.08rem;box-shadow:0 5px 0 #CA8A04;transition:.2s}
+.btn-y:hover{transform:translateY(-3px);background:#FDE047}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:36px}
+@media(max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{border-radius:28px;padding:22px 16px;text-align:center;border:4px solid #38BDF8;border-bottom:8px solid #0284C7;background:#F0F9FF;box-shadow:0 8px 16px rgba(0,0,0,.08);transition:.2s;position:relative}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+.card:nth-child(4n+2){background:#FEFCE8;border-color:#FACC15;border-bottom-color:#EAB308}
+.card:nth-child(4n+3){background:#F0FDF4;border-color:#4ADE80;border-bottom-color:#16A34A}
+.card:nth-child(4n+4){background:#FFF1F2;border-color:#F472B6;border-bottom-color:#EC4899}
+.num{position:absolute;top:12px;left:14px;background:#FFF;color:#1E293B;font-family:'Fredoka',sans-serif;font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:20px;border:2px solid rgba(0,0,0,.08)}
+.emo-wrap{width:96px;height:96px;margin:4px auto 12px;border-radius:50%;background:#FFF;border:5px solid #FDE047;box-shadow:0 5px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.w{font-size:1.65rem;color:#1E293B;font-weight:700}
+.r{color:#64748B;font-size:.92rem;margin-bottom:4px}
+.m{font-size:1.18rem;font-weight:700;color:#0369A1;margin-bottom:10px}
+.card:nth-child(4n+2) .m{color:#A16207}.card:nth-child(4n+3) .m{color:#15803D}.card:nth-child(4n+4) .m{color:#BE185D}
+.s{background:rgba(255,255,255,.85);padding:9px 12px;border-radius:16px;font-size:.92rem;color:#334155;margin-bottom:14px;border:2px dashed rgba(0,0,0,.12)}
+.btns{display:flex;justify-content:center;gap:8px}
+.bs{background:#FACC15;color:#713F12;border:none;padding:9px 14px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 3px 0 #CA8A04}
+.bs2{background:#0284C7;color:#FFF;box-shadow:0 3px 0 #075985}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html" class="btn">⬅️ กลับหน้าหลัก</a>
+    <span class="tag">👩‍🏫 Teacher Ilham Walaeh</span>
+  </div>
+  <div class="hero">
+    <h1 class="eng">🕌 Bonus Unit: Islamic & Good Manners</h1>
+    <p>คำศัพท์อิสลามและมารยาทดีในชีวิตประจำวัน 36 คำ พร้อมเสียงอ่านและเกม 12 โหมด!</p>
+    <a href="bonus-game.html" class="btn-y">🎮 เล่นเกม Bonus Unit (12 เกมสลับแนวสุดสนุก เล่นได้ทั้งหมดเลยจ้า!)</a>
+  </div>
+  <div class="grid" id="list"></div>
+</div>
+<script>
+const V=[
+["🕌","Mosque","(มอสค)","มัสยิด","We pray together at the mosque."],["📖","Quran","(กุร-อาน)","คัมภีร์อัลกุรอาน","I read the Holy Quran every day."],["🤲","Dua","(ดุ-อา)","การขอดุอาอ์ / อธิษฐาน","Make a good dua before eating."],["🧎","Prayer","(แพร-เออะ)","การละหมาด","Prayer brings peace to my heart."],
+["🌙","Fasting","(ฟาส-ทิง)","การถือศีลอด","We practice fasting in Ramadan."],["🎉","Eid","(อีด)","วันรื่นเริงอิดิลฟิฏรี/อัฎฮา","Happy Eid to my family!"],["🧕","Hijab","(ฮิ-ญาบ)","ผ้าคลุมศีรษะมุสลีมะห์","She wears a pretty blue hijab."],["🧢","Kufi","(คู-ฟี)","หมวกกะปิเยาะห์","He wears a clean white kufi."],
+["👋","Peace","(พีซ)","สันติสุข / ความสงบ","Assalamu Alaikum means peace."],["💚","Kindness","(ไคนด-เนส)","ความเมตตากรุณา","Show kindness to everyone."],["🤝","Share","(แชร์)","แบ่งปัน","Good friends share toys and snacks."],["🆘","Help","(เฮลพ)","ช่วยเหลือ","I help my mom and dad at home."],
+["😊","Smile","(สไมล)","รอยยิ้ม","A warm smile is charity."],["🙏","Thank you","(แธงค ยู)","ขอบคุณ / ญาซากัลลอฮ์","Say thank you for every gift."],["💐","Sorry","(ซอ-รี)","ขอโทษ","Say sorry when you make a mistake."],["✨","Please","(พลีส)","กรุณา / ได้โปรด","Say please when asking for help."],
+["💎","Honest","(ออ-เนสท)","ซื่อสัตย์","Always be honest and truthful."],["🙇","Respect","(ริ-สเพคท)","ความเคารพ","Respect parents and teachers."],["🧼","Clean","(คลีน)","สะอาด","Cleanliness is part of faith."],["💧","Water","(วอ-เทอะ)","น้ำสะอาด (อาบน้ำละหมาด)","Wash hands with clean water."],
+["🪙","Charity","(แช-ริ-ที)","การทำทาน / ซอดาเกาะห์","Give charity to help the poor."],["👨‍👩‍👧‍👦","Family","(แฟม-มิ-ลี)","ครอบครัว","I love my sweet family."],["🧑‍🤝‍🧑","Friend","(เฟรนด)","เพื่อนที่ดี","Be a kind and helpful friend."],["💖","Love","(ลัฟ)","ความรัก","Allah loves those who do good."],
+["🕊️","Mercy","(เมอร์-ซี)","ความเมตตา","Be gentle and show mercy."],["🌟","Blessing","(เบลส-ซิง)","ความจำเริญ / บะรอกะห์","Say Bismillah for blessing."],["👍","Good","(กูด)","ความดี","Do good deeds every single day."],["🌅","Morning","(มอร์-นิง)","ตอนเช้า","Say Alhamdulillah in the morning."],
+["🌙","Night","(ไนท)","ตอนกลางคืน","Pray before sleeping at night."],["📚","Study","(สตัด-ดี)","ตั้งใจเรียน","Study hard to gain knowledge."],["👀","Read","(รีด)","อ่านหนังสือ","Read good books every day."],["🎓","Learn","(เลิร์น)","เรียนรู้","We love to learn new words."],
+["🗓️","Friday","(ไฟร-เด)","วันศุกร์ (วันญุมอะห์)","Friday is a blessed day."],["🌴","Date palm","(เดท ปาล์ม)","อินทผลัม","Eat sweet dates at sunset."],["🕯️","Lantern","(แลน-เทิร์น)","โคมไฟรอมฎอน","Light up the pretty lantern."],["🌍","Earth","(เอิร์ธ)","โลกของเรา","Take care of Allah's green Earth."]
+];
+document.getElementById('list').innerHTML=V.map((v,i)=>`
+<div class="card">
+  <span class="num">#${i+1}</span>
+  <div class="emo-wrap">${v[0]}</div>
+  <div class="w eng">${v[1]}</div>
+  <div class="r">${v[2]}</div>
+  <div class="m">${v[3]}</div>
+  <div class="s eng">"${v[4]}"</div>
+  <div class="btns">
+    <button class="bs" onclick="sp('${v[1]}')">🔊 คำศัพท์</button>
+    <button class="bs bs2" onclick="sp('${v[4]}')">🗣️ ประโยค</button>
+  </div>
+</div>`).join('');
+function sp(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+</script>
+</body>
+</html>

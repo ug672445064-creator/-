@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semester Pacing Calendar - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FEFCE8 0%,#F0F9FF 50%,#ECFDF5 100%);min-height:100vh;padding:18px;color:#1E293B}
+.wrap{max-width:1180px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#0369A1;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #7DD3FC;box-shadow:0 4px 0 #38BDF8;cursor:pointer;font-family:'Mali',sans-serif}
+.btn-print{background:#16A34A;color:#FFF;border-color:#15803D;box-shadow:0 4px 0 #166534}
+header{background:linear-gradient(135deg,#0284C7,#7C3AED);color:#FFF;padding:20px;border-radius:28px;text-align:center;margin-bottom:18px;border-bottom:8px solid #0369A1}
+header h1{font-family:'Fredoka','Mali',sans-serif;font-size:1.85rem}
+
+.grid-20{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:960px){.grid-20{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid-20{grid-template-columns:1fr}}
+
+.wk-card{background:#FFF;border:2.5px solid #BAE6FD;border-bottom:6px solid #0284C7;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.wk-card.exam{border-color:#FCA5A5;border-bottom-color:#E11D48;background:#FFF1F2}
+.wk-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem;color:#0369A1}
+.wk-card.exam .wk-head{color:#BE123C}
+.wk-card input,.wk-card textarea{width:100%;border:1.5px solid #E2E8F0;border-radius:10px;padding:5px 8px;font-family:'Mali',sans-serif;font-size:.82rem;outline:none;resize:none}
+.wk-card input:focus,.wk-card textarea:focus{border-color:#38BDF8}
+.done-chk{display:flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:#15803D;cursor:pointer}
+
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  body{background:#FFF!important;padding:0!important}
+  .top-bar{display:none!important}
+  header{background:#FFF!important;color:#000!important;border:2px solid #000!important;padding:10px!important;margin-bottom:10px!important}
+  .grid-20{grid-template-columns:repeat(5,1fr)!important;gap:6px!important}
+  .wk-card{border:1px solid #000!important;padding:6px!important;border-radius:8px!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <button class="btn-pill btn-print" onclick="window.print()">🖨️ พิมพ์แผนทั้งเทอม (A4 แนวนอน)</button>
+  </div>
+  <header>
+    <h1>🗺️ Semester Pacing Calendar (20 สัปดาห์)</h1>
+    <p>วางแผนการสอนตลอดภาคเรียน แก้ไขได้ทุกช่องและบันทึกอัตโนมัติในเครื่อง</p>
+  </header>
+
+  <div class="grid-20" id="grid"></div>
+</div>
+
+<script>
+const DEFAULT_WKS = Array.from({length:20},(_,i)=>{
+  const w = i+1;
+  if(w===10) return {wk:w, title:'สอบกลางภาค (Midterm)', note:'ทบทวน Unit 1–5', exam:true, done:false};
+  if(w===20) return {wk:w, title:'สอบปลายภาค (Final)', note:'ทบทวน Unit 6–12', exam:true, done:false};
+  const u = Math.min(12, w < 10 ? Math.ceil(w*0.65) : 5 + Math.ceil((w-10)*0.75));
+  return {wk:w, title:`Unit ${u}`, note:'สอนคำศัพท์ + ประโยค + ใบงาน', exam:false, done:false};
+});
+
+let wks = JSON.parse(localStorage.getItem('ewk_pacing') || 'null') || DEFAULT_WKS;
+function save(){ localStorage.setItem('ewk_pacing', JSON.stringify(wks)); }
+
+function upd(i, k, v){ wks[i][k] = v; save(); }
+function render(){
+  document.getElementById('grid').innerHTML = wks.map((w,i)=>`
+    <div class="wk-card ${w.exam?'exam':''}">
+      <div class="wk-head">
+        <span>สัปดาห์ที่ ${w.wk}</span>
+        <label class="done-chk"><input type="checkbox" ${w.done?'checked':''} onchange="upd(${i},'done',this.checked)"> เสร็จแล้ว</label>
+      </div>
+      <input type="text" value="${w.title}" oninput="upd(${i},'title',this.value)" placeholder="หัวข้อ/ยูนิต...">
+      <textarea rows="2" oninput="upd(${i},'note',this.value)" placeholder="กิจกรรม / หมายเหตุ...">${w.note}</textarea>
+    </div>`).join('');
+}
+render();
+</script>
+</body>
+</html>

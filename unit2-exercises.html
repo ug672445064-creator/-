@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2: Cute Animals - 12 Full A4 Worksheets</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fredoka', 'Mali', sans-serif;
+    background: linear-gradient(180deg, #DCFCE7 0%, #FEFCE8 50%, #E0F2FE 100%);
+    color: #1E293B;
+    padding: 20px 14px 60px;
+  }
+
+  /* แถบปุ่มด้านบน */
+  .top-bar {
+    max-width: 820px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    background: #FFF;
+    color: #15803D;
+    border: 2.5px solid #86EFAC;
+    box-shadow: 0 4px 0 #16A34A;
+    padding: 9px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-print {
+    background: #16A34A;
+    color: #FFF;
+    border-color: #16A34A;
+    box-shadow: 0 4px 0 #15803D;
+  }
+
+  /* กล่องเมนูเลือกใบงาน 1-12 (ไม่พิมพ์ออกกระดาษ) */
+  .nav-hub {
+    max-width: 820px;
+    margin: 0 auto 28px;
+    background: #FFFFFF;
+    border: 4px solid #86EFAC;
+    border-bottom: 8px solid #16A34A;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 24px rgba(22,163,74,0.12);
+  }
+  .nav-hub h1 { text-align: center; color: #15803D; font-size: 1.75rem; margin-bottom: 4px; }
+  .nav-hub p { text-align: center; color: #64748B; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hub-box {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    text-decoration: none; background: #F0FDF4; border: 2.5px solid #BBF7D0;
+    border-bottom: 5px solid #4ADE80; border-radius: 16px; padding: 10px 8px; color: #166534;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .hub-box:hover { transform: translateY(-4px); background: #DCFCE7; border-color: #22C55E; }
+  .hub-num { background: #16A34A; color: #FFF; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 4px; }
+  .hub-ico { font-size: 1.5rem; margin-bottom: 2px; }
+  .hub-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+
+  .back-top {
+    font-size: 0.8rem; color: #15803D; text-decoration: none; font-weight: 700;
+    background: #DCFCE7; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* หน้ากระดาษ A4 เต็มแผ่นพอดี */
+  .page {
+    background: #FFF;
+    width: 100%;
+    max-width: 794px;
+    min-height: 1120px;
+    margin: 0 auto 34px;
+    padding: 30px 36px 24px;
+    border: 4px solid #86EFAC;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(22,163,74,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .page-top { width: 100%; }
+
+  /* หัวกระดาษ + กล่องใส่คะแนนมุมขวาบน */
+  .a4-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3.5px dashed #86EFAC;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .ws-pill {
+    display: inline-block;
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+    border: 1.5px solid #86EFAC;
+  }
+  .a4-title-wrap h2 { font-size: 1.7rem; color: #15803D; line-height: 1.2; }
+  .a4-title-wrap p { color: #64748B; font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+
+  /* กล่องใส่คะแนนมุมขวาบน */
+  .score-corner {
+    border: 3px solid #16A34A;
+    background: #F0FDF4;
+    border-radius: 16px;
+    padding: 8px 18px;
+    text-align: center;
+    min-width: 125px;
+    box-shadow: 0 4px 0 #16A34A;
+  }
+  .score-corner small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #15803D;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .score-corner strong {
+    font-size: 1.25rem;
+    color: #166534;
+    white-space: nowrap;
+  }
+
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #F0FDF4;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    border: 2px solid #BBF7D0;
+  }
+
+  /* พื้นที่กิจกรรมขยายเต็มแผ่น A4 */
+  .activities-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .act-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2.5px solid #BBF7D0;
+    border-radius: 18px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+  }
+  .act-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #16A34A;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .inst { font-size: 1.04rem; font-weight: 700; color: #166534; margin-bottom: 10px; }
+  .content { font-size: 1.1rem; line-height: 2.05; }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #FEF9C3;
+    padding: 9px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    justify-content: center;
+    border: 2px dashed #FACC15;
+  }
+  .word-bank span {
+    background: #FFF;
+    padding: 3px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #EAB308;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .line { display: inline-block; border-bottom: 2px dotted #64748B; min-width: 125px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .draw-box {
+    height: 190px;
+    border: 3px dashed #86EFAC;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    margin: 8px 0;
+    font-size: 1.08rem;
+  }
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 14px;
+    border: 2px solid #DCFCE7;
+    border-radius: 10px;
+    margin-bottom: 7px;
+  }
+
+  .page-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 2px dashed #BBF7D0;
+    font-size: 0.88rem;
+    color: #64748B;
+    font-weight: 600;
+  }
+
+  @media (max-width: 680px) {
+    .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .page { min-height: auto; padding: 20px 16px; }
+  }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .top-bar, .nav-hub, .back-top { display: none !important; }
+    .page {
+      border: 2.5px solid #16A34A;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      height: 280mm;
+      min-height: 280mm;
+      max-width: 100%;
+      padding: 20px 26px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="top">
+  <a href="exercises.html" class="btn">← Back to All Units</a>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Print All 12 Worksheets (A4)</button>
+</div>
+
+<!-- ========== กล่องเมนูเลือกใบงาน 1–12 ========== -->
+<div class="nav-hub">
+  <h1>🦁 Unit 2: Cute Animals</h1>
+  <p>Select a worksheet box below to jump right to it • 12 Full A4 Worksheets (3 Activities Each)</p>
+  <div class="hub-grid">
+    <a href="#ws1" class="hub-box"><span class="hub-num">WS 1</span><span class="hub-ico">🦁</span><span class="hub-title">Animal Vocabulary</span></a>
+    <a href="#ws2" class="hub-box"><span class="hub-num">WS 2</span><span class="hub-ico">🐶</span><span class="hub-title">Farm & Pet Animals</span></a>
+    <a href="#ws3" class="hub-box"><span class="hub-num">WS 3</span><span class="hub-ico">🔤</span><span class="hub-title">Missing Letters</span></a>
+    <a href="#ws4" class="hub-box"><span class="hub-num">WS 4</span><span class="hub-ico">🌿</span><span class="hub-title">Animal Habitats</span></a>
+    <a href="#ws5" class="hub-box"><span class="hub-num">WS 5</span><span class="hub-ico">🏃</span><span class="hub-title">What Can They Do?</span></a>
+    <a href="#ws6" class="hub-box"><span class="hub-num">WS 6</span><span class="hub-ico">📏</span><span class="hub-title">Big or Small?</span></a>
+    <a href="#ws7" class="hub-box"><span class="hub-num">WS 7</span><span class="hub-ico">🎨</span><span class="hub-title">Animal Colors</span></a>
+    <a href="#ws8" class="hub-box"><span class="hub-num">WS 8</span><span class="hub-ico">🔢</span><span class="hub-title">Count the Animals</span></a>
+    <a href="#ws9" class="hub-box"><span class="hub-num">WS 9</span><span class="hub-ico">✅</span><span class="hub-title">True or False</span></a>
+    <a href="#ws10" class="hub-box"><span class="hub-num">WS 10</span><span class="hub-ico">🧩</span><span class="hub-title">Who Am I?</span></a>
+    <a href="#ws11" class="hub-box"><span class="hub-num">WS 11</span><span class="hub-ico">📖</span><span class="hub-title">Reading Story</span></a>
+    <a href="#ws12" class="hub-box"><span class="hub-num">WS 12</span><span class="hub-ico">✏️</span><span class="hub-title">Draw & Write</span></a>
+  </div>
+</div>
+
+<!-- ========== WORKSHEET 1 ========== -->
+<div class="page" id="ws1">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 1 / 12</span>
+        <h2>🦁 Animal Vocabulary</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Trace & Copy</span>
+      <div class="inst">Write each animal word 2 times neatly.</div>
+      <div class="content grid2">
+        <div>1. lion : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>2. tiger : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>3. elephant : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>4. monkey : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>5. rabbit : <span class="line"></span></div><div><span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Picture & Word</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 🦁</span><span>( &nbsp;&nbsp; ) rabbit</span></div>
+        <div class="match-row"><span>2. 🐘</span><span>( &nbsp;&nbsp; ) monkey</span></div>
+        <div class="match-row"><span>3. 🐒</span><span>( &nbsp;&nbsp; ) lion</span></div>
+        <div class="match-row"><span>4. 🐰</span><span>( &nbsp;&nbsp; ) tiger</span></div>
+        <div class="match-row"><span>5. 🐯</span><span>( &nbsp;&nbsp; ) elephant</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Animal Word</span>
+      <div class="inst">Find and circle the animal in each line.</div>
+      <div class="content">
+        <p>1. book &nbsp;&nbsp;&nbsp;&nbsp; <b>lion</b> &nbsp;&nbsp;&nbsp;&nbsp; pencil &nbsp;&nbsp;&nbsp;&nbsp; chair</p>
+        <p>2. apple &nbsp;&nbsp;&nbsp;&nbsp; shoe &nbsp;&nbsp;&nbsp;&nbsp; <b>rabbit</b> &nbsp;&nbsp;&nbsp;&nbsp; desk</p>
+        <p>3. <b>monkey</b> &nbsp;&nbsp;&nbsp;&nbsp; shirt &nbsp;&nbsp;&nbsp;&nbsp; car &nbsp;&nbsp;&nbsp;&nbsp; bus</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 2 ========== -->
+<div class="page" id="ws2">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 2 / 12</span>
+        <h2>🐶 Farm & Pet Animals</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write the correct animal name under each clue.</div>
+      <div class="word-bank"><span>dog</span><span>cat</span><span>cow</span><span>duck</span><span>pig</span></div>
+      <div class="content">
+        <p>1. It says "Meow": <span class="line" style="min-width:160px;"></span></p>
+        <p>2. It gives us milk: <span class="line" style="min-width:160px;"></span></p>
+        <p>3. It says "Woof": <span class="line" style="min-width:160px;"></span></p>
+        <p>4. It says "Quack": <span class="line" style="min-width:160px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Pet or Farm?</span>
+      <div class="inst">Circle <b>Pet</b> or <b>Farm</b> for each animal.</div>
+      <div class="content grid2">
+        <div>1. 🐶 Dog → ( Pet / Farm )</div><div>2. 🐄 Cow → ( Pet / Farm )</div>
+        <div>3. 🐱 Cat → ( Pet / Farm )</div><div>4. 🐖 Pig → ( Pet / Farm )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw Your Favorite Pet</span>
+      <div class="inst">Draw a cute pet and write its name.</div>
+      <div class="draw-box">Draw here! 🐾</div>
+      <p style="text-align:center;">My pet is a <span class="line" style="min-width:180px;"></span>.</p>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 3 ========== -->
+<div class="page" id="ws3">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 3 / 12</span>
+        <h2>🔤 Missing Letters & Spelling</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Fill in the Missing Letter</span>
+      <div class="inst">Complete each animal word.</div>
+      <div class="content grid2">
+        <div>1. C _ T</div><div>2. D _ G</div>
+        <div>3. B _ R D</div><div>4. F _ S H</div>
+        <div>5. L _ O N</div><div>6. B _ A R</div>
+        <div>7. F R _ G</div><div>8. D _ C K</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Unscramble the Words</span>
+      <div class="inst">Put the letters in the correct order.</div>
+      <div class="content grid2">
+        <div>1. O - D - G → <span class="line"></span></div>
+        <div>2. T - A - C → <span class="line"></span></div>
+        <div>3. S - H - I - F → <span class="line"></span></div>
+        <div>4. D - R - I - B → <span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Correct Spelling</span>
+      <div class="inst">Choose the word that is spelled correctly.</div>
+      <div class="content">
+        <p>1. ( <b>tiger</b> / <b>teger</b> ) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2. ( <b>rabit</b> / <b>rabbit</b> )</p>
+        <p>3. ( <b>monky</b> / <b>monkey</b> ) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4. ( <b>panda</b> / <b>penda</b> )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 4 ========== -->
+<div class="page" id="ws4">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 4 / 12</span>
+        <h2>🌿 Animal Habitats</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Sort the Animals</span>
+      <div class="inst">Write each animal in the correct group.</div>
+      <div class="word-bank"><span>fish</span><span>lion</span><span>whale</span><span>monkey</span><span>shark</span><span>tiger</span></div>
+      <div class="content">
+        <p><b>🌳 Forest / Jungle:</b> <span class="line" style="min-width:340px;"></span></p>
+        <p><b>🌊 Ocean / Water:</b> <span class="line" style="min-width:340px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Complete the Sentences</span>
+      <div class="inst">Fill in the blank with <b>water</b>, <b>trees</b>, or <b>farm</b>.</div>
+      <div class="content">
+        <p>1. A fish lives in the <span class="line" style="min-width:160px;"></span>.</p>
+        <p>2. A monkey climbs in the <span class="line" style="min-width:160px;"></span>.</p>
+        <p>3. A cow lives on a <span class="line" style="min-width:160px;"></span>.</p>
+        <p>4. A dolphin swims in the <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Match Animal to Home</span>
+      <div class="inst">Write the correct letter (A–C) inside the brackets.</div>
+      <div class="content">
+        <p>1. Bird ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; A. Ocean</p>
+        <p>2. Shark ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; B. Nest in a tree</p>
+        <p>3. Lion ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; C. Savanna / Jungle</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 5 ========== -->
+<div class="page" id="ws5">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 5 / 12</span>
+        <h2>🏃 What Can They Do?</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 11</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Circle the Correct Verb</span>
+      <div class="inst">Choose the right action for each animal.</div>
+      <div class="content">
+        <p>1. A bird can ( <b>fly</b> / <b>swim</b> ).</p>
+        <p>2. A fish can ( <b>run</b> / <b>swim</b> ).</p>
+        <p>3. A frog can ( <b>jump</b> / <b>fly</b> ).</p>
+        <p>4. A cheetah can ( <b>run</b> / <b>fly</b> ) very fast.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer Yes or No</span>
+      <div class="inst">Read the question and circle <b>Yes</b> or <b>No</b>.</div>
+      <div class="content grid2">
+        <div>1. Can a dog fly? ( Yes / No )</div>
+        <div>2. Can a duck swim? ( Yes / No )</div>
+        <div>3. Can a rabbit hop? ( Yes / No )</div>
+        <div>4. Can a cow sing? ( Yes / No )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Write Your Own Sentence</span>
+      <div class="inst">Finish the sentences with an animal name.</div>
+      <div class="content">
+        <p>1. A <span class="line" style="min-width:150px;"></span> can fly high in the sky.</p>
+        <p>2. A <span class="line" style="min-width:150px;"></span> can swim in the sea.</p>
+        <p>3. A <span class="line" style="min-width:150px;"></span> can jump very high.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 6 ========== -->
+<div class="page" id="ws6">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 6 / 12</span>
+        <h2>📏 Big or Small?</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Write Big or Small</span>
+      <div class="inst">Describe the size of each animal.</div>
+      <div class="content grid2">
+        <div>1. 🐘 Elephant: <span class="line" style="min-width:100px;"></span></div>
+        <div>2. 🐜 Ant: <span class="line" style="min-width:100px;"></span></div>
+        <div>3. 🐋 Whale: <span class="line" style="min-width:100px;"></span></div>
+        <div>4. 🐭 Mouse: <span class="line" style="min-width:100px;"></span></div>
+        <div>5. 🦒 Giraffe: <span class="line" style="min-width:100px;"></span></div>
+        <div>6. 🐝 Bee: <span class="line" style="min-width:100px;"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Correct Adjective</span>
+      <div class="inst">Pick the best word to describe each animal.</div>
+      <div class="content">
+        <p>1. A giraffe has a ( <b>long</b> / <b>short</b> ) neck.</p>
+        <p>2. A turtle is ( <b>fast</b> / <b>slow</b> ).</p>
+        <p>3. A rabbit has ( <b>long</b> / <b>short</b> ) ears.</p>
+        <p>4. A lion is ( <b>strong</b> / <b>weak</b> ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw One BIG and One SMALL Animal</span>
+      <div class="content grid2">
+        <div class="draw-box" style="height:175px;">BIG Animal</div>
+        <div class="draw-box" style="height:175px;">SMALL Animal</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 7 ========== -->
+<div class="page" id="ws7">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 7 / 12</span>
+        <h2>🎨 Animal Colors</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write the correct color for each animal.</div>
+      <div class="word-bank"><span>yellow</span><span>pink</span><span>green</span><span>white</span><span>gray</span></div>
+      <div class="content">
+        <p>1. A frog is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>2. An elephant is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>3. A duckling is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>4. A pig is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>5. A polar bear is <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Two-Color Animals</span>
+      <div class="inst">Complete the missing color.</div>
+      <div class="content">
+        <p>1. 🐼 Panda → black and <span class="line" style="min-width:160px;"></span></p>
+        <p>2. 🐯 Tiger → orange and <span class="line" style="min-width:160px;"></span></p>
+        <p>3. 🦓 Zebra → black and <span class="line" style="min-width:160px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Answer the Question</span>
+      <div class="inst">Write your own short answer.</div>
+      <div class="content">
+        <p>1. What color is a flamingo? → It is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>2. What is your favorite animal color? → <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 8 ========== -->
+<div class="page" id="ws8">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 8 / 12</span>
+        <h2>🔢 Count the Animals</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Count & Write</span>
+      <div class="inst">Count the emojis and write the number word.</div>
+      <div class="content">
+        <p>1. 🐱🐱🐱 → <span class="line" style="min-width:150px;"></span> cats</p>
+        <p>2. 🐶🐶🐶🐶 → <span class="line" style="min-width:150px;"></span> dogs</p>
+        <p>3. 🦆🦆 → <span class="line" style="min-width:150px;"></span> ducks</p>
+        <p>4. 🐟🐟🐟🐟🐟 → <span class="line" style="min-width:150px;"></span> fish</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: One or Many?</span>
+      <div class="inst">Circle the correct word (singular or plural).</div>
+      <div class="content">
+        <p>1. I see one ( <b>lion</b> / <b>lions</b> ).</p>
+        <p>2. There are three ( <b>bird</b> / <b>birds</b> ).</p>
+        <p>3. She has two ( <b>rabbit</b> / <b>rabbits</b> ).</p>
+        <p>4. He has a ( <b>puppy</b> / <b>puppies</b> ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Add -s to Make Plural</span>
+      <div class="inst">Write the plural form of each animal.</div>
+      <div class="content grid2">
+        <div>1. one cat → two <span class="line"></span></div>
+        <div>2. one pig → three <span class="line"></span></div>
+        <div>3. one cow → four <span class="line"></span></div>
+        <div>4. one bear → five <span class="line"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 9 ========== -->
+<div class="page" id="ws9">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 9 / 12</span>
+        <h2>✅ True or False</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read & Decide</span>
+      <div class="inst">Write <b>T</b> (True) or <b>F</b> (False).</div>
+      <div class="content">
+        <p>1. ( ____ ) A lion is a big cat.</p>
+        <p>2. ( ____ ) Fish can fly in the sky.</p>
+        <p>3. ( ____ ) Monkeys like to eat bananas.</p>
+        <p>4. ( ____ ) Rabbits have very long ears.</p>
+        <p>5. ( ____ ) Cows say "Meow".</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Fix the Silly Sentence</span>
+      <div class="inst">Write the correct animal name.</div>
+      <div class="content">
+        <p>1. A <b>dog</b> gives us milk. → <span class="line" style="min-width:160px;"></span></p>
+        <p>2. A <b>cat</b> swims in the ocean. → <span class="line" style="min-width:160px;"></span></p>
+        <p>3. A <b>pig</b> has a very long neck. → <span class="line" style="min-width:160px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check the True Fact</span>
+      <div class="inst">Put a ✓ in front of the true sentence.</div>
+      <div class="content">
+        <p>☐ Elephants are very small. &nbsp;&nbsp;&nbsp;&nbsp; ☐ Elephants are very big.</p>
+        <p>☐ Birds have wings to fly. &nbsp;&nbsp;&nbsp;&nbsp; ☐ Snakes have wings to fly.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 10 ========== -->
+<div class="page" id="ws10">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 10 / 12</span>
+        <h2>🧩 Who Am I? (Riddles)</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Guess the Animal</span>
+      <div class="inst">Read the clue and write the animal name.</div>
+      <div class="word-bank"><span>giraffe</span><span>elephant</span><span>penguin</span><span>rabbit</span></div>
+      <div class="content">
+        <p>1. I am very big and gray. I have a long trunk. → <span class="line" style="min-width:150px;"></span></p>
+        <p>2. I am yellow and brown with a long neck. → <span class="line" style="min-width:150px;"></span></p>
+        <p>3. I am white and fluffy. I love carrots. → <span class="line" style="min-width:150px;"></span></p>
+        <p>4. I am black and white and love cold ice. → <span class="line" style="min-width:150px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match the Sound</span>
+      <div class="inst">Write the animal that makes each sound.</div>
+      <div class="content grid2">
+        <div>1. "Roar!" → <span class="line"></span></div>
+        <div>2. "Meow!" → <span class="line"></span></div>
+        <div>3. "Moo!" → <span class="line"></span></div>
+        <div>4. "Woof!" → <span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Write Your Own Riddle</span>
+      <div class="content">
+        <p>I am <span class="line" style="min-width:130px;"></span> (color). I can <span class="line" style="min-width:130px;"></span> (action). I am a <span class="line" style="min-width:140px;"></span>!</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 11 ========== -->
+<div class="page" id="ws11">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 11 / 12</span>
+        <h2>📖 Reading Story</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 9</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read the Story</span>
+      <div class="content" style="background:#F0FDF4;padding:16px;border-radius:14px;border:2px solid #BBF7D0;line-height:2;">
+        "Hi! I am Sara. Today my family goes to the zoo. First, I see a big gray elephant eating leaves. Next, I see two funny monkeys jumping in the tree. My favorite animal is the cute panda. It is black and white, and it loves bamboo!"
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="inst">Write short answers from the story above.</div>
+      <div class="content">
+        <p>1. Where does Sara go today? → <span class="line" style="min-width:220px;"></span></p>
+        <p>2. What is the elephant eating? → <span class="line" style="min-width:220px;"></span></p>
+        <p>3. How many monkeys does Sara see? → <span class="line" style="min-width:200px;"></span></p>
+        <p>4. What is Sara's favorite animal? → <span class="line" style="min-width:220px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Words Found in the Story</span>
+      <div class="content" style="text-align:center;">
+        <p><b>zoo</b> &nbsp;&nbsp;&nbsp; car &nbsp;&nbsp;&nbsp; <b>elephant</b> &nbsp;&nbsp;&nbsp; pizza &nbsp;&nbsp;&nbsp; <b>monkey</b> &nbsp;&nbsp;&nbsp; <b>panda</b> &nbsp;&nbsp;&nbsp; shoe &nbsp;&nbsp;&nbsp; <b>bamboo</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 12 ========== -->
+<div class="page" id="ws12">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 12 / 12</span>
+        <h2>✏️ Draw & Write</h2>
+        <p>Unit 2: Cute Animals • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Draw Your Favorite Animal</span>
+      <div class="inst">Draw and color your favorite animal nicely.</div>
+      <div class="draw-box" style="height:240px;">Draw your favorite animal here! 🎨</div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write 3 Sentences</span>
+      <div class="inst">Complete the sentences about your drawing.</div>
+      <div class="content">
+        <p>1. My favorite animal is a <span class="line" style="min-width:240px;"></span>.</p>
+        <p>2. It is <span class="line" style="min-width:140px;"></span> (color) and <span class="line" style="min-width:140px;"></span> (big/small).</p>
+        <p>3. It can <span class="line" style="min-width:280px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Self-Check</span>
+      <div class="content" style="text-align:center;">
+        <p>☐ I finished all 12 worksheets! &nbsp;&nbsp; ☐ I drew and colored neatly! &nbsp;&nbsp; ☐ I love English! 🌟</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 2</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+</body>
+</html>

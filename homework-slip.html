@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homework & Parent Slip Generator - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FDF2F8 0%,#F0F9FF 50%,#ECFDF5 100%);min-height:100vh;padding:18px;color:#1E293B}
+.wrap{max-width:980px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#0369A1;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #7DD3FC;box-shadow:0 4px 0 #38BDF8;cursor:pointer;font-family:'Mali',sans-serif}
+.btn-print{background:#16A34A;color:#FFF;border-color:#15803D;box-shadow:0 4px 0 #166534}
+header{background:linear-gradient(135deg,#DB2777,#7C3AED);color:#FFF;padding:20px;border-radius:28px;text-align:center;margin-bottom:18px;border-bottom:8px solid #BE185D}
+header h1{font-family:'Fredoka','Mali',sans-serif;font-size:1.85rem}
+.ctrl{background:#FFF;border:3px solid #F9A8D4;border-bottom:8px solid #DB2777;border-radius:24px;padding:16px;margin-bottom:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.ctrl{grid-template-columns:1fr}}
+.ctrl label{font-size:.84rem;font-weight:700;color:#BE185D;display:block;margin-bottom:4px}
+.ctrl input,.ctrl textarea{width:100%;padding:8px 12px;border-radius:12px;border:2px solid #FBCFE8;font-family:'Mali',sans-serif;outline:none}
+
+.a4-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#FFF;padding:18px;border-radius:20px;border:2px solid #CBD5E1}
+.slip{border:2.5px dashed #0284C7;border-radius:16px;padding:14px 16px;background:#F8FAFC;line-height:1.5;font-size:.9rem}
+.slip-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #BAE6FD;padding-bottom:6px;margin-bottom:8px;color:#0369A1;font-weight:700}
+.slip-body{white-space:pre-line;min-height:70px;color:#1E293B;font-weight:600}
+.slip-foot{margin-top:10px;padding-top:8px;border-top:1px dotted #94A3B8;display:flex;justify-content:space-between;font-size:.8rem;color:#475569}
+
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  body{background:#FFF!important;padding:0!important}
+  .top-bar,header,.ctrl{display:none!important}
+  .a4-grid{border:none!important;padding:0!important;gap:10px!important}
+  .slip{background:#FFF!important;border:1.8px dashed #000!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <button class="btn-pill btn-print" onclick="window.print()">🖨️ พิมพ์สลิป 6 ใบ (A4)</button>
+  </div>
+  <header>
+    <h1>🎒 Homework & Parent Slip Generator</h1>
+    <p>สร้างใบแจ้งการบ้าน / นัดสอบท่องศัพท์ จัดหน้า 6 ใบต่อ A4 พร้อมเส้นประสำหรับตัดแปะสมุด</p>
+  </header>
+
+  <div class="ctrl">
+    <div>
+      <label>หัวข้อประกาศ</label>
+      <input type="text" id="s-title" value="📌 แจ้งการบ้าน & นัดสอบ (ภาษาอังกฤษ)" oninput="render()">
+    </div>
+    <div>
+      <label>กำหนดส่ง / วันที่สอบ</label>
+      <input type="text" id="s-date" value="วันศุกร์ที่ ...... เดือน ................ พ.ศ. 2569" oninput="render()">
+    </div>
+    <div style="grid-column:1 / -1">
+      <label>รายละเอียดการบ้าน / สิ่งที่ต้องเตรียม</label>
+      <textarea rows="3" id="s-body" oninput="render()">ให้นักเรียนฝึกอ่านและท่องคำศัพท์ Unit 1–2 ในสมุดพกคำศัพท์ จำนวน 5 คำ และทำใบงานให้เรียบร้อยครับ</textarea>
+    </div>
+  </div>
+
+  <div class="a4-grid" id="a4"></div>
+</div>
+
+<script>
+function render(){
+  const title = document.getElementById('s-title').value;
+  const date = document.getElementById('s-date').value;
+  const body = document.getElementById('s-body').value;
+  let html = '';
+  for(let i=0;i<6;i++){
+    html += `
+      <div class="slip">
+        <div class="slip-head"><span>${title}</span><span>✂️</span></div>
+        <div class="slip-body">${body}</div>
+        <div style="font-size:.82rem;color:#0F766E;font-weight:700;margin-top:6px">📅 กำหนดส่ง: ${date}</div>
+        <div class="slip-foot">
+          <span>ชื่อ: ..........................</span>
+          <span>ผู้ปกครองรับทราบ: ..........................</span>
+        </div>
+      </div>`;
+  }
+  document.getElementById('a4').innerHTML = html;
+}
+render();
+</script>
+<!-- ชุดเครื่องมือวิชาการ & เอกสารครู (5 ตัวใหม่) -->
+    <a href="lesson-plan-builder.html" class="tt-tile tt-c1">
+      <div class="tt-ico">📋</div>
+      <div class="tt-body">
+        <span class="tt-mini-tag">2 Modes A4</span>
+        <div class="tt-name">Lesson Plan Builder</div>
+        <div class="tt-desc">แผนการสอนย่อ 1 หน้า & ฉบับสมบูรณ์</div>
+      </div>
+      <div class="tt-arrow">➜</div>
+    </a>
+
+    <a href="exam-builder.html" class="tt-tile tt-c2">
+      <div class="tt-ico">🧪</div>
+      <div class="tt-body">
+        <span class="tt-mini-tag">Quiz + Key</span>
+        <div class="tt-name">Quiz & Exam Builder</div>
+        <div class="tt-desc">ออกข้อสอบเก็บคะแนน พร้อมหน้าเฉลย</div>
+      </div>
+      <div class="tt-arrow">➜</div>
+    </a>
+
+    <a href="growth-tracker.html" class="tt-tile tt-c3">
+      <div class="tt-ico">📈</div>
+      <div class="tt-body">
+        <span class="tt-mini-tag">Research / PA</span>
+        <div class="tt-name">Growth Tracker</div>
+        <div class="tt-desc">เปรียบเทียบ Pre/Post-test + กราฟ</div>
+      </div>
+      <div class="tt-arrow">➜</div>
+    </a>
+
+    <a href="semester-pacing.html" class="tt-tile tt-c4">
+      <div class="tt-ico">🗺️</div>
+      <div class="tt-body">
+        <span class="tt-mini-tag">20 Weeks</span>
+        <div class="tt-name">Semester Pacing</div>
+        <div class="tt-desc">ปฏิทินวางแผนการสอนตลอดภาคเรียน</div>
+      </div>
+      <div class="tt-arrow">➜</div>
+    </a>
+
+    <a href="homework-slip.html" class="tt-tile tt-c5">
+      <div class="tt-ico">🎒</div>
+      <div class="tt-body">
+        <span class="tt-mini-tag">6 Slips / A4</span>
+        <div class="tt-name">Homework Slip</div>
+        <div class="tt-desc">ใบแจ้งการบ้าน/นัดสอบตัดแปะสมุด</div>
+      </div>
+      <div class="tt-arrow">➜</div>
+    </a>
+</body>
+</html>

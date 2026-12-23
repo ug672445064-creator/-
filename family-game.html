@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Family 12 Fun Games (36 Words) - Teacher Ilham Walaeh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Mali', sans-serif;
+            background: linear-gradient(180deg, #FCE7F3 0%, #FDF2F8 55%, #FEF9C3 100%);
+            color: #1E293B;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .eng { font-family: 'Fredoka', sans-serif; }
+        .container { max-width: 1040px; margin: 0 auto; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 3px solid #F472B6;
+            box-shadow: 0 6px 15px rgba(219, 39, 119, 0.12);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-nav {
+            text-decoration: none;
+            background: #DB2777;
+            color: #FFF;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #BE185D;
+        }
+        .btn-nav.secondary { background: #F472B6; color: #FFF; box-shadow: 0 4px 0 #DB2777; }
+        .btn-nav:hover { transform: translateY(-2px); }
+        .btn-nav:active { transform: translateY(2px); box-shadow: none; }
+
+        .teacher-tag {
+            background: #FEF08A;
+            color: #854D0E;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 2px dashed #FACC15;
+        }
+
+        .header-box { text-align: center; margin-bottom: 30px; }
+        .header-box h1 {
+            font-size: 2.5rem;
+            color: #DB2777;
+            text-shadow: 2px 2px 0 #FBCFE8;
+            margin-bottom: 8px;
+        }
+        .header-box p { color: #475569; font-size: 1.12rem; font-weight: 600; }
+
+        /* 3x4 Grid สำหรับ 12 เกม */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 900px) { .game-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .game-grid { grid-template-columns: 1fr; } }
+
+        .game-card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 24px 18px;
+            text-align: center;
+            border: 4px solid #FBCFE8;
+            border-bottom: 8px solid #F9A8D4;
+            box-shadow: 0 10px 20px rgba(219, 39, 119, 0.08);
+            transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+        }
+        .game-card:hover { transform: translateY(-8px) scale(1.02); }
+        .new-ribbon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #EF4444;
+            color: #FFF;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 0 #B91C1C;
+        }
+        .game-icon { font-size: 3.8rem; margin-bottom: 10px; display: block; }
+        .game-title { font-size: 1.42rem; font-weight: 700; margin-bottom: 6px; }
+        .game-desc { color: #64748B; font-size: 0.95rem; margin-bottom: 16px; min-height: 44px; }
+        .btn-play {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #FFF;
+            font-size: 0.98rem;
+            border: none;
+            font-family: 'Mali', sans-serif;
+            cursor: pointer;
+        }
+
+        /* สีการ์ดทั้ง 12 เกม */
+        .g1 { border-color: #F472B6; background: #FDF2F8; }
+        .g1 .game-title { color: #BE185D; }
+        .g1 .btn-play { background: #DB2777; box-shadow: 0 4px 0 #9D174D; }
+
+        .g2 { border-color: #FACC15; background: #FEFCE8; }
+        .g2 .game-title { color: #A16207; }
+        .g2 .btn-play { background: #CA8A04; box-shadow: 0 4px 0 #854D0E; }
+
+        .g3 { border-color: #38BDF8; background: #F0F9FF; }
+        .g3 .game-title { color: #0369A1; }
+        .g3 .btn-play { background: #0284C7; box-shadow: 0 4px 0 #0369A1; }
+
+        .g4 { border-color: #4ADE80; background: #F0FDF4; }
+        .g4 .game-title { color: #15803D; }
+        .g4 .btn-play { background: #16A34A; box-shadow: 0 4px 0 #15803D; }
+
+        .g5 { border-color: #A78BFA; background: #F5F3FF; }
+        .g5 .game-title { color: #6D28D9; }
+        .g5 .btn-play { background: #7C3AED; box-shadow: 0 4px 0 #5B21B6; }
+
+        .g6 { border-color: #FB923C; background: #FFF7ED; }
+        .g6 .game-title { color: #C2410C; }
+        .g6 .btn-play { background: #EA580C; box-shadow: 0 4px 0 #C2410C; }
+
+        .g7 { border-color: #2DD4BF; background: #F0FDFA; }
+        .g7 .game-title { color: #0F766E; }
+        .g7 .btn-play { background: #0D9488; box-shadow: 0 4px 0 #115E59; }
+
+        .g8 { border-color: #FB7185; background: #FFF1F2; }
+        .g8 .game-title { color: #BE123C; }
+        .g8 .btn-play { background: #E11D48; box-shadow: 0 4px 0 #9F1239; }
+
+        .g9 { border-color: #60A5FA; background: #EFF6FF; }
+        .g9 .game-title { color: #1D4ED8; }
+        .g9 .btn-play { background: #2563EB; box-shadow: 0 4px 0 #1E40AF; }
+
+        .g10 { border-color: #FBBF24; background: #FFFBEB; }
+        .g10 .game-title { color: #B45309; }
+        .g10 .btn-play { background: #D97706; box-shadow: 0 4px 0 #92400E; }
+
+        .g11 { border-color: #34D399; background: #ECFDF5; }
+        .g11 .game-title { color: #047857; }
+        .g11 .btn-play { background: #059669; box-shadow: 0 4px 0 #065F46; }
+
+        .g12 { border-color: #C084FC; background: #FAF5FF; }
+        .g12 .game-title { color: #7E22CE; }
+        .g12 .btn-play { background: #9333EA; box-shadow: 0 4px 0 #6B21A8; }
+
+        /* พื้นที่เล่นเกม */
+        .arena {
+            display: none;
+            background: #FFFFFF;
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            border-radius: 32px;
+            border: 4px solid #F9A8D4;
+            box-shadow: 0 15px 30px rgba(219, 39, 119, 0.15);
+            text-align: center;
+        }
+        .arena-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-close-game {
+            background: #E2E8F0;
+            color: #334155;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .score-pill {
+            background: #FEF08A;
+            color: #854D0E;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid #FACC15;
+        }
+
+        .q-prompt { font-size: 1.3rem; font-weight: 700; color: #334155; margin-bottom: 15px; }
+        .big-emoji { font-size: 5rem; margin: 10px 0; display: block; }
+        .target-box {
+            display: inline-block;
+            background: #FCE7F3;
+            color: #BE185D;
+            padding: 12px 28px;
+            border-radius: 22px;
+            border: 3px dashed #F472B6;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 10px 0 16px;
+        }
+        .riddle-card {
+            background: #EFF6FF;
+            border: 3px dashed #60A5FA;
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin: 12px auto 18px;
+            max-width: 540px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1E3A8A;
+        }
+        .cat-tag {
+            display: inline-block;
+            background: #CCFBF1;
+            color: #0F766E;
+            border: 3px solid #2DD4BF;
+            padding: 12px 26px;
+            border-radius: 22px;
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin: 8px 0 16px;
+        }
+
+        .rush-bar-wrap {
+            width: 100%;
+            height: 18px;
+            background: #E2E8F0;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            border: 2px solid #CBD5E1;
+        }
+        .rush-bar-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #22C55E, #FACC15, #EF4444);
+            transition: width 0.25s linear;
+        }
+        .combo-badge {
+            display: inline-block;
+            background: #FFEDD5;
+            color: #EA580C;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 18px 0;
+        }
+        .opt-btn {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 16px 12px;
+            border-radius: 22px;
+            border: 3px solid #FBCFE8;
+            background: #FDF2F8;
+            color: #BE185D;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .opt-btn:hover { transform: scale(1.03); background: #FCE7F3; }
+        .opt-btn.correct { background: #4ADE80 !important; border-color: #16A34A !important; color: #FFF !important; }
+        .opt-btn.wrong { background: #F87171 !important; border-color: #DC2626 !important; color: #FFF !important; }
+
+        .tf-btn-yes { background: #DCFCE7; border-color: #4ADE80; color: #15803D; font-size: 1.35rem; }
+        .tf-btn-no { background: #FEE2E2; border-color: #F87171; color: #B91C1C; font-size: 1.35rem; }
+
+        .btn-listen-big {
+            background: #DB2777;
+            color: #FFF;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #BE185D;
+            margin: 8px 0 16px;
+        }
+        .btn-listen-big:active { transform: translateY(3px); box-shadow: none; }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 18px 0;
+        }
+        .mem-card {
+            height: 95px;
+            border-radius: 20px;
+            border: 3px solid #F9A8D4;
+            background: #DB2777;
+            color: #FFF;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s;
+            user-select: none;
+            padding: 6px;
+        }
+        .mem-card.flipped { background: #FFF; color: #1E293B; border-color: #DB2777; transform: scale(1.03); }
+        .mem-card.matched { background: #FCE7F3; color: #BE185D; border-color: #DB2777; cursor: default; }
+        .mem-text { font-family: 'Fredoka', sans-serif; font-size: 0.88rem; word-break: break-word; }
+
+        .answer-slots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-height: 60px;
+            margin: 15px 0;
+            padding: 12px;
+            background: #F8FAFC;
+            border-radius: 20px;
+            border: 2px dashed #94A3B8;
+        }
+        .letter-pool {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+        .letter-tile {
+            min-width: 42px;
+            height: 42px;
+            padding: 0 9px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 12px;
+            border: none;
+            background: #7C3AED;
+            color: #FFF;
+            box-shadow: 0 4px 0 #5B21B6;
+            cursor: pointer;
+        }
+        .letter-tile.slot-tile { background: #DB2777; box-shadow: 0 4px 0 #BE185D; }
+        .word-tile {
+            padding: 10px 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 16px;
+            border: none;
+            background: #9333EA;
+            color: #FFF;
+            box-shadow: 0 4px 0 #6B21A8;
+            cursor: pointer;
+        }
+        .word-tile.slot-word { background: #059669; box-shadow: 0 4px 0 #065F46; }
+        .letter-tile:disabled, .word-tile:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
+        .btn-clear {
+            background: #FACC15;
+            color: #713F12;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .feedback { font-size: 1.25rem; font-weight: 700; min-height: 35px; margin: 12px 0; }
+        .btn-next {
+            display: none;
+            background: #DB2777;
+            color: #FFF;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #BE185D;
+        }
+        @media (max-width: 520px) { .memory-grid { grid-template-columns: repeat(3, 1fr); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div class="nav-group">
+                <a href="index.html" class="btn-nav">🏠 หน้าหลัก</a>
+                <a href="unit4.html" class="btn-nav secondary">📖 บทเรียน Unit 4</a>
+            </div>
+            <span class="teacher-tag">👩‍🏫 Teacher Ilham Walaeh</span>
+        </div>
+
+        <div class="header-box">
+            <h1 class="eng">👨‍👩‍👧‍👦 My Family — 12 Fun Games</h1>
+            <p>จัดเต็ม 12 เกมสุดอบอุ่น จากคลังคำศัพท์ครอบครัว 36 คำ เลือกเล่นเกมที่ชอบได้เลยจ้า!</p>
+        </div>
+
+        <!-- เมนูเลือก 12 เกม (จัดวาง 3x4 สมมาตร) -->
+        <div class="game-grid" id="gameMenu">
+            <div class="game-card g1" onclick="openGame(1)">
+                <span class="game-icon">🃏</span>
+                <div class="game-title eng">1. Flip & Match</div>
+                <div class="game-desc">พลิกแผ่นป้ายจับคู่รูปสมาชิกครอบครัวกับคำศัพท์ให้ครบ 6 คู่</div>
+                <button class="btn-play">เล่นเกมที่ 1 🚀</button>
+            </div>
+
+            <div class="game-card g2" onclick="openGame(2)">
+                <span class="game-icon">🖼️</span>
+                <div class="game-title eng">2. Family Quiz</div>
+                <div class="game-desc">ดูรูปภาพสมาชิกครอบครัวแล้วทายคำศัพท์ภาษาอังกฤษ</div>
+                <button class="btn-play">เล่นเกมที่ 2 🚀</button>
+            </div>
+
+            <div class="game-card g3" onclick="openGame(3)">
+                <span class="game-icon">🎧</span>
+                <div class="game-title eng">3. Listen & Pick</div>
+                <div class="game-desc">ฟังเสียงอ่านคำศัพท์ภาษาอังกฤษแล้วเลือกภาพให้ตรงกัน</div>
+                <button class="btn-play">เล่นเกมที่ 3 🚀</button>
+            </div>
+
+            <div class="game-card g4" onclick="openGame(4)">
+                <span class="game-icon">✅</span>
+                <div class="game-title eng">4. True or False?</div>
+                <div class="game-desc">ดูภาพกับคำศัพท์ว่าตรงกันหรือไม่ (ใช่ หรือ ไม่ใช่)</div>
+                <button class="btn-play">เล่นเกมที่ 4 🚀</button>
+            </div>
+
+            <div class="game-card g5" onclick="openGame(5)">
+                <span class="game-icon">🔤</span>
+                <div class="game-title eng">5. Family Spelling</div>
+                <div class="game-desc">คลิกเรียงตัวอักษรภาษาอังกฤษให้เป็นคำศัพท์ที่ถูกต้อง</div>
+                <button class="btn-play">เล่นเกมที่ 5 🚀</button>
+            </div>
+
+            <div class="game-card g6" onclick="openGame(6)">
+                <span class="game-icon">📖</span>
+                <div class="game-title eng">6. Word & Meaning</div>
+                <div class="game-desc">อ่านคำศัพท์ภาษาอังกฤษแล้วเลือกความหมายภาษาไทย</div>
+                <button class="btn-play">เล่นเกมที่ 6 🚀</button>
+            </div>
+
+            <div class="game-card g7" onclick="openGame(7)">
+                <span class="game-icon">🌳</span>
+                <div class="game-title eng">7. Family Tree</div>
+                <div class="game-desc">ดูรุ่นและบทบาทในครอบครัวแล้วเลือกบุคคลที่ตรงกัน</div>
+                <button class="btn-play">เล่นเกมที่ 7 🚀</button>
+            </div>
+
+            <div class="game-card g8" onclick="openGame(8)">
+                <span class="game-icon">⚡</span>
+                <div class="game-title eng">8. Family Rush (30s)</div>
+                <div class="game-desc">แข่งทายคำศัพท์ครอบครัวความเร็วสูงใน 30 วินาที พร้อม Combo!</div>
+                <button class="btn-play">เล่นเกมที่ 8 🚀</button>
+            </div>
+
+            <div class="game-card g9" onclick="openGame(9)">
+                <span class="game-icon">🔎</span>
+                <div class="game-title eng">9. Who Am I?</div>
+                <div class="game-desc">อ่านคำใบ้ความสัมพันธ์ในครอบครัวแล้วทายว่าฉันคือใคร</div>
+                <button class="btn-play">เล่นเกมที่ 9 🚀</button>
+            </div>
+
+            <div class="game-card g10" onclick="openGame(10)">
+                <span class="new-ribbon">NEW!</span>
+                <span class="game-icon">🧠</span>
+                <div class="game-title eng">10. Odd One Out</div>
+                <div class="game-desc">จับผิด! หาคำศัพท์ 1 ข้อที่อยู่คนละหมวดกับเพื่อนอีก 3 ข้อ</div>
+                <button class="btn-play">เล่นเกมที่ 10 🚀</button>
+            </div>
+
+            <div class="game-card g11" onclick="openGame(11)">
+                <span class="new-ribbon">NEW!</span>
+                <span class="game-icon">👨👩</span>
+                <div class="game-title eng">11. Male or Female?</div>
+                <div class="game-desc">แยกเพศ! คำศัพท์สมาชิกครอบครัวนี้เป็นผู้ชาย หรือ ผู้หญิง</div>
+                <button class="btn-play">เล่นเกมที่ 11 🚀</button>
+            </div>
+
+            <div class="game-card g12" onclick="openGame(12)">
+                <span class="new-ribbon">NEW!</span>
+                <span class="game-icon">🧩</span>
+                <div class="game-title eng">12. Sentence Builder</div>
+                <div class="game-desc">เรียงคำศัพท์ให้เป็นประโยคภาษาอังกฤษที่สมบูรณ์</div>
+                <button class="btn-play">เล่นเกมที่ 12 🚀</button>
+            </div>
+        </div>
+
+        <!-- พื้นที่เล่นเกม -->
+        <div class="arena" id="gameArena">
+            <div class="arena-top">
+                <button class="btn-close-game" onclick="closeGame()">⬅️ เลือกเกมอื่น</button>
+                <div class="score-pill">⭐ คะแนน: <span id="scoreVal">0</span></div>
+            </div>
+            <div id="arenaBody"></div>
+            <div class="feedback" id="feedbackText"></div>
+            <button class="btn-next" id="nextBtn" onclick="nextRound()">ข้อถัดไป ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        const familyData = [
+            { emoji: "👨‍👩‍👧‍👦", word: "Family", th: "ครอบครัว", group: "Group", gender: "Both", gen: "🏡 Whole Family (ทั้งครอบครัว)", clue: "Father, mother, and children living together with love.", sentence: ["I", "love", "my", "family"] },
+            { emoji: "👨", word: "Father", th: "คุณพ่อ", group: "Immediate", gender: "Male", gen: "👨‍👩 Parents (รุ่นพ่อแม่)", clue: "The male parent in a family.", sentence: ["My", "father", "is", "kind"] },
+            { emoji: "👩", word: "Mother", th: "คุณแม่", group: "Immediate", gender: "Female", gen: "👨‍👩 Parents (รุ่นพ่อแม่)", clue: "The female parent who loves and cares for you.", sentence: ["My", "mother", "cooks", "well"] },
+            { emoji: "👫", word: "Parents", th: "พ่อแม่ / ผู้ปกครอง", group: "Group", gender: "Both", gen: "👨‍👩 Parents (รุ่นพ่อแม่)", clue: "Your father and mother together.", sentence: ["We", "respect", "our", "parents"] },
+            { emoji: "👴", word: "Grandfather", th: "คุณปู่ / คุณตา", group: "Grand", gender: "Male", gen: "👴👵 Grandparents (รุ่นปู่ย่าตายาย)", clue: "The father of your father or mother.", sentence: ["My", "grandfather", "is", "wise"] },
+            { emoji: "👵", word: "Grandmother", th: "คุณย่า / คุณยาย", group: "Grand", gender: "Female", gen: "👴👵 Grandparents (รุ่นปู่ย่าตายาย)", clue: "The mother of your father or mother.", sentence: ["My", "grandmother", "is", "sweet"] },
+            { emoji: "👴👵", word: "Grandparents", th: "ปู่ย่าตายาย", group: "Group", gender: "Both", gen: "👴👵 Grandparents (รุ่นปู่ย่าตายาย)", clue: "Your grandfather and grandmother together.", sentence: ["We", "visit", "our", "grandparents"] },
+            { emoji: "👦", word: "Brother", th: "พี่ชาย / น้องชาย", group: "Immediate", gender: "Male", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "A boy who has the same parents as you.", sentence: ["My", "brother", "plays", "football"] },
+            { emoji: "👧", word: "Sister", th: "พี่สาว / น้องสาว", group: "Immediate", gender: "Female", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "A girl who has the same parents as you.", sentence: ["My", "sister", "is", "smart"] },
+            { emoji: "🧑", word: "Older brother", th: "พี่ชาย", group: "Immediate", gender: "Male", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "A brother who was born before you.", sentence: ["My", "older", "brother", "helps"] },
+            { emoji: "👱‍♀️", word: "Older sister", th: "พี่สาว", group: "Immediate", gender: "Female", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "A sister who was born before you.", sentence: ["My", "older", "sister", "reads"] },
+            { emoji: "🧒", word: "Younger brother", th: "น้องชาย", group: "Immediate", gender: "Male", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "A brother who was born after you.", sentence: ["My", "younger", "brother", "smiles"] },
+            { emoji: "👧", word: "Younger sister", th: "น้องสาว", group: "Immediate", gender: "Female", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "A sister who was born after you.", sentence: ["My", "younger", "sister", "draws"] },
+            { emoji: "👶", word: "Baby", th: "ทารก / น้องเล็ก", group: "Immediate", gender: "Both", gen: "👶 Little One (สมาชิกตัวน้อย)", clue: "A very young child who drinks milk and sleeps a lot.", sentence: ["The", "cute", "baby", "sleeps"] },
+            { emoji: "🧔", word: "Uncle", th: "คุณลุง / คุณอา / คุณน้าชาย", group: "Relative", gender: "Male", gen: "🧔🧕 Relatives (ญาติผู้ใหญ่)", clue: "The brother of your father or mother.", sentence: ["My", "uncle", "is", "funny"] },
+            { emoji: "🧕", word: "Aunt", th: "คุณป้า / คุณอา / คุณน้าหญิง", group: "Relative", gender: "Female", gen: "🧔🧕 Relatives (ญาติผู้ใหญ่)", clue: "The sister of your father or mother.", sentence: ["My", "aunt", "gives", "gifts"] },
+            { emoji: "🧑‍🤝‍🧑", word: "Cousin", th: "ลูกพี่ลูกน้อง", group: "Relative", gender: "Both", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "The child of your uncle or aunt.", sentence: ["I", "play", "with", "cousins"] },
+            { emoji: "👦", word: "Son", th: "ลูกชาย", group: "Immediate", gender: "Male", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "A male child of a father and mother.", sentence: ["He", "is", "a", "son"] },
+            { emoji: "👧", word: "Daughter", th: "ลูกสาว", group: "Immediate", gender: "Female", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "A female child of a father and mother.", sentence: ["She", "is", "a", "daughter"] },
+            { emoji: "👶", word: "Grandson", th: "หลานชาย (ของปู่ย่าตายาย)", group: "Grand", gender: "Male", gen: "👶 Little One (สมาชิกตัวน้อย)", clue: "The son of your son or daughter.", sentence: ["Grandpa", "loves", "his", "grandson"] },
+            { emoji: "👧", word: "Granddaughter", th: "หลานสาว (ของปู่ย่าตายาย)", group: "Grand", gender: "Female", gen: "👶 Little One (สมาชิกตัวน้อย)", clue: "The daughter of your son or daughter.", sentence: ["Grandma", "hugs", "her", "granddaughter"] },
+            { emoji: "👦", word: "Nephew", th: "หลานชาย (ของลุงป้าน้าอา)", group: "Relative", gender: "Male", gen: "👶 Little One (สมาชิกตัวน้อย)", clue: "The son of your brother or sister.", sentence: ["My", "nephew", "is", "cute"] },
+            { emoji: "👧", word: "Niece", th: "หลานสาว (ของลุงป้าน้าอา)", group: "Relative", gender: "Female", gen: "👶 Little One (สมาชิกตัวน้อย)", clue: "The daughter of your brother or sister.", sentence: ["My", "niece", "likes", "books"] },
+            { emoji: "🤵", word: "Husband", th: "สามี", group: "Immediate", gender: "Male", gen: "👨‍👩 Parents (รุ่นพ่อแม่)", clue: "A married man to his wife.", sentence: ["A", "good", "husband", "cares"] },
+            { emoji: "👰", word: "Wife", th: "ภรรยา", group: "Immediate", gender: "Female", gen: "👨‍👩 Parents (รุ่นพ่อแม่)", clue: "A married woman to her husband.", sentence: ["A", "kind", "wife", "smiles"] },
+            { emoji: "👯", word: "Twins", th: "ฝาแฝด", group: "Group", gender: "Both", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "Two children born to the same mother at the same time.", sentence: ["The", "two", "twins", "smile"] },
+            { emoji: "👧👦", word: "Children", th: "เด็กๆ / ลูกๆ", group: "Group", gender: "Both", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "Young boys and girls in a family.", sentence: ["Happy", "children", "play", "together"] },
+            { emoji: "👨‍👩‍👧", word: "Relatives", th: "ญาติพี่น้อง", group: "Relative", gender: "Both", gen: "🧔🧕 Relatives (ญาติผู้ใหญ่)", clue: "People who belong to the same extended family.", sentence: ["Our", "relatives", "visit", "today"] },
+            { emoji: "🏡", word: "Home", th: "บ้านอันอบอุ่น", group: "Value", gender: "Both", gen: "🏡 Whole Family (ทั้งครอบครัว)", clue: "The warm place where a family lives together.", sentence: ["Our", "home", "is", "warm"] },
+            { emoji: "🏘️", word: "Neighbor", th: "เพื่อนบ้าน", group: "Value", gender: "Both", gen: "🧔🧕 Relatives (ญาติผู้ใหญ่)", clue: "A person who lives next door to your house.", sentence: ["We", "help", "our", "neighbors"] },
+            { emoji: "🤝", word: "Friend", th: "เพื่อน", group: "Value", gender: "Both", gen: "👧👦 Siblings (รุ่นพี่น้อง)", clue: "Someone you like, trust, and enjoy playing with.", sentence: ["You", "are", "my", "friend"] },
+            { emoji: "🐶", word: "Pet", th: "สัตว์เลี้ยงในบ้าน", group: "Value", gender: "Both", gen: "👶 Little One (สมาชิกตัวน้อย)", clue: "A cute animal kept at home like a cat or rabbit.", sentence: ["Our", "cat", "is", "cute"] },
+            { emoji: "❤️", word: "Love", th: "ความรัก", group: "Value", gender: "Both", gen: "🏡 Whole Family (ทั้งครอบครัว)", clue: "The warm feeling that keeps a family united.", sentence: ["We", "share", "family", "love"] },
+            { emoji: "🤲", word: "Respect", th: "ความเคารพนับถือ", group: "Value", gender: "Both", gen: "🏡 Whole Family (ทั้งครอบครัว)", clue: "Being polite and kind to parents and elders.", sentence: ["Always", "respect", "your", "elders"] },
+            { emoji: "🎉", word: "Birthday", th: "วันเกิด", group: "Value", gender: "Both", gen: "🏡 Whole Family (ทั้งครอบครัว)", clue: "The special day of the year when someone was born.", sentence: ["Happy", "birthday", "to", "you"] },
+            { emoji: "🌙", word: "Eid gathering", th: "วันรวมญาติเทศกาลอีด", group: "Value", gender: "Both", gen: "🏡 Whole Family (ทั้งครอบครัว)", clue: "A joyful Muslim family celebration after Ramadan.", sentence: ["We", "enjoy", "Eid", "gathering"] }
+        ];
+
+        const groupLabels = {
+            Immediate: "ครอบครัวใกล้ชิด (พ่อแม่พี่น้อง)",
+            Grand: "รุ่นปู่ย่าตายายและหลาน",
+            Relative: "ญาติพี่น้อง (ลุงป้าน้าอา/ลูกพี่ลูกน้อง)",
+            Value: "บ้านและความอบอุ่นในครอบครัว"
+        };
+
+        let score = 0;
+        let currentGame = 1;
+        let rushTimer = null;
+        let rushTimeLeft = 30;
+        let rushCombo = 0;
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US';
+            msg.rate = 0.85;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function updateScore(pts) {
+            score += pts;
+            document.getElementById('scoreVal').innerText = score;
+        }
+
+        function openGame(gameId) {
+            currentGame = gameId;
+            document.getElementById('gameMenu').style.display = 'none';
+            document.getElementById('gameArena').style.display = 'block';
+            if (gameId === 8) {
+                startRushGame();
+            } else {
+                nextRound();
+            }
+        }
+
+        function closeGame() {
+            if (rushTimer) clearInterval(rushTimer);
+            document.getElementById('gameArena').style.display = 'none';
+            document.getElementById('gameMenu').style.display = 'grid';
+        }
+
+        function nextRound() {
+            if (currentGame === 8) {
+                startRushGame();
+                return;
+            }
+            const body = document.getElementById('arenaBody');
+            const fb = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            fb.innerHTML = '';
+            nextBtn.style.display = 'none';
+
+            const target = familyData[Math.floor(Math.random() * familyData.length)];
+            const others = shuffle(familyData.filter(c => c.word !== target.word)).slice(0, 3);
+            const options = shuffle([target, ...others]);
+
+            if (currentGame === 1) {
+                const six = shuffle(familyData).slice(0, 6);
+                let deck = [];
+                six.forEach((item, idx) => {
+                    deck.push({ id: idx, type: 'emoji', emoji: item.emoji, word: item.word });
+                    deck.push({ id: idx, type: 'word', word: item.word });
+                });
+                deck = shuffle(deck);
+                window.flippedCards = [];
+                window.matchedPairs = 0;
+
+                body.innerHTML = `
+                    <div class="q-prompt">🃏 พลิกแผ่นป้ายจับคู่ภาพสมาชิกครอบครัวกับคำศัพท์ให้ครบ 6 คู่!</div>
+                    <div class="memory-grid">
+                        ${deck.map((card, i) => `
+                            <div class="mem-card" id="mcard-${i}" onclick="flipCard(${i}, ${card.id}, '${card.type}', '${card.word}', '${card.emoji || ''}')">?</div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 2) {
+                body.innerHTML = `
+                    <div class="q-prompt">🖼️ ภาพนี้คือคำศัพท์ข้อใด?</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="options-grid">
+                        ${options.map(opt => `
+                            <button class="opt-btn" onclick="checkOption(this, '${opt.word}', '${target.word}')">${opt.word}</button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 3) {
+                speak(target.word);
+                body.innerHTML = `
+                    <div class="q-prompt">🎧 ฟังเสียงอ่านคำศัพท์แล้วเลือกภาพให้ถูกต้อง!</div>
+                    <button class="btn-listen-big" onclick="speak('${target.word}')">🔊 กดฟังเสียงอีกครั้ง</button>
+                    <div class="options-grid">
+                        ${options.map(opt => `
+                            <button class="opt-btn" style="font-size:3rem;" onclick="checkOption(this, '${opt.word}', '${target.word}')">${opt.emoji}</button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 4) {
+                const isMatch = Math.random() > 0.5;
+                const displayWord = isMatch ? target.word : others[0].word;
+                speak(displayWord);
+                body.innerHTML = `
+                    <div class="q-prompt">✅ ภาพนี้ตรงกับคำศัพท์ด้านล่างหรือไม่?</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="target-box eng">${displayWord}</div>
+                    <div class="options-grid">
+                        <button class="opt-btn tf-btn-yes" onclick="checkTF(true, ${isMatch}, '${target.word}')">✅ ใช่ (True)</button>
+                        <button class="opt-btn tf-btn-no" onclick="checkTF(false, ${isMatch}, '${target.word}')">❌ ไม่ใช่ (False)</button>
+                    </div>
+                `;
+            } else if (currentGame === 5) {
+                const clean = target.word.replace(/\s+/g, '').toUpperCase();
+                const pool = shuffle(clean.split(''));
+                window.spellAns = clean;
+                window.spellCur = [];
+                body.innerHTML = `
+                    <div class="q-prompt">🔤 เรียงตัวอักษรให้เป็นคำศัพท์ที่ถูกต้อง (${target.th})</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="answer-slots" id="spellSlots"></div>
+                    <div class="letter-pool">
+                        ${pool.map((ch, idx) => `<button class="letter-tile" id="ltile-${idx}" onclick="addSpellLetter('${ch}', ${idx})">${ch}</button>`).join('')}
+                    </div>
+                    <button class="btn-clear" onclick="nextRound()">🔄 สุ่มคำใหม่ / ล้างคำตอบ</button>
+                `;
+            } else if (currentGame === 6) {
+                speak(target.word);
+                body.innerHTML = `
+                    <div class="q-prompt">📖 คำว่า "${target.word}" แปลว่าอะไร?</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="options-grid">
+                        ${options.map(opt => `
+                            <button class="opt-btn" style="font-family:'Mali',sans-serif;" onclick="checkOption(this, '${opt.th}', '${target.th}')">${opt.th}</button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 7) {
+                const diffGenOthers = shuffle(familyData.filter(c => c.gen !== target.gen)).slice(0, 3);
+                const genOptions = shuffle([target, ...diffGenOthers]);
+                body.innerHTML = `
+                    <div class="q-prompt">🌳 คำศัพท์ใดอยู่ในกลุ่มครอบครัวด้านล่างนี้?</div>
+                    <div class="cat-tag">${target.gen}</div>
+                    <div class="options-grid">
+                        ${genOptions.map(opt => `
+                            <button class="opt-btn" onclick="checkOption(this, '${opt.word}', '${target.word}')">
+                                <span style="font-size:1.8rem;">${opt.emoji}</span> ${opt.word}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 9) {
+                speak(target.clue);
+                body.innerHTML = `
+                    <div class="q-prompt">🔎 อ่านคำใบ้ปริศนาแล้วทายว่า "ฉันคือใครในครอบครัว?"</div>
+                    <div class="riddle-card eng">"${target.clue}"</div>
+                    <button class="btn-listen-big" style="background:#2563EB; box-shadow:0 4px 0 #1E40AF; padding:9px 20px; font-size:0.95rem;" onclick="speak('${target.clue}')">🔊 ฟังคำใบ้อีกครั้ง</button>
+                    <div class="options-grid">
+                        ${options.map(opt => `
+                            <button class="opt-btn" onclick="checkOption(this, '${opt.word}', '${target.word}')">
+                                <span style="font-size:1.8rem;">${opt.emoji}</span> ${opt.word}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 10) {
+                // 10. Odd One Out
+                const groups = ["Immediate", "Grand", "Relative", "Value"];
+                const mainGroup = groups[Math.floor(Math.random() * groups.length)];
+                const threeSame = shuffle(familyData.filter(f => f.group === mainGroup)).slice(0, 3);
+                const oddOne = shuffle(familyData.filter(f => f.group !== mainGroup))[0];
+                const fourItems = shuffle([...threeSame, oddOne]);
+
+                body.innerHTML = `
+                    <div class="q-prompt">🧠 คำศัพท์ข้อใด "อยู่คนละหมวด" กับเพื่อนอีก 3 ข้อ?</div>
+                    <div style="color:#64748B; font-size:0.95rem; margin-bottom:10px;">(ใบ้ให้: อีก 3 ข้อเป็นหมวด <b>${groupLabels[mainGroup]}</b>)</div>
+                    <div class="options-grid">
+                        ${fourItems.map(opt => `
+                            <button class="opt-btn" onclick="checkOption(this, '${opt.word}', '${oddOne.word}')">
+                                <span style="font-size:2.1rem;">${opt.emoji}</span> ${opt.word}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 11) {
+                // 11. Male or Female?
+                const genderedList = familyData.filter(f => f.gender === "Male" || f.gender === "Female");
+                const gTarget = genderedList[Math.floor(Math.random() * genderedList.length)];
+                speak(gTarget.word);
+                body.innerHTML = `
+                    <div class="q-prompt">👨👩 สมาชิกในครอบครัวคำนี้เป็นผู้ชาย หรือ ผู้หญิง?</div>
+                    <span class="big-emoji">${gTarget.emoji}</span>
+                    <div class="target-box eng">${gTarget.word} (${gTarget.th})</div>
+                    <div class="options-grid">
+                        <button class="opt-btn" style="background:#DBEAFE; border-color:#60A5FA; color:#1D4ED8; font-size:1.25rem;" onclick="checkOption(this, 'Male', '${gTarget.gender}')">👨 ผู้ชาย (Male)</button>
+                        <button class="opt-btn" style="background:#FCE7F3; border-color:#F472B6; color:#BE185D; font-size:1.25rem;" onclick="checkOption(this, 'Female', '${gTarget.gender}')">👩 ผู้หญิง (Female)</button>
+                    </div>
+                `;
+            } else if (currentGame === 12) {
+                // 12. Sentence Builder
+                const correctSentence = target.sentence.join(' ');
+                const shuffledWords = shuffle(target.sentence);
+                window.sentenceAns = correctSentence;
+                window.sentenceCur = [];
+                body.innerHTML = `
+                    <div class="q-prompt">🧩 เรียงคำศัพท์ให้เป็นประโยคที่ถูกต้อง (${target.th})</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="answer-slots" id="wordSlots"></div>
+                    <div class="letter-pool">
+                        ${shuffledWords.map((w, idx) => `<button class="word-tile" id="wtile-${idx}" onclick="addSentenceWord('${w}', ${idx})">${w}</button>`).join('')}
+                    </div>
+                    <button class="btn-clear" onclick="nextRound()">🔄 ล้างประโยค / สุ่มใหม่</button>
+                `;
+            }
+        }
+
+        function startRushGame() {
+            if (rushTimer) clearInterval(rushTimer);
+            rushTimeLeft = 30;
+            rushCombo = 0;
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('feedbackText').innerHTML = '';
+            renderRushQuestion();
+
+            rushTimer = setInterval(() => {
+                rushTimeLeft--;
+                const bar = document.getElementById('rushBar');
+                if (bar) bar.style.width = (rushTimeLeft / 30 * 100) + '%';
+                const timeLabel = document.getElementById('rushTimeText');
+                if (timeLabel) timeLabel.innerText = rushTimeLeft;
+
+                if (rushTimeLeft <= 0) {
+                    clearInterval(rushTimer);
+                    document.getElementById('arenaBody').innerHTML = `
+                        <div style="font-size:5rem; margin:10px 0;">⏱️🏆</div>
+                        <h2 style="font-size:2rem; color:#E11D48; margin-bottom:10px;">หมดเวลา 30 วินาทีแล้ว!</h2>
+                        <p style="font-size:1.25rem; color:#475569; margin-bottom:20px;">คะแนนรวมของคุณตอนนี้: <b>${score}</b> คะแนน</p>
+                        <button class="btn-listen-big" style="background:#E11D48; box-shadow:0 4px 0 #9F1239;" onclick="startRushGame()">⚡ เล่นรอบใหม่อีกครั้ง!</button>
+                    `;
+                    document.getElementById('feedbackText').innerHTML = '';
+                }
+            }, 1000);
+        }
+
+        function renderRushQuestion() {
+            if (rushTimeLeft <= 0) return;
+            const target = familyData[Math.floor(Math.random() * familyData.length)];
+            const others = shuffle(familyData.filter(c => c.word !== target.word)).slice(0, 3);
+            const options = shuffle([target, ...others]);
+
+            document.getElementById('arenaBody').innerHTML = `
+                <div class="rush-bar-wrap"><div class="rush-bar-fill" id="rushBar" style="width:${(rushTimeLeft / 30 * 100)}%;"></div></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <span class="combo-badge">🔥 Combo: x${rushCombo + 1}</span>
+                    <span style="font-weight:700; color:#E11D48; font-size:1.15rem;">⏱️ เหลือเวลา: <span id="rushTimeText">${rushTimeLeft}</span> วิ</span>
+                </div>
+                <span class="big-emoji" style="font-size:4.4rem;">${target.emoji}</span>
+                <div class="options-grid">
+                    ${options.map(opt => `
+                        <button class="opt-btn" onclick="checkRushOption('${opt.word}', '${target.word}')">${opt.word}</button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function checkRushOption(chosen, answer) {
+            const fb = document.getElementById('feedbackText');
+            if (chosen === answer) {
+                rushCombo++;
+                const pts = 10 + (rushCombo * 2);
+                updateScore(pts);
+                speak(answer);
+                fb.innerHTML = `⚡ เร็วมาก! +${pts} คะแนน (Combo x${rushCombo})`;
+                fb.style.color = '#16A34A';
+                renderRushQuestion();
+            } else {
+                rushCombo = 0;
+                fb.innerHTML = `❌ ผิดจ้า! คำตอบคือ "${answer}" (รีเซ็ต Combo)`;
+                fb.style.color = '#DC2626';
+                renderRushQuestion();
+            }
+        }
+
+        function flipCard(index, id, type, word, emoji) {
+            const el = document.getElementById('mcard-' + index);
+            if (el.classList.contains('flipped') || el.classList.contains('matched') || window.flippedCards.length >= 2) return;
+
+            el.classList.add('flipped');
+            if (type === 'emoji') {
+                el.innerHTML = `<span style="font-size:2.6rem;">${emoji}</span>`;
+            } else {
+                el.innerHTML = `<span class="mem-text">${word}</span>`;
+                speak(word);
+            }
+            window.flippedCards.push({ index, id, word });
+
+            if (window.flippedCards.length === 2) {
+                const [c1, c2] = window.flippedCards;
+                if (c1.id === c2.id) {
+                    setTimeout(() => {
+                        document.getElementById('mcard-' + c1.index).classList.add('matched');
+                        document.getElementById('mcard-' + c2.index).classList.add('matched');
+                        window.flippedCards = [];
+                        window.matchedPairs++;
+                        updateScore(10);
+                        speak(c1.word);
+                        if (window.matchedPairs === 6) {
+                            document.getElementById('feedbackText').innerHTML = '🎉 ยอดเยี่ยม! จับคู่ครบทั้ง 6 คู่แล้ว!';
+                            document.getElementById('feedbackText').style.color = '#16A34A';
+                            document.getElementById('nextBtn').style.display = 'inline-block';
+                        }
+                    }, 400);
+                } else {
+                    setTimeout(() => {
+                        const e1 = document.getElementById('mcard-' + c1.index);
+                        const e2 = document.getElementById('mcard-' + c2.index);
+                        e1.classList.remove('flipped');
+                        e2.classList.remove('flipped');
+                        e1.innerHTML = '?';
+                        e2.innerHTML = '?';
+                        window.flippedCards = [];
+                    }, 750);
+                }
+            }
+        }
+
+        function checkOption(btn, chosen, answer) {
+            const fb = document.getElementById('feedbackText');
+            if (chosen === answer) {
+                btn.classList.add('correct');
+                updateScore(10);
+                speak(answer);
+                fb.innerHTML = '🎉 เก่งมากจ้า! ถูกต้อง (+10 คะแนน)';
+                fb.style.color = '#16A34A';
+                document.getElementById('nextBtn').style.display = 'inline-block';
+                document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+            } else {
+                btn.classList.add('wrong');
+                fb.innerHTML = '❌ ยังไม่ถูก ลองเลือกใหม่อีกครั้งนะ!';
+                fb.style.color = '#DC2626';
+            }
+        }
+
+        function checkTF(choice, isMatch, realWord) {
+            const fb = document.getElementById('feedbackText');
+            document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+            if (choice === isMatch) {
+                updateScore(10);
+                speak(realWord);
+                fb.innerHTML = '🎉 เยี่ยมมาก! ตอบถูกต้อง (+10 คะแนน)';
+                fb.style.color = '#16A34A';
+            } else {
+                fb.innerHTML = `❌ ผิดจ้า! ภาพนี้คือ "${realWord}"`;
+                fb.style.color = '#DC2626';
+            }
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function addSpellLetter(ch, idx) {
+            document.getElementById('ltile-' + idx).disabled = true;
+            window.spellCur.push(ch);
+            const slots = document.getElementById('spellSlots');
+            slots.innerHTML += `<div class="letter-tile slot-tile" style="display:flex;align-items:center;justify-content:center;">${ch}</div>`;
+
+            if (window.spellCur.length === window.spellAns.length) {
+                const fb = document.getElementById('feedbackText');
+                if (window.spellCur.join('') === window.spellAns) {
+                    updateScore(15);
+                    speak(window.spellAns);
+                    fb.innerHTML = '🌟 สุดยอด! สะกดถูกต้อง (+15 คะแนน)';
+                    fb.style.color = '#16A34A';
+                    document.getElementById('nextBtn').style.display = 'inline-block';
+                } else {
+                    fb.innerHTML = '❌ ยังสะกดไม่ถูก กดปุ่มล้างคำตอบเพื่อลองใหม่นะ!';
+                    fb.style.color = '#DC2626';
+                }
+            }
+        }
+
+        function addSentenceWord(word, idx) {
+            document.getElementById('wtile-' + idx).disabled = true;
+            window.sentenceCur.push(word);
+            const slots = document.getElementById('wordSlots');
+            slots.innerHTML += `<div class="word-tile slot-word">${word}</div>`;
+
+            const targetLen = window.sentenceAns.split(' ').length;
+            if (window.sentenceCur.length === targetLen) {
+                const fb = document.getElementById('feedbackText');
+                const built = window.sentenceCur.join(' ');
+                if (built === window.sentenceAns) {
+                    updateScore(20);
+                    speak(built);
+                    fb.innerHTML = `🎉 ยอดเยี่ยม! "${built}." (+20 คะแนน)`;
+                    fb.style.color = '#16A34A';
+                    document.getElementById('nextBtn').style.display = 'inline-block';
+                } else {
+                    fb.innerHTML = '❌ ลำดับคำยังไม่ถูกต้อง กดปุ่มล้างประโยคเพื่อลองใหม่นะ!';
+                    fb.style.color = '#DC2626';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 8: Weather & Seasons - 12 Full A4 Worksheets</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fredoka', 'Mali', sans-serif;
+    background: linear-gradient(180deg, #EDE9FE 0%, #F5F3FF 50%, #E0F2FE 100%);
+    color: #1E293B;
+    padding: 20px 14px 60px;
+  }
+
+  /* แถบปุ่มด้านบน */
+  .top-bar {
+    max-width: 820px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    background: #FFF;
+    color: #6D28D9;
+    border: 2.5px solid #C4B5FD;
+    box-shadow: 0 4px 0 #7C3AED;
+    padding: 9px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-print {
+    background: #7C3AED;
+    color: #FFF;
+    border-color: #7C3AED;
+    box-shadow: 0 4px 0 #5B21B6;
+  }
+
+  /* กล่องเมนูเลือกใบงาน 1-12 (ไม่พิมพ์ออกกระดาษ) */
+  .nav-hub {
+    max-width: 820px;
+    margin: 0 auto 28px;
+    background: #FFFFFF;
+    border: 4px solid #C4B5FD;
+    border-bottom: 8px solid #7C3AED;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 24px rgba(124,58,237,0.12);
+  }
+  .nav-hub h1 { text-align: center; color: #7C3AED; font-size: 1.75rem; margin-bottom: 4px; }
+  .nav-hub p { text-align: center; color: #64748B; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hub-box {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    text-decoration: none; background: #F5F3FF; border: 2.5px solid #DDD6FE;
+    border-bottom: 5px solid #A78BFA; border-radius: 16px; padding: 10px 8px; color: #5B21B6;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .hub-box:hover { transform: translateY(-4px); background: #EDE9FE; border-color: #8B5CF6; }
+  .hub-num { background: #7C3AED; color: #FFF; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 4px; }
+  .hub-ico { font-size: 1.5rem; margin-bottom: 2px; }
+  .hub-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+
+  .back-top {
+    font-size: 0.8rem; color: #6D28D9; text-decoration: none; font-weight: 700;
+    background: #EDE9FE; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* หน้ากระดาษ A4 เต็มแผ่นพอดี */
+  .page {
+    background: #FFF;
+    width: 100%;
+    max-width: 794px;
+    min-height: 1120px;
+    margin: 0 auto 34px;
+    padding: 30px 36px 24px;
+    border: 4px solid #C4B5FD;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(124,58,237,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .page-top { width: 100%; }
+
+  /* หัวกระดาษ + กล่องใส่คะแนนมุมขวาบน */
+  .a4-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3.5px dashed #C4B5FD;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .ws-pill {
+    display: inline-block;
+    background: #EDE9FE;
+    color: #6D28D9;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+    border: 1.5px solid #C4B5FD;
+  }
+  .a4-title-wrap h2 { font-size: 1.7rem; color: #7C3AED; line-height: 1.2; }
+  .a4-title-wrap p { color: #64748B; font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+
+  /* กล่องใส่คะแนนมุมขวาบน */
+  .score-corner {
+    border: 3px solid #7C3AED;
+    background: #F5F3FF;
+    border-radius: 16px;
+    padding: 8px 18px;
+    text-align: center;
+    min-width: 125px;
+    box-shadow: 0 4px 0 #7C3AED;
+  }
+  .score-corner small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #6D28D9;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .score-corner strong {
+    font-size: 1.25rem;
+    color: #4C1D95;
+    white-space: nowrap;
+  }
+
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #F5F3FF;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    border: 2px solid #DDD6FE;
+  }
+
+  /* พื้นที่กิจกรรมขยายเต็มแผ่น A4 */
+  .activities-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .act-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2.5px solid #DDD6FE;
+    border-radius: 18px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+  }
+  .act-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #7C3AED;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .inst { font-size: 1.04rem; font-weight: 700; color: #5B21B6; margin-bottom: 10px; }
+  .content { font-size: 1.1rem; line-height: 2.05; }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #FEF9C3;
+    padding: 9px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    justify-content: center;
+    border: 2px dashed #FACC15;
+  }
+  .word-bank span {
+    background: #FFF;
+    padding: 3px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #EAB308;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .line { display: inline-block; border-bottom: 2px dotted #64748B; min-width: 125px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .draw-box {
+    height: 190px;
+    border: 3px dashed #C4B5FD;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    margin: 8px 0;
+    font-size: 1.08rem;
+  }
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 14px;
+    border: 2px solid #EDE9FE;
+    border-radius: 10px;
+    margin-bottom: 7px;
+  }
+  .story-box {
+    background: #F5F3FF;
+    border: 2px dashed #A78BFA;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1.12rem;
+    line-height: 1.9;
+  }
+
+  .page-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 2px dashed #DDD6FE;
+    font-size: 0.88rem;
+    color: #64748B;
+    font-weight: 600;
+  }
+
+  @media (max-width: 680px) {
+    .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .page { min-height: auto; padding: 20px 16px; }
+  }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .top-bar, .nav-hub, .back-top { display: none !important; }
+    .page {
+      border: 2.5px solid #7C3AED;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      height: 280mm;
+      min-height: 280mm;
+      max-width: 100%;
+      padding: 20px 26px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="top">
+  <a href="exercises.html" class="btn">← Back to All Units</a>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Print All 12 Worksheets (A4)</button>
+</div>
+
+<!-- ========== กล่องเมนูเลือกใบงาน 1–12 ========== -->
+<div class="nav-hub">
+  <h1>🌦️ Unit 8: Weather & Seasons</h1>
+  <p>Select a worksheet box below to jump right to it • 12 Full A4 Worksheets (3 Activities Each)</p>
+  <div class="hub-grid">
+    <a href="#ws1" class="hub-box"><span class="hub-num">WS 1</span><span class="hub-ico">☀️</span><span class="hub-title">Weather Vocabulary</span></a>
+    <a href="#ws2" class="hub-box"><span class="hub-num">WS 2</span><span class="hub-ico">🌡️</span><span class="hub-title">Hot or Cold?</span></a>
+    <a href="#ws3" class="hub-box"><span class="hub-num">WS 3</span><span class="hub-ico">🍂</span><span class="hub-title">The 4 Seasons</span></a>
+    <a href="#ws4" class="hub-box"><span class="hub-num">WS 4</span><span class="hub-ico">👕</span><span class="hub-title">Weather & Clothes</span></a>
+    <a href="#ws5" class="hub-box"><span class="hub-num">WS 5</span><span class="hub-ico">🔤</span><span class="hub-title">Missing Letters</span></a>
+    <a href="#ws6" class="hub-box"><span class="hub-num">WS 6</span><span class="hub-ico">☔</span><span class="hub-title">Rainy Day Fun</span></a>
+    <a href="#ws7" class="hub-box"><span class="hub-num">WS 7</span><span class="hub-ico">🌤️</span><span class="hub-title">How's the Weather?</span></a>
+    <a href="#ws8" class="hub-box"><span class="hub-num">WS 8</span><span class="hub-ico">📅</span><span class="hub-title">Weather Log</span></a>
+    <a href="#ws9" class="hub-box"><span class="hub-num">WS 9</span><span class="hub-ico">✅</span><span class="hub-title">True or False</span></a>
+    <a href="#ws10" class="hub-box"><span class="hub-num">WS 10</span><span class="hub-ico">🧩</span><span class="hub-title">Weather Riddles</span></a>
+    <a href="#ws11" class="hub-box"><span class="hub-num">WS 11</span><span class="hub-ico">📖</span><span class="hub-title">Reading Story</span></a>
+    <a href="#ws12" class="hub-box"><span class="hub-num">WS 12</span><span class="hub-ico">✏️</span><span class="hub-title">Draw My Season</span></a>
+  </div>
+</div>
+
+<!-- ========== WORKSHEET 1 ========== -->
+<div class="page" id="ws1">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 1 / 12</span>
+        <h2>☀️ Weather Vocabulary</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Trace & Copy</span>
+      <div class="inst">Write each weather word 2 times neatly.</div>
+      <div class="content grid2">
+        <div>1. sunny : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>2. rainy : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>3. cloudy : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>4. windy : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>5. snowy : <span class="line"></span></div><div><span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Picture & Word</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. ☀️</span><span>( &nbsp;&nbsp; ) cloudy</span></div>
+        <div class="match-row"><span>2. 🌧️</span><span>( &nbsp;&nbsp; ) windy</span></div>
+        <div class="match-row"><span>3. ☁️</span><span>( &nbsp;&nbsp; ) sunny</span></div>
+        <div class="match-row"><span>4. 💨</span><span>( &nbsp;&nbsp; ) snowy</span></div>
+        <div class="match-row"><span>5. ❄️</span><span>( &nbsp;&nbsp; ) rainy</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Weather Word</span>
+      <div class="inst">Find and circle the weather word in each line.</div>
+      <div class="content">
+        <p>1. book &nbsp;&nbsp;&nbsp;&nbsp; <b>sunny</b> &nbsp;&nbsp;&nbsp;&nbsp; chair &nbsp;&nbsp;&nbsp;&nbsp; dog</p>
+        <p>2. apple &nbsp;&nbsp;&nbsp;&nbsp; shoe &nbsp;&nbsp;&nbsp;&nbsp; <b>rainy</b> &nbsp;&nbsp;&nbsp;&nbsp; car</p>
+        <p>3. <b>windy</b> &nbsp;&nbsp;&nbsp;&nbsp; pencil &nbsp;&nbsp;&nbsp;&nbsp; milk &nbsp;&nbsp;&nbsp;&nbsp; bus</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 2 ========== -->
+<div class="page" id="ws2">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 2 / 12</span>
+        <h2>🌡️ Hot or Cold?</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write <b>hot</b> or <b>cold</b> for each item.</div>
+      <div class="word-bank"><span>hot</span><span>cold</span></div>
+      <div class="content grid2">
+        <div>1. ☀️ The sun is <span class="line" style="min-width:100px;"></span>.</div>
+        <div>2. ❄️ Snow is <span class="line" style="min-width:100px;"></span>.</div>
+        <div>3. 🍦 Ice cream is <span class="line" style="min-width:100px;"></span>.</div>
+        <div>4. ☕ Hot tea is <span class="line" style="min-width:100px;"></span>.</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Right Feeling</span>
+      <div class="inst">Read and circle the correct word.</div>
+      <div class="content">
+        <p>1. In summer, it is very ( <b>hot</b> / <b>cold</b> ).</p>
+        <p>2. In winter, it is very ( <b>hot</b> / <b>cold</b> ).</p>
+        <p>3. On a sunny day, I feel ( <b>warm</b> / <b>freezing</b> ).</p>
+        <p>4. On a rainy day, the ground is ( <b>wet</b> / <b>dry</b> ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Your Favorite Weather</span>
+      <div class="content">
+        <p>I like ( <b>hot</b> / <b>cold</b> / <b>cool</b> ) weather because <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 3 ========== -->
+<div class="page" id="ws3">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 3 / 12</span>
+        <h2>🍂 The 4 Seasons</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Match the Season</span>
+      <div class="inst">Write the correct number (1–4) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 🌸 Flowers bloom</span><span>( &nbsp;&nbsp; ) winter</span></div>
+        <div class="match-row"><span>2. ☀️ Very hot and sunny</span><span>( &nbsp;&nbsp; ) autumn / fall</span></div>
+        <div class="match-row"><span>3. 🍂 Leaves fall down</span><span>( &nbsp;&nbsp; ) spring</span></div>
+        <div class="match-row"><span>4. ⛄ Snow and cold</span><span>( &nbsp;&nbsp; ) summer</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Complete the Sentences</span>
+      <div class="word-bank"><span>spring</span><span>summer</span><span>autumn</span><span>winter</span></div>
+      <div class="content">
+        <p>1. I go to the beach in <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. I make a snowman in <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. Orange leaves fall in <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. Birds sing and flowers grow in <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Answer the Question</span>
+      <div class="content">
+        <p>What is your favorite season? → My favorite season is <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 4 ========== -->
+<div class="page" id="ws4">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 4 / 12</span>
+        <h2>👕 Weather & Clothes</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write what you wear or use for each weather.</div>
+      <div class="word-bank"><span>umbrella</span><span>coat</span><span>sunglasses</span><span>boots</span></div>
+      <div class="content">
+        <p>1. When it is rainy, I carry an <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. When it is sunny, I wear <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. When it is cold, I wear a warm <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. When it is rainy, I wear rain <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Correct Item</span>
+      <div class="content">
+        <p>1. It is hot! Put on a ( <b>T-shirt</b> / <b>scarf</b> ).</p>
+        <p>2. It is snowy! Put on ( <b>shorts</b> / <b>gloves</b> ).</p>
+        <p>3. It is sunny! Wear a ( <b>cap</b> / <b>raincoat</b> ).</p>
+        <p>4. It is rainy! Wear a ( <b>raincoat</b> / <b>swimsuit</b> ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw Your Rainy Day Outfit</span>
+      <div class="draw-box" style="height:175px;">Draw here! ☔🧥</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 5 ========== -->
+<div class="page" id="ws5">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 5 / 12</span>
+        <h2>🔤 Missing Letters & Spelling</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Fill in the Missing Letter</span>
+      <div class="inst">Complete each weather word.</div>
+      <div class="content grid2">
+        <div>1. S _ N N Y</div><div>2. R _ I N Y</div>
+        <div>3. W _ N D Y</div><div>4. S N _ W Y</div>
+        <div>5. C L _ U D Y</div><div>6. H _ T</div>
+        <div>7. C _ L D</div><div>8. W _ R M</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Unscramble the Words</span>
+      <div class="inst">Put the letters in the correct order.</div>
+      <div class="content grid2">
+        <div>1. N - U - S → <span class="line"></span></div>
+        <div>2. N - I - A - R → <span class="line"></span></div>
+        <div>3. D - N - I - W → <span class="line"></span></div>
+        <div>4. W - O - N - S → <span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Correct Spelling</span>
+      <div class="content">
+        <p>1. ( <b>summer</b> / <b>sumer</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 2. ( <b>winter</b> / <b>wenter</b> )</p>
+        <p>3. ( <b>cloudy</b> / <b>clody</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 4. ( <b>rainbow</b> / <b>ranbow</b> )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 6 ========== -->
+<div class="page" id="ws6">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 6 / 12</span>
+        <h2>☔ Rainy Day Fun</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Indoor or Outdoor?</span>
+      <div class="inst">Write <b>Indoor</b> (inside the house) or <b>Outdoor</b> (outside).</div>
+      <div class="content grid2">
+        <div>1. reading a book: <span class="line" style="min-width:100px;"></span></div>
+        <div>2. flying a kite: <span class="line" style="min-width:100px;"></span></div>
+        <div>3. playing board games: <span class="line" style="min-width:100px;"></span></div>
+        <div>4. swimming in the sea: <span class="line" style="min-width:100px;"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check the Rainy Day Items</span>
+      <div class="inst">Put a ✓ in front of things you see on a rainy day.</div>
+      <div class="content grid2">
+        <div>☐ dark clouds</div><div>☐ raindrops</div>
+        <div>☐ umbrella</div><div>☐ puddles</div>
+        <div>☐ raincoat</div><div>☐ bright sunshine</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>On a rainy day, I stay inside and <span class="line" style="min-width:220px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 7 ========== -->
+<div class="page" id="ws7">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 7 / 12</span>
+        <h2>🌤️ How's the Weather?</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Answer the Question</span>
+      <div class="inst">Look at the emoji and write the sentence: "It is ______."</div>
+      <div class="content">
+        <p>1. How's the weather? ☀️ → It is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>2. How's the weather? 🌧️ → It is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>3. How's the weather? 💨 → It is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>4. How's the weather? ☁️ → It is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>5. How's the weather? ❄️ → It is <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Question & Answer</span>
+      <div class="content">
+        <div class="match-row"><span>1. Is it hot today?</span><span>( &nbsp;&nbsp; ) Yes, it is raining.</span></div>
+        <div class="match-row"><span>2. Do I need an umbrella?</span><span>( &nbsp;&nbsp; ) Yes, wear a hat!</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Look Outside Today!</span>
+      <div class="content">
+        <p>Today, the weather is <span class="line" style="min-width:180px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 8 ========== -->
+<div class="page" id="ws8">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 8 / 12</span>
+        <h2>📅 Weekly Weather Log</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Fill in the Weather</span>
+      <div class="inst">Look at each day's emoji and write the weather word.</div>
+      <div class="content">
+        <p>Monday: ☀️ → It is <span class="line" style="min-width:150px;"></span>.</p>
+        <p>Tuesday: ☁️ → It is <span class="line" style="min-width:150px;"></span>.</p>
+        <p>Wednesday: 🌧️ → It is <span class="line" style="min-width:150px;"></span>.</p>
+        <p>Thursday: 💨 → It is <span class="line" style="min-width:150px;"></span>.</p>
+        <p>Friday: 🌈 → There is a <span class="line" style="min-width:150px;"></span>!</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="content">
+        <p>1. Which day is sunny? → <span class="line" style="min-width:160px;"></span></p>
+        <p>2. Which day is rainy? → <span class="line" style="min-width:160px;"></span></p>
+        <p>3. Which day has a rainbow? → <span class="line" style="min-width:160px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Weekend Weather</span>
+      <div class="content">
+        <p>On Saturday, I want it to be <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 9 ========== -->
+<div class="page" id="ws9">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 9 / 12</span>
+        <h2>✅ True or False</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read & Decide</span>
+      <div class="inst">Write <b>T</b> (True) or <b>F</b> (False).</div>
+      <div class="content">
+        <p>1. ( ____ ) We use an umbrella when it is rainy.</p>
+        <p>2. ( ____ ) It snows every day in summer.</p>
+        <p>3. ( ____ ) A rainbow has many pretty colors.</p>
+        <p>4. ( ____ ) You can fly a kite on a windy day.</p>
+        <p>5. ( ____ ) Sunglasses are for dark nights.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Fix the Silly Sentence</span>
+      <div class="inst">Write the correct weather word.</div>
+      <div class="content">
+        <p>1. I make a snowman when it is <b>sunny</b>. → <span class="line" style="min-width:150px;"></span></p>
+        <p>2. I wear sunglasses when it is <b>rainy</b>. → <span class="line" style="min-width:150px;"></span></p>
+        <p>3. Trees blow and kites fly when it is <b>cold</b>. → <span class="line" style="min-width:150px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check the True Fact</span>
+      <div class="content">
+        <p>☐ Rain falls from clouds. &nbsp;&nbsp;&nbsp;&nbsp; ☐ Rain falls from shoes.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 10 ========== -->
+<div class="page" id="ws10">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 10 / 12</span>
+        <h2>🧩 Weather Riddles</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Guess the Weather Word</span>
+      <div class="word-bank"><span>rainbow</span><span>umbrella</span><span>sun</span><span>snow</span></div>
+      <div class="content">
+        <p>1. I am bright and yellow in the sky. I keep you warm. → <span class="line" style="min-width:140px;"></span></p>
+        <p>2. I am white and cold. You can build a snowman with me. → <span class="line" style="min-width:140px;"></span></p>
+        <p>3. I have 7 colors after the rain. → <span class="line" style="min-width:140px;"></span></p>
+        <p>4. You open me to stay dry in the rain. → <span class="line" style="min-width:140px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match the Sky Object</span>
+      <div class="content grid2">
+        <div>1. Day sky → ( sun / moon )</div>
+        <div>2. Night sky → ( sun / stars )</div>
+        <div>3. Rain → ( clouds / trees )</div>
+        <div>4. Wind → ( blows / sleeps )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw a Rainbow!</span>
+      <div class="draw-box" style="height:150px;">Draw a colorful rainbow here! 🌈</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 11 ========== -->
+<div class="page" id="ws11">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 11 / 12</span>
+        <h2>📖 Reading Story</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read the Short Story</span>
+      <div class="story-box">
+        Hello! My name is Mia. Today is Saturday and the weather is very <b>sunny</b> and warm.
+        I put on my hat and sunglasses and go to the park with my brother.
+        We fly a big red <b>kite</b> when it gets a little windy.
+        In the afternoon, dark clouds come and it starts to <b>rain</b>.
+        We open our umbrellas and walk home happily!
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="inst">Write short answers from the story.</div>
+      <div class="content">
+        <p>1. How is the weather in the morning? → It is <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. Where does Mia go? → She goes to the <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. What color is her kite? → It is <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. What happens in the afternoon? → It starts to <span class="line" style="min-width:140px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: True or False</span>
+      <div class="content">
+        <p>1. Mia wears a heavy winter coat. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+        <p>2. They open their umbrellas in the rain. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 12 ========== -->
+<div class="page" id="ws12">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 12 / 12</span>
+        <h2>✏️ Draw My Favorite Season</h2>
+        <p>Unit 8: Weather & Seasons • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Draw Your Favorite Weather or Season</span>
+      <div class="inst">Draw and color a scene showing your favorite weather!</div>
+      <div class="draw-box" style="height:260px;">Draw your favorite season here! 🌦️🎨</div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write About Your Drawing</span>
+      <div class="content">
+        <p>1. My favorite season is <span class="line" style="min-width:200px;"></span>.</p>
+        <p>2. The weather is <span class="line" style="min-width:200px;"></span>.</p>
+        <p>3. I like to wear <span class="line" style="min-width:200px;"></span>.</p>
+        <p>4. I like to <span class="line" style="min-width:200px;"></span> (activity).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check Yourself!</span>
+      <div class="inst">How much do you love this unit? Color the stars!</div>
+      <div class="content" style="text-align:center; font-size:2rem; letter-spacing:10px;">
+        ☆ ☆ ☆ ☆ ☆
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 8</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+</body>
+</html>

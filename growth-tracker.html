@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre/Post-test Growth Tracker - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#DBEAFE 0%,#F0F9FF 50%,#ECFDF5 100%);min-height:100vh;padding:18px;color:#1E293B}
+.wrap{max-width:1050px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#0369A1;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #7DD3FC;box-shadow:0 4px 0 #38BDF8;cursor:pointer;font-family:'Mali',sans-serif}
+.btn-print{background:#16A34A;color:#FFF;border-color:#15803D;box-shadow:0 4px 0 #166534}
+header{background:linear-gradient(135deg,#0284C7,#16A34A);color:#FFF;padding:20px;border-radius:28px;text-align:center;margin-bottom:18px;border-bottom:8px solid #0369A1}
+header h1{font-family:'Fredoka','Mali',sans-serif;font-size:1.85rem}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:720px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:#FFF;border:3px solid #7DD3FC;border-bottom:7px solid #0284C7;border-radius:22px;padding:14px;text-align:center}
+.stat-val{font-family:'Fredoka',sans-serif;font-size:1.8rem;font-weight:700;color:#0369A1}
+.stat-lbl{font-size:.82rem;color:#475569;font-weight:700}
+
+.ctrl{background:#FFF;border:2.5px solid #BAE6FD;border-radius:20px;padding:12px 16px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctrl input{padding:8px 12px;border-radius:12px;border:2px solid #BAE6FD;font-family:'Mali',sans-serif;outline:none}
+.btn-add{background:#0284C7;color:#FFF;border:none;padding:9px 18px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #0369A1}
+
+.tbl-wrap{background:#FFF;border:3px solid #86EFAC;border-bottom:8px solid #16A34A;border-radius:24px;padding:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border:1.5px solid #CBD5E1;padding:8px 10px;text-align:center}
+th{background:#DCFCE7;color:#14532D;font-weight:700}
+td input{width:68px;padding:4px 6px;border-radius:8px;border:2px solid #E2E8F0;text-align:center;font-family:'Mali',sans-serif;font-weight:700}
+.bar-wrap{width:110px;height:14px;background:#F1F5F9;border-radius:10px;overflow:hidden;margin:0 auto}
+.bar-fill{height:100%;background:linear-gradient(90deg,#38BDF8,#22C55E);transition:.3s}
+.pos{color:#15803D;font-weight:700}
+.neg{color:#BE123C;font-weight:700}
+.del-btn{background:#FEE2E2;color:#B91C1C;border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-weight:700}
+
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#FFF!important;padding:0!important}
+  .top-bar,.ctrl,.del-col{display:none!important}
+  header{background:#FFF!important;color:#000!important;border:2px solid #000!important}
+  .tbl-wrap{border:1px solid #000!important;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-pill" onclick="exportCSV()" style="background:#FEF9C3;color:#854D0E;border-color:#FACC15;box-shadow:0 4px 0 #CA8A04">📥 ส่งออก Excel (CSV)</button>
+      <button class="btn-pill btn-print" onclick="window.print()">🖨️ พิมพ์สรุปผล (A4)</button>
+    </div>
+  </div>
+  <header>
+    <h1>📈 Pre-test / Post-test Growth Tracker</h1>
+    <p>เปรียบเทียบคะแนนก่อน–หลังเรียน คำนวณค่าเฉลี่ยและพัฒนาการอัตโนมัติ (แนบวิจัยในชั้นเรียน / PA)</p>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-val" id="m-pre">0.0</div><div class="stat-lbl">ค่าเฉลี่ย Pre-test</div></div>
+    <div class="stat-card" style="border-color:#86EFAC;border-bottom-color:#16A34A"><div class="stat-val" id="m-post" style="color:#15803D">0.0</div><div class="stat-lbl">ค่าเฉลี่ย Post-test</div></div>
+    <div class="stat-card" style="border-color:#FDE047;border-bottom-color:#CA8A04"><div class="stat-val" id="m-diff" style="color:#A16207">+0.0</div><div class="stat-lbl">พัฒนาการเฉลี่ย</div></div>
+    <div class="stat-card" style="border-color:#C4B5FD;border-bottom-color:#7C3AED"><div class="stat-val" id="m-pct" style="color:#6D28D9">0%</div><div class="stat-lbl">นักเรียนที่คะแนนเพิ่ม</div></div>
+  </div>
+
+  <div class="ctrl">
+    <input type="text" id="new-name" placeholder="ชื่อนักเรียน..." style="flex:1;min-width:160px">
+    <label style="font-size:.85rem;font-weight:700">คะแนนเต็ม:</label>
+    <input type="number" id="max-score" value="20" min="1" style="width:70px" onchange="render()">
+    <button class="btn-add" onclick="addRow()">+ เพิ่มรายชื่อ</button>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:50px">ที่</th>
+          <th>ชื่อ–สกุลนักเรียน</th>
+          <th>Pre-test</th>
+          <th>Post-test</th>
+          <th>ผลต่าง</th>
+          <th>กราฟ Post-test</th>
+          <th class="del-col" style="width:50px">ลบ</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+let rows = JSON.parse(localStorage.getItem('ewk_growth') || 'null');
+if(!rows){
+  const stu = JSON.parse(localStorage.getItem('ewk_students') || '[{"name":"Ali"},{"name":"Amina"},{"name":"Yusuf"}]');
+  rows = stu.map(s=>({name:s.name, pre:8, post:16}));
+}
+function save(){ localStorage.setItem('ewk_growth', JSON.stringify(rows)); }
+
+function addRow(){
+  const inp = document.getElementById('new-name');
+  const name = inp.value.trim();
+  if(!name) return;
+  rows.push({name, pre:0, post:0});
+  inp.value = ''; save(); render();
+}
+function upd(i, k, v){ rows[i][k] = Number(v)||0; save(); render(); }
+function delRow(i){ rows.splice(i,1); save(); render(); }
+
+function render(){
+  const maxS = Math.max(1, Number(document.getElementById('max-score').value)||20);
+  let sumPre=0, sumPost=0, improved=0;
+  const html = rows.map((r,i)=>{
+    const diff = r.post - r.pre;
+    sumPre += r.pre; sumPost += r.post;
+    if(diff > 0) improved++;
+    const pct = Math.min(100, Math.round((r.post/maxS)*100));
+    return `<tr>
+      <td>${i+1}</td>
+      <td style="text-align:left;font-weight:700">${r.name}</td>
+      <td><input type="number" value="${r.pre}" min="0" max="${maxS}" onchange="upd(${i},'pre',this.value)"></td>
+      <td><input type="number" value="${r.post}" min="0" max="${maxS}" onchange="upd(${i},'post',this.value)"></td>
+      <td class="${diff>=0?'pos':'neg'}">${diff>=0?'+':''}${diff}</td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div></td>
+      <td class="del-col"><button class="del-btn" onclick="delRow(${i})">×</button></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('tb').innerHTML = html;
+
+  const n = rows.length || 1;
+  const mPre = sumPre/n, mPost = sumPost/n, mDiff = mPost - mPre;
+  document.getElementById('m-pre').textContent = mPre.toFixed(1);
+  document.getElementById('m-post').textContent = mPost.toFixed(1);
+  document.getElementById('m-diff').textContent = (mDiff>=0?'+':'') + mDiff.toFixed(1);
+  document.getElementById('m-pct').textContent = rows.length ? Math.round((improved/rows.length)*100)+'%' : '0%';
+}
+
+function exportCSV(){
+  let csv = '\uFEFFลำดับ,ชื่อนักเรียน,Pre-test,Post-test,ผลต่าง\n';
+  rows.forEach((r,i)=>{ csv += `${i+1},"${r.name}",${r.pre},${r.post},${r.post-r.pre}\n`; });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+  a.download = 'pre-post-growth.csv'; a.click();
+}
+render();
+</script>
+</body>
+</html>

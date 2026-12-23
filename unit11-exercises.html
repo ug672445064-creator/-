@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 11: My Body & Health - 12 Full A4 Worksheets</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fredoka', 'Mali', sans-serif;
+    background: linear-gradient(180deg, #E0E7FF 0%, #EEF2FF 50%, #F0F9FF 100%);
+    color: #1E293B;
+    padding: 20px 14px 60px;
+  }
+
+  /* แถบปุ่มด้านบน */
+  .top-bar {
+    max-width: 820px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    background: #FFF;
+    color: #4338CA;
+    border: 2.5px solid #A5B4FC;
+    box-shadow: 0 4px 0 #4F46E5;
+    padding: 9px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-print {
+    background: #4F46E5;
+    color: #FFF;
+    border-color: #4F46E5;
+    box-shadow: 0 4px 0 #3730A3;
+  }
+
+  /* กล่องเมนูเลือกใบงาน 1-12 (ไม่พิมพ์ออกกระดาษ) */
+  .nav-hub {
+    max-width: 820px;
+    margin: 0 auto 28px;
+    background: #FFFFFF;
+    border: 4px solid #A5B4FC;
+    border-bottom: 8px solid #4F46E5;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 24px rgba(79,70,229,0.12);
+  }
+  .nav-hub h1 { text-align: center; color: #4F46E5; font-size: 1.75rem; margin-bottom: 4px; }
+  .nav-hub p { text-align: center; color: #64748B; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hub-box {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    text-decoration: none; background: #EEF2FF; border: 2.5px solid #C7D2FE;
+    border-bottom: 5px solid #818CF8; border-radius: 16px; padding: 10px 8px; color: #3730A3;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .hub-box:hover { transform: translateY(-4px); background: #E0E7FF; border-color: #6366F1; }
+  .hub-num { background: #4F46E5; color: #FFF; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 4px; }
+  .hub-ico { font-size: 1.5rem; margin-bottom: 2px; }
+  .hub-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+
+  .back-top {
+    font-size: 0.8rem; color: #4338CA; text-decoration: none; font-weight: 700;
+    background: #E0E7FF; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* หน้ากระดาษ A4 เต็มแผ่นพอดี */
+  .page {
+    background: #FFF;
+    width: 100%;
+    max-width: 794px;
+    min-height: 1120px;
+    margin: 0 auto 34px;
+    padding: 30px 36px 24px;
+    border: 4px solid #A5B4FC;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(79,70,229,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .page-top { width: 100%; }
+
+  /* หัวกระดาษ + กล่องใส่คะแนนมุมขวาบน */
+  .a4-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3.5px dashed #A5B4FC;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .ws-pill {
+    display: inline-block;
+    background: #E0E7FF;
+    color: #4338CA;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+    border: 1.5px solid #A5B4FC;
+  }
+  .a4-title-wrap h2 { font-size: 1.7rem; color: #4F46E5; line-height: 1.2; }
+  .a4-title-wrap p { color: #64748B; font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+
+  /* กล่องใส่คะแนนมุมขวาบน */
+  .score-corner {
+    border: 3px solid #4F46E5;
+    background: #EEF2FF;
+    border-radius: 16px;
+    padding: 8px 18px;
+    text-align: center;
+    min-width: 125px;
+    box-shadow: 0 4px 0 #4F46E5;
+  }
+  .score-corner small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #4338CA;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .score-corner strong {
+    font-size: 1.25rem;
+    color: #312E81;
+    white-space: nowrap;
+  }
+
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #EEF2FF;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    border: 2px solid #C7D2FE;
+  }
+
+  /* พื้นที่กิจกรรมขยายเต็มแผ่น A4 */
+  .activities-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .act-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2.5px solid #C7D2FE;
+    border-radius: 18px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+  }
+  .act-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #4F46E5;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .inst { font-size: 1.04rem; font-weight: 700; color: #3730A3; margin-bottom: 10px; }
+  .content { font-size: 1.1rem; line-height: 2.05; }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #FEF9C3;
+    padding: 9px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    justify-content: center;
+    border: 2px dashed #FACC15;
+  }
+  .word-bank span {
+    background: #FFF;
+    padding: 3px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #EAB308;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .line { display: inline-block; border-bottom: 2px dotted #64748B; min-width: 125px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .draw-box {
+    height: 190px;
+    border: 3px dashed #A5B4FC;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    margin: 8px 0;
+    font-size: 1.08rem;
+  }
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 14px;
+    border: 2px solid #E0E7FF;
+    border-radius: 10px;
+    margin-bottom: 7px;
+  }
+  .story-box {
+    background: #EEF2FF;
+    border: 2px dashed #818CF8;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1.12rem;
+    line-height: 1.9;
+  }
+
+  .page-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 2px dashed #C7D2FE;
+    font-size: 0.88rem;
+    color: #64748B;
+    font-weight: 600;
+  }
+
+  @media (max-width: 680px) {
+    .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .page { min-height: auto; padding: 20px 16px; }
+  }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .top-bar, .nav-hub, .back-top { display: none !important; }
+    .page {
+      border: 2.5px solid #4F46E5;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      height: 280mm;
+      min-height: 280mm;
+      max-width: 100%;
+      padding: 20px 26px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="top">
+  <a href="exercises.html" class="btn">← Back to All Units</a>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Print All 12 Worksheets (A4)</button>
+</div>
+
+<!-- ========== กล่องเมนูเลือกใบงาน 1–12 ========== -->
+<div class="nav-hub">
+  <h1>🧍 Unit 11: My Body & Health</h1>
+  <p>Select a worksheet box below to jump right to it • 12 Full A4 Worksheets (3 Activities Each)</p>
+  <div class="hub-grid">
+    <a href="#ws1" class="hub-box"><span class="hub-num">WS 1</span><span class="hub-ico">👀</span><span class="hub-title">Body Parts</span></a>
+    <a href="#ws2" class="hub-box"><span class="hub-num">WS 2</span><span class="hub-ico">👂</span><span class="hub-title">My 5 Senses</span></a>
+    <a href="#ws3" class="hub-box"><span class="hub-num">WS 3</span><span class="hub-ico">🔢</span><span class="hub-title">Count Body Parts</span></a>
+    <a href="#ws4" class="hub-box"><span class="hub-num">WS 4</span><span class="hub-ico">🔤</span><span class="hub-title">Missing Letters</span></a>
+    <a href="#ws5" class="hub-box"><span class="hub-num">WS 5</span><span class="hub-ico">🏃</span><span class="hub-title">Action & Movement</span></a>
+    <a href="#ws6" class="hub-box"><span class="hub-num">WS 6</span><span class="hub-ico">🧼</span><span class="hub-title">Stay Clean!</span></a>
+    <a href="#ws7" class="hub-box"><span class="hub-num">WS 7</span><span class="hub-ico">💪</span><span class="hub-title">Healthy Habits</span></a>
+    <a href="#ws8" class="hub-box"><span class="hub-num">WS 8</span><span class="hub-ico">🤒</span><span class="hub-title">How Do You Feel?</span></a>
+    <a href="#ws9" class="hub-box"><span class="hub-num">WS 9</span><span class="hub-ico">✅</span><span class="hub-title">True or False</span></a>
+    <a href="#ws10" class="hub-box"><span class="hub-num">WS 10</span><span class="hub-ico">🧩</span><span class="hub-title">Body Riddles</span></a>
+    <a href="#ws11" class="hub-box"><span class="hub-num">WS 11</span><span class="hub-ico">📖</span><span class="hub-title">Reading Story</span></a>
+    <a href="#ws12" class="hub-box"><span class="hub-num">WS 12</span><span class="hub-ico">🎨</span><span class="hub-title">Draw My Body</span></a>
+  </div>
+</div>
+
+<!-- ========== WORKSHEET 1 ========== -->
+<div class="page" id="ws1">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 1 / 12</span>
+        <h2>👀 Body Parts</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Trace & Copy</span>
+      <div class="inst">Write each body part word 2 times neatly.</div>
+      <div class="content grid2">
+        <div>1. head : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>2. eyes : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>3. nose : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>4. mouth : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>5. hand : <span class="line"></span></div><div><span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Emoji & Word</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 👀</span><span>( &nbsp;&nbsp; ) nose</span></div>
+        <div class="match-row"><span>2. 👂</span><span>( &nbsp;&nbsp; ) hand</span></div>
+        <div class="match-row"><span>3. 👃</span><span>( &nbsp;&nbsp; ) eyes</span></div>
+        <div class="match-row"><span>4. 👄</span><span>( &nbsp;&nbsp; ) ear</span></div>
+        <div class="match-row"><span>5. ✋</span><span>( &nbsp;&nbsp; ) mouth</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Body Part</span>
+      <div class="inst">Find and circle the body part in each line.</div>
+      <div class="content">
+        <p>1. book &nbsp;&nbsp;&nbsp;&nbsp; <b>head</b> &nbsp;&nbsp;&nbsp;&nbsp; lion &nbsp;&nbsp;&nbsp;&nbsp; sunny</p>
+        <p>2. apple &nbsp;&nbsp;&nbsp;&nbsp; shoe &nbsp;&nbsp;&nbsp;&nbsp; <b>hand</b> &nbsp;&nbsp;&nbsp;&nbsp; car</p>
+        <p>3. <b>foot</b> &nbsp;&nbsp;&nbsp;&nbsp; pencil &nbsp;&nbsp;&nbsp;&nbsp; milk &nbsp;&nbsp;&nbsp;&nbsp; bus</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 2 ========== -->
+<div class="page" id="ws2">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 2 / 12</span>
+        <h2>👂 My 5 Senses</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Fill in the blanks with the correct body part.</div>
+      <div class="word-bank"><span>eyes</span><span>ears</span><span>nose</span><span>tongue</span><span>hands</span></div>
+      <div class="content">
+        <p>1. I see with my <span class="line" style="min-width:140px;"></span>.</p>
+        <p>2. I hear with my <span class="line" style="min-width:140px;"></span>.</p>
+        <p>3. I smell with my <span class="line" style="min-width:140px;"></span>.</p>
+        <p>4. I taste with my <span class="line" style="min-width:140px;"></span>.</p>
+        <p>5. I touch with my <span class="line" style="min-width:140px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Correct Sense</span>
+      <div class="content">
+        <p>1. I can ( <b>see</b> / <b>smell</b> ) a rainbow in the sky.</p>
+        <p>2. I can ( <b>hear</b> / <b>taste</b> ) music from the radio.</p>
+        <p>3. I can ( <b>smell</b> / <b>touch</b> ) a sweet flower.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>My favorite sound to hear is <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 3 ========== -->
+<div class="page" id="ws3">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 3 / 12</span>
+        <h2>🔢 Count My Body Parts</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Write the Number</span>
+      <div class="inst">Write how many you have: <b>one</b>, <b>two</b>, or <b>ten</b>.</div>
+      <div class="content grid2">
+        <div>1. I have <span class="line" style="min-width:90px;"></span> head.</div>
+        <div>2. I have <span class="line" style="min-width:90px;"></span> eyes.</div>
+        <div>3. I have <span class="line" style="min-width:90px;"></span> nose.</div>
+        <div>4. I have <span class="line" style="min-width:90px;"></span> hands.</div>
+        <div>5. I have <span class="line" style="min-width:90px;"></span> fingers.</div>
+        <div>6. I have <span class="line" style="min-width:90px;"></span> toes.</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: One or Many?</span>
+      <div class="inst">Circle the correct word.</div>
+      <div class="content">
+        <p>1. I have one ( <b>mouth</b> / <b>mouths</b> ).</p>
+        <p>2. I have two ( <b>ear</b> / <b>ears</b> ).</p>
+        <p>3. I have two ( <b>leg</b> / <b>legs</b> ).</p>
+        <p>4. I have one ( <b>foot</b> / <b>feet</b> ) on the left.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Answer the Question</span>
+      <div class="content">
+        <p>How many fingers do you have on one hand? → <span class="line" style="min-width:120px;"></span> fingers.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 4 ========== -->
+<div class="page" id="ws4">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 4 / 12</span>
+        <h2>🔤 Missing Letters & Spelling</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Fill in the Missing Letter</span>
+      <div class="inst">Complete each body word.</div>
+      <div class="content grid2">
+        <div>1. H _ A D</div><div>2. E _ E</div>
+        <div>3. E _ R</div><div>4. N _ S E</div>
+        <div>5. A _ M</div><div>6. L _ G</div>
+        <div>7. H _ N D</div><div>8. F _ _ T</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Unscramble the Words</span>
+      <div class="inst">Put the letters in the correct order.</div>
+      <div class="content grid2">
+        <div>1. M - R - A → <span class="line"></span></div>
+        <div>2. G - E - L → <span class="line"></span></div>
+        <div>3. E - S - O - N → <span class="line"></span></div>
+        <div>4. D - N - A - H → <span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Correct Spelling</span>
+      <div class="content">
+        <p>1. ( <b>mouth</b> / <b>moth</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 2. ( <b>finger</b> / <b>fingr</b> )</p>
+        <p>3. ( <b>health</b> / <b>helth</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 4. ( <b>clean</b> / <b>clen</b> )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 5 ========== -->
+<div class="page" id="ws5">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 5 / 12</span>
+        <h2>🏃 Action & Movement</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Match Action & Body Part</span>
+      <div class="inst">Write the correct number (1–4) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 👏 Clap</span><span>( &nbsp;&nbsp; ) feet / legs</span></div>
+        <div class="match-row"><span>2. 🏃 Run</span><span>( &nbsp;&nbsp; ) head</span></div>
+        <div class="match-row"><span>3. nod</span><span>( &nbsp;&nbsp; ) hands</span></div>
+        <div class="match-row"><span>4. 👋 Wave</span><span>( &nbsp;&nbsp; ) arm / hand</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Correct Verb</span>
+      <div class="content">
+        <p>1. I ( <b>clap</b> / <b>kick</b> ) my hands when I am happy.</p>
+        <p>2. I ( <b>kick</b> / <b>smell</b> ) a soccer ball with my foot.</p>
+        <p>3. I ( <b>jump</b> / <b>eat</b> ) high with my legs.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>I can use my legs to <span class="line" style="min-width:180px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 6 ========== -->
+<div class="page" id="ws6">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 6 / 12</span>
+        <h2>🧼 Stay Clean!</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write the correct word to stay clean.</div>
+      <div class="word-bank"><span>soap</span><span>shampoo</span><span>toothbrush</span><span>towel</span></div>
+      <div class="content">
+        <p>1. Wash your hands with <span class="line" style="min-width:140px;"></span>.</p>
+        <p>2. Wash your hair with <span class="line" style="min-width:140px;"></span>.</p>
+        <p>3. Brush your teeth with a <span class="line" style="min-width:140px;"></span>.</p>
+        <p>4. Dry your body with a <span class="line" style="min-width:140px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check Clean Habits</span>
+      <div class="content grid2">
+        <div>☐ wash hands before eating</div><div>☐ brush teeth twice a day</div>
+        <div>☐ take a shower every day</div><div>☐ wear clean clothes</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Answer Yes or No</span>
+      <div class="content">
+        <p>Should we wash our hands after using the toilet? ( Yes / No )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 7 ========== -->
+<div class="page" id="ws7">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 7 / 12</span>
+        <h2>💪 Healthy Habits</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Healthy or Unhealthy?</span>
+      <div class="inst">Write <b>Good</b> or <b>Bad</b> for your body.</div>
+      <div class="content">
+        <p>1. Drinking lots of water: <span class="line" style="min-width:120px;"></span></p>
+        <p>2. Eating candy all day: <span class="line" style="min-width:120px;"></span></p>
+        <p>3. Playing sports outside: <span class="line" style="min-width:120px;"></span></p>
+        <p>4. Going to bed very late: <span class="line" style="min-width:120px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check Your Exercise</span>
+      <div class="inst">Put a ✓ in front of ways you exercise.</div>
+      <div class="content grid2">
+        <div>☐ running</div><div>☐ swimming</div>
+        <div>☐ riding a bike</div><div>☐ playing soccer</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>To keep my body strong, I like to <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 8 ========== -->
+<div class="page" id="ws8">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 8 / 12</span>
+        <h2>🤒 How Do You Feel?</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write the correct health word.</div>
+      <div class="word-bank"><span>headache</span><span>toothache</span><span>fever</span><span>cold</span></div>
+      <div class="content">
+        <p>1. My head hurts. I have a <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. My tooth hurts. I have a <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. My body is very hot. I have a <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. I sneeze and cough. I have a <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Who Helps Us?</span>
+      <div class="content">
+        <div class="match-row"><span>1. When I am sick</span><span>( &nbsp;&nbsp; ) dentist</span></div>
+        <div class="match-row"><span>2. When my tooth hurts</span><span>( &nbsp;&nbsp; ) doctor</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Answer About You</span>
+      <div class="content">
+        <p>When I am sick, I should <span class="line" style="min-width:200px;"></span> (rest / run fast).</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 9 ========== -->
+<div class="page" id="ws9">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 9 / 12</span>
+        <h2>✅ True or False</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read & Decide</span>
+      <div class="inst">Write <b>T</b> (True) or <b>F</b> (False).</div>
+      <div class="content">
+        <p>1. ( ____ ) We see with our eyes.</p>
+        <p>2. ( ____ ) We have ten noses on our face.</p>
+        <p>3. ( ____ ) Drinking water is good for our health.</p>
+        <p>4. ( ____ ) We should never brush our teeth.</p>
+        <p>5. ( ____ ) Exercise makes our body strong.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Fix the Silly Sentence</span>
+      <div class="inst">Write the correct body part.</div>
+      <div class="content">
+        <p>1. I smell flowers with my <b>foot</b>. → <span class="line" style="min-width:140px;"></span></p>
+        <p>2. I listen to music with my <b>hands</b>. → <span class="line" style="min-width:140px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check the True Fact</span>
+      <div class="content">
+        <p>☐ Sleep helps our body rest. &nbsp;&nbsp;&nbsp;&nbsp; ☐ Candy keeps teeth clean.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 10 ========== -->
+<div class="page" id="ws10">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 10 / 12</span>
+        <h2>🧩 Body Riddles</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Guess the Body Part</span>
+      <div class="word-bank"><span>eyes</span><span>nose</span><span>teeth</span><span>hands</span></div>
+      <div class="content">
+        <p>1. We are white and help you chew food. → <span class="line" style="min-width:140px;"></span></p>
+        <p>2. You have two of us to see the world. → <span class="line" style="min-width:140px;"></span></p>
+        <p>3. You use me to clap and hold a pencil. → <span class="line" style="min-width:140px;"></span></p>
+        <p>4. I am in the middle of your face. I smell things! → <span class="line" style="min-width:140px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write the Opposite</span>
+      <div class="content grid2">
+        <div>1. left hand ↔ <span class="line" style="min-width:100px;"></span></div>
+        <div>2. big eyes ↔ <span class="line" style="min-width:100px;"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw a Happy Face!</span>
+      <div class="draw-box" style="height:150px;">Draw a smiling face here! 😊</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 11 ========== -->
+<div class="page" id="ws11">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 11 / 12</span>
+        <h2>📖 Reading Story</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read the Short Story</span>
+      <div class="story-box">
+        Hello! My name is Nina. I want to be strong and <b>healthy</b>!
+        Every morning, I brush my <b>teeth</b> and wash my face with clean water.
+        I eat fresh fruits and vegetables for lunch.
+        After school, I run and jump in the park with my friends.
+        I drink lots of <b>water</b> and go to bed early at 9:00 p.m.
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="inst">Write short answers from the story.</div>
+      <div class="content">
+        <p>1. What does Nina brush every morning? → Her <span class="line" style="min-width:140px;"></span>.</p>
+        <p>2. What does she eat for lunch? → Fresh <span class="line" style="min-width:160px;"></span> and vegetables.</p>
+        <p>3. Where does she run and jump? → In the <span class="line" style="min-width:140px;"></span>.</p>
+        <p>4. What time does she go to bed? → At <span class="line" style="min-width:140px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: True or False</span>
+      <div class="content">
+        <p>1. Nina drinks lots of water. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+        <p>2. Nina stays up late at midnight. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 12 ========== -->
+<div class="page" id="ws12">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 12 / 12</span>
+        <h2>🎨 Draw My Body</h2>
+        <p>Unit 11: My Body & Health • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Draw Yourself & Label 4 Body Parts</span>
+      <div class="inst">Draw yourself below and label head, eyes, hand, and foot!</div>
+      <div class="draw-box" style="height:260px;">Draw yourself here! 🧍🎨</div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write About Your Health</span>
+      <div class="content">
+        <p>1. I wash my hands with <span class="line" style="min-width:190px;"></span>.</p>
+        <p>2. My favorite healthy food is <span class="line" style="min-width:190px;"></span>.</p>
+        <p>3. My favorite sport is <span class="line" style="min-width:200px;"></span>.</p>
+        <p>4. I am ( strong / healthy / happy )!</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check Yourself!</span>
+      <div class="inst">How much do you love this unit? Color the stars!</div>
+      <div class="content" style="text-align:center; font-size:2rem; letter-spacing:10px;">
+        ☆ ☆ ☆ ☆ ☆
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 11</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+</body>
+</html>

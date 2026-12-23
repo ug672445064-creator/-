@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 12: Shapes (36 Words) - Teacher Ilham Walaeh</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FAF5FF 0%,#FEF9C3 50%,#E0F2FE 100%);color:#1E293B;min-height:100vh;padding:18px}
+.eng{font-family:'Fredoka',sans-serif}.wrap{max-width:1060px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;background:#FFF;padding:14px 22px;border-radius:26px;border:4px solid #C084FC;box-shadow:0 6px 0 #E9D5FF;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.btn{text-decoration:none;background:#9333EA;color:#FFF;padding:10px 20px;border-radius:50px;font-weight:700;box-shadow:0 4px 0 #6B21A8;display:inline-block}
+.tag{background:#FEF08A;color:#854D0E;padding:6px 16px;border-radius:50px;font-weight:700;border:2px dashed #EAB308}
+.hero{text-align:center;margin-bottom:26px}
+.hero h1{font-size:2.4rem;color:#7E22CE;text-shadow:2px 2px 0 #E9D5FF;margin-bottom:6px}
+.hero p{color:#475569;font-size:1.08rem;font-weight:600;margin-bottom:16px}
+.btn-y{display:inline-block;background:#FACC15;color:#713F12;text-decoration:none;padding:14px 28px;border-radius:50px;font-weight:700;font-size:1.08rem;box-shadow:0 5px 0 #CA8A04;transition:.2s}
+.btn-y:hover{transform:translateY(-3px);background:#FDE047}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:36px}
+@media(max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{border-radius:28px;padding:22px 16px;text-align:center;border:4px solid #C084FC;border-bottom:8px solid #9333EA;background:#FAF5FF;box-shadow:0 8px 16px rgba(0,0,0,.08);transition:.2s;position:relative}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+.card:nth-child(4n+2){background:#FEFCE8;border-color:#FACC15;border-bottom-color:#EAB308}
+.card:nth-child(4n+3){background:#F0F9FF;border-color:#38BDF8;border-bottom-color:#0284C7}
+.card:nth-child(4n+4){background:#FFF1F2;border-color:#F472B6;border-bottom-color:#EC4899}
+.num{position:absolute;top:12px;left:14px;background:#FFF;color:#1E293B;font-family:'Fredoka',sans-serif;font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:20px;border:2px solid rgba(0,0,0,.08)}
+.emo-wrap{width:96px;height:96px;margin:4px auto 12px;border-radius:50%;background:#FFF;border:5px solid #FDE047;box-shadow:0 5px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.w{font-size:1.68rem;color:#1E293B;font-weight:700}
+.r{color:#64748B;font-size:.92rem;margin-bottom:4px}
+.m{font-size:1.18rem;font-weight:700;color:#7E22CE;margin-bottom:10px}
+.card:nth-child(4n+2) .m{color:#A16207}.card:nth-child(4n+3) .m{color:#0369A1}.card:nth-child(4n+4) .m{color:#BE185D}
+.s{background:rgba(255,255,255,.85);padding:9px 12px;border-radius:16px;font-size:.92rem;color:#334155;margin-bottom:14px;border:2px dashed rgba(0,0,0,.12)}
+.btns{display:flex;justify-content:center;gap:8px}
+.bs{background:#FACC15;color:#713F12;border:none;padding:9px 14px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 3px 0 #CA8A04}
+.bs2{background:#9333EA;color:#FFF;box-shadow:0 3px 0 #6B21A8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html" class="btn">⬅️ กลับหน้าหลัก</a>
+    <span class="tag">👩‍🏫 Teacher Ilham Walaeh</span>
+  </div>
+  <div class="hero">
+    <h1 class="eng">🔷 Unit 12: Shapes</h1>
+    <p>คำศัพท์เรื่องรูปทรงต่างๆ ง่ายๆ 36 คำ ภาพตรงตัว พร้อมเสียงอ่านและเกม 12 โหมด!</p>
+    <a href="shapes-game.html" class="btn-y">🎮 เล่นเกม Shapes (12 เกมสลับแนวสุดสนุก เล่นได้ทั้งหมดเลยจ้า!)</a>
+  </div>
+  <div class="grid" id="list"></div>
+</div>
+<script>
+const V=[
+["⭕","Circle","(เซอร์-เคิล)","วงกลม","A ball is a round circle."],["🟥","Square","(สแควร์)","สี่เหลี่ยมจัตุรัส","A box has a square side."],["🔺","Triangle","(ไทร-แอง-เกิล)","สามเหลี่ยม","A pizza slice is a triangle."],["▬","Rectangle","(เรค-แทง-เกิล)","สี่เหลี่ยมผืนผ้า","A door is a tall rectangle."],
+["🥚","Oval","(โอ-วัล)","วงรี","An egg has an oval shape."],["⭐","Star","(สตาร์)","รูปดาว","Look at the yellow star."],["❤️","Heart","(ฮาร์ท)","รูปหัวใจ","I draw a red heart."],["🔷","Diamond","(ได-เมินด)","สี่เหลี่ยมข้าวหลามตัด","A kite looks like a diamond."],
+["🌙","Crescent","(เครส-เซินท)","รูปพระจันทร์เสี้ยว","The moon is a crescent."],["➕","Cross","(ครอส)","รูปกากบาท / เครื่องหมายบวก","Draw a red cross."],["➡️","Arrow","(แอ-โร)","รูปลูกศร","Follow the blue arrow."],["⬟","Pentagon","(เพน-ทะ-กอน)","รูปห้าเหลี่ยม","A pentagon has five sides."],
+["⬡","Hexagon","(เฮก-ซะ-กอน)","รูปหกเหลี่ยม","A beehive cell is a hexagon."],["🛑","Octagon","(ออค-ทะ-กอน)","รูปแปดเหลี่ยม","A stop sign is an octagon."],["🌓","Semicircle","(เซ-มิ-เซอร์-เคิล)","ครึ่งวงกลม","Half a circle is a semicircle."],["🧊","Cube","(คิวบ)","ทรงลูกบาศก์","An ice cube is a cube."],
+["⚽","Sphere","(สเฟียร์)","ทรงกลม","The Earth is a big sphere."],["🍦","Cone","(โคน)","ทรงกรวย","An ice cream cone is a cone."],["🥫","Cylinder","(ซิ-ลิน-เดอะ)","ทรงกระบอก","A soup can is a cylinder."],["🛕","Pyramid","(พิ-ระ-มิด)","ทรงพีระมิด","See the big pyramid in Egypt."],
+["DOT","Dot","(ดอท)","จุดกลมเล็ก","Draw a small black dot."],["➖","Line","(ไลน)","เส้นตรง","Draw a straight line."],["〰️","Wave","(เวฟ)","เส้นหยัก / คลื่น","Draw a blue ocean wave."],["🌀","Spiral","(สไป-รัล)","รูปก้นหอย","A snail shell is a spiral."],
+["💍","Ring","(ริง)","รูปวงแหวน","A gold ring is round."],["🍕","Slice","(สไลซ)","ชิ้นสามเหลี่ยม","Eat a slice of pizza."],["🍪","Round","(ราวนด)","กลม","A cookie is round and sweet."],["📏","Flat","(แฟลท)","แบน / เรียบ","A table top is flat."],
+["📐","Corner","(คอร์-เนอะ)","มุม","A square has four corners."],["🧱","Side","(ไซด)","ด้าน / ขอบ","A triangle has three sides."],["🎈","Balloon","(บัล-ลูน)","ทรงรีลูกโป่ง","A red balloon floats up."],["🎲","Dice","(ไดซ)","ลูกเต๋าทรงลูกบาศก์","Roll the square dice."],
+["🍉","Wedge","(เวดจ)","ทรงลิ่ม / ชิ้นแตงโม","Cut a watermelon wedge."],["🎀","Bow","(โบ)","รูปโบว์","Tie a pretty pink bow."],["☁️","Cloud","(คลาวด)","รูปก้อนเมฆ","Draw a fluffy cloud shape."],["🌸","Flower","(ฟลาว-เออะ)","รูปดอกไม้","Draw a five-petal flower."]
+];
+V[20][0]="⚫";
+document.getElementById('list').innerHTML=V.map((v,i)=>`
+<div class="card">
+  <span class="num">#${i+1}</span>
+  <div class="emo-wrap">${v[0]}</div>
+  <div class="w eng">${v[1]}</div>
+  <div class="r">${v[2]}</div>
+  <div class="m">${v[3]}</div>
+  <div class="s eng">"${v[4]}"</div>
+  <div class="btns">
+    <button class="bs" onclick="sp('${v[1]}')">🔊 คำศัพท์</button>
+    <button class="bs bs2" onclick="sp('${v[4]}')">🗣️ ประโยค</button>
+  </div>
+</div>`).join('');
+function sp(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+</script>
+</body>
+</html>

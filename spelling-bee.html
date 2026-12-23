@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spelling Bee - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FFF1F2,#FEF9C3);min-height:100vh;padding:20px;color:#1E293B}
+.wrap{max-width:780px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#BE123C;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #FDA4AF;box-shadow:0 4px 0 #E11D48;cursor:pointer;font-family:'Mali',sans-serif}
+header{background:linear-gradient(135deg,#FB7185,#E11D48);color:#FFF;padding:22px;border-radius:30px;text-align:center;margin-bottom:18px;border-bottom:8px solid #9F1239}
+header h1{font-family:'Fredoka','Mali',sans-serif;font-size:2rem}
+.card{background:#FFF;border:3.5px solid #FDA4AF;border-bottom:9px solid #E11D48;border-radius:30px;padding:26px;text-align:center}
+.emo{font-size:4.2rem}
+.th{font-size:1.2rem;font-weight:700;color:#475569;margin-bottom:10px}
+.answer-box{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;min-height:56px;margin:14px 0}
+.slot{width:46px;height:52px;border:3px dashed #FDA4AF;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-size:1.6rem;font-weight:700;color:#BE123C;background:#FFF1F2}
+.letters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0}
+.l-btn{width:48px;height:52px;background:#FEF9C3;border:3px solid #FACC15;border-bottom:6px solid #CA8A04;border-radius:14px;font-family:'Fredoka',sans-serif;font-size:1.5rem;font-weight:700;color:#854D0E;cursor:pointer;transition:.12s}
+.l-btn:hover{transform:translateY(-2px)}
+.l-btn:disabled{opacity:.3;cursor:default;transform:none}
+.ctrl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn-c{border:none;padding:10px 20px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;cursor:pointer;color:#FFF}
+#msg{margin-top:14px;font-size:1.15rem;font-weight:700;min-height:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <div class="btn-pill" id="score-box">🐝 คะแนน: 0</div>
+  </div>
+  <header>
+    <h1>🐝 Spelling Bee • เกมเรียงตัวอักษรสะกดคำ</h1>
+    <p>ฟังเสียงและดูรูป แล้วกดเรียงตัวอักษรให้ถูกต้อง (คลังคำศัพท์ 36 คำ)</p>
+  </header>
+  <div class="card">
+    <div class="emo" id="emo"></div>
+    <div class="th" id="th"></div>
+    <div class="answer-box" id="ans-box"></div>
+    <div class="letters" id="letters"></div>
+    <div class="ctrl">
+      <button class="btn-c" style="background:#0284C7;box-shadow:0 4px 0 #0369A1" onclick="say(cur.w)">🔊 ฟังเสียง</button>
+      <button class="btn-c" style="background:#F59E0B;box-shadow:0 4px 0 #B45309" onclick="resetWord()">🔄 ล้างคำตอบ</button>
+      <button class="btn-c" style="background:#16A34A;box-shadow:0 4px 0 #15803D" onclick="nextWord()">➡️ คำถัดไป</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+</div>
+
+<script>
+const WORDS = [
+  {ico:'🐱',w:'CAT',th:'แมว'},{ico:'🐶',w:'DOG',th:'สุนัข'},{ico:'☀️',w:'SUN',th:'พระอาทิตย์'},{ico:'🔴',w:'RED',th:'สีแดง'},
+  {ico:'🚌',w:'BUS',th:'รถบัส'},{ico:'🧢',w:'CAP',th:'หมวกแก๊ป'},{ico:'🔟',w:'TEN',th:'สิบ'},{ico:'🥚',w:'EGG',th:'ไข่'},
+  {ico:'🐟',w:'FISH',th:'ปลา'},{ico:'🐦',w:'BIRD',th:'นก'},{ico:'🦁',w:'LION',th:'สิงโต'},{ico:'📚',w:'BOOK',th:'หนังสือ'},
+  {ico:'🥛',w:'MILK',th:'นม'},{ico:'🔵',w:'BLUE',th:'สีน้ำเงิน'},{ico:'🩷',w:'PINK',th:'สีชมพู'},{ico:'⭐',w:'STAR',th:'รูปดาว'},
+  {ico:'🌧️',w:'RAIN',th:'ฝน'},{ico:'🏠',w:'HOME',th:'บ้าน'},{ico:'🌳',w:'TREE',th:'ต้นไม้'},{ico:'🍰',w:'CAKE',th:'เค้ก'},
+  {ico:'🍎',w:'APPLE',th:'แอปเปิล'},{ico:'🥭',w:'MANGO',th:'มะม่วง'},{ico:'💧',w:'WATER',th:'น้ำดื่ม'},{ico:'🍞',w:'BREAD',th:'ขนมปัง'},
+  {ico:'🟢',w:'GREEN',th:'สีเขียว'},{ico:'😊',w:'HAPPY',th:'มีความสุข'},{ico:'⌚',w:'CLOCK',th:'นาฬิกา'},{ico:'❤️',w:'HEART',th:'หัวใจ'},
+  {ico:'🍌',w:'BANANA',th:'กล้วย'},{ico:'🍊',w:'ORANGE',th:'ส้ม'},{ico:'🏫',w:'SCHOOL',th:'โรงเรียน'},{ico:'✏️',w:'PENCIL',th:'ดินสอ'},
+  {ico:'🐰',w:'RABBIT',th:'กระต่าย'},{ico:'🟡',w:'YELLOW',th:'สีเหลือง'},{ico:'⭕',w:'CIRCLE',th:'วงกลม'},{ico:'🕌',w:'MOSQUE',th:'มัสยิด'}
+];
+
+let score = 0, cur = null, picked = [], shuffled = [];
+function say(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='en-US';u.rate=0.88;speechSynthesis.speak(u);}}
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+
+function nextWord(){
+  cur = WORDS[Math.floor(Math.random()*WORDS.length)];
+  shuffled = shuffle(cur.w.split('').map((ch,i)=>({ch,i,used:false})));
+  picked = [];
+  document.getElementById('msg').textContent = '';
+  render();
+  say(cur.w);
+}
+function resetWord(){
+  picked = [];
+  shuffled.forEach(s=>s.used=false);
+  document.getElementById('msg').textContent = '';
+  render();
+}
+function pickLetter(idx){
+  if(shuffled[idx].used) return;
+  shuffled[idx].used = true;
+  picked.push(shuffled[idx].ch);
+  render();
+  if(picked.length === cur.w.length){
+    if(picked.join('') === cur.w){
+      score++;
+      localStorage.setItem('ewk_stars', Number(localStorage.getItem('ewk_stars')||0) + 1);
+      document.getElementById('score-box').textContent = `🐝 คะแนน: ${score}`;
+      document.getElementById('msg').style.color = '#15803D';
+      document.getElementById('msg').textContent = `🎉 เก่งมาก! สะกดถูกเป๊ะ "${cur.w}" (+1⭐)`;
+      say('Awesome! ' + cur.w);
+    } else {
+      document.getElementById('msg').style.color = '#B91C1C';
+      document.getElementById('msg').textContent = `❌ ยังไม่ถูกนะครับ ลองกดล้างคำตอบแล้วเรียงใหม่นะ!`;
+      say('Try again!');
+    }
+  }
+}
+function render(){
+  document.getElementById('emo').textContent = cur.ico;
+  document.getElementById('th').textContent = `แปลว่า: ${cur.th}`;
+  document.getElementById('ans-box').innerHTML = cur.w.split('').map((_,i)=>`<div class="slot">${picked[i]||''}</div>`).join('');
+  document.getElementById('letters').innerHTML = shuffled.map((s,i)=>`<button class="l-btn" ${s.used?'disabled':''} onclick="pickLetter(${i})">${s.ch}</button>`).join('');
+}
+nextWord();
+</script>
+</body>
+</html>

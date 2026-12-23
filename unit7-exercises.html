@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 7: Food & Drinks - 12 Full A4 Worksheets</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fredoka', 'Mali', sans-serif;
+    background: linear-gradient(180deg, #FFEDD5 0%, #FEFCE8 50%, #FFF7ED 100%);
+    color: #1E293B;
+    padding: 20px 14px 60px;
+  }
+
+  /* แถบปุ่มด้านบน */
+  .top-bar {
+    max-width: 820px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    background: #FFF;
+    color: #C2410C;
+    border: 2.5px solid #FDBA74;
+    box-shadow: 0 4px 0 #EA580C;
+    padding: 9px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-print {
+    background: #EA580C;
+    color: #FFF;
+    border-color: #EA580C;
+    box-shadow: 0 4px 0 #C2410C;
+  }
+
+  /* กล่องเมนูเลือกใบงาน 1-12 (ไม่พิมพ์ออกกระดาษ) */
+  .nav-hub {
+    max-width: 820px;
+    margin: 0 auto 28px;
+    background: #FFFFFF;
+    border: 4px solid #FDBA74;
+    border-bottom: 8px solid #EA580C;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 24px rgba(234,88,12,0.12);
+  }
+  .nav-hub h1 { text-align: center; color: #EA580C; font-size: 1.75rem; margin-bottom: 4px; }
+  .nav-hub p { text-align: center; color: #64748B; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hub-box {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    text-decoration: none; background: #FFF7ED; border: 2.5px solid #FED7AA;
+    border-bottom: 5px solid #FB923C; border-radius: 16px; padding: 10px 8px; color: #9A3412;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .hub-box:hover { transform: translateY(-4px); background: #FFEDD5; border-color: #F97316; }
+  .hub-num { background: #EA580C; color: #FFF; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 4px; }
+  .hub-ico { font-size: 1.5rem; margin-bottom: 2px; }
+  .hub-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+
+  .back-top {
+    font-size: 0.8rem; color: #C2410C; text-decoration: none; font-weight: 700;
+    background: #FFEDD5; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* หน้ากระดาษ A4 เต็มแผ่นพอดี */
+  .page {
+    background: #FFF;
+    width: 100%;
+    max-width: 794px;
+    min-height: 1120px;
+    margin: 0 auto 34px;
+    padding: 30px 36px 24px;
+    border: 4px solid #FDBA74;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(234,88,12,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .page-top { width: 100%; }
+
+  /* หัวกระดาษ + กล่องใส่คะแนนมุมขวาบน */
+  .a4-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3.5px dashed #FDBA74;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .ws-pill {
+    display: inline-block;
+    background: #FFEDD5;
+    color: #C2410C;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+    border: 1.5px solid #FDBA74;
+  }
+  .a4-title-wrap h2 { font-size: 1.7rem; color: #EA580C; line-height: 1.2; }
+  .a4-title-wrap p { color: #64748B; font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+
+  /* กล่องใส่คะแนนมุมขวาบน */
+  .score-corner {
+    border: 3px solid #EA580C;
+    background: #FFF7ED;
+    border-radius: 16px;
+    padding: 8px 18px;
+    text-align: center;
+    min-width: 125px;
+    box-shadow: 0 4px 0 #EA580C;
+  }
+  .score-corner small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #C2410C;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .score-corner strong {
+    font-size: 1.25rem;
+    color: #7C2D12;
+    white-space: nowrap;
+  }
+
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #FFF7ED;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    border: 2px solid #FED7AA;
+  }
+
+  /* พื้นที่กิจกรรมขยายเต็มแผ่น A4 */
+  .activities-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .act-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2.5px solid #FED7AA;
+    border-radius: 18px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+  }
+  .act-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #EA580C;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .inst { font-size: 1.04rem; font-weight: 700; color: #9A3412; margin-bottom: 10px; }
+  .content { font-size: 1.1rem; line-height: 2.05; }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #FEF9C3;
+    padding: 9px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    justify-content: center;
+    border: 2px dashed #FACC15;
+  }
+  .word-bank span {
+    background: #FFF;
+    padding: 3px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #EAB308;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .line { display: inline-block; border-bottom: 2px dotted #64748B; min-width: 125px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .draw-box {
+    height: 190px;
+    border: 3px dashed #FDBA74;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    margin: 8px 0;
+    font-size: 1.08rem;
+  }
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 14px;
+    border: 2px solid #FFEDD5;
+    border-radius: 10px;
+    margin-bottom: 7px;
+  }
+  .story-box {
+    background: #FFF7ED;
+    border: 2px dashed #FB923C;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1.12rem;
+    line-height: 1.9;
+  }
+
+  .page-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 2px dashed #FED7AA;
+    font-size: 0.88rem;
+    color: #64748B;
+    font-weight: 600;
+  }
+
+  @media (max-width: 680px) {
+    .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .page { min-height: auto; padding: 20px 16px; }
+  }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .top-bar, .nav-hub, .back-top { display: none !important; }
+    .page {
+      border: 2.5px solid #EA580C;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      height: 280mm;
+      min-height: 280mm;
+      max-width: 100%;
+      padding: 20px 26px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="top">
+  <a href="exercises.html" class="btn">← Back to All Units</a>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Print All 12 Worksheets (A4)</button>
+</div>
+
+<!-- ========== กล่องเมนูเลือกใบงาน 1–12 ========== -->
+<div class="nav-hub">
+  <h1>🍕 Unit 7: Food & Drinks</h1>
+  <p>Select a worksheet box below to jump right to it • 12 Full A4 Worksheets (3 Activities Each)</p>
+  <div class="hub-grid">
+    <a href="#ws1" class="hub-box"><span class="hub-num">WS 1</span><span class="hub-ico">🍕</span><span class="hub-title">Food Vocabulary</span></a>
+    <a href="#ws2" class="hub-box"><span class="hub-num">WS 2</span><span class="hub-ico">🍎</span><span class="hub-title">Fruits & Veggies</span></a>
+    <a href="#ws3" class="hub-box"><span class="hub-num">WS 3</span><span class="hub-ico">🥤</span><span class="hub-title">Yummy Drinks</span></a>
+    <a href="#ws4" class="hub-box"><span class="hub-num">WS 4</span><span class="hub-ico">🔤</span><span class="hub-title">Missing Letters</span></a>
+    <a href="#ws5" class="hub-box"><span class="hub-num">WS 5</span><span class="hub-ico">😋</span><span class="hub-title">Like or Don't Like</span></a>
+    <a href="#ws6" class="hub-box"><span class="hub-num">WS 6</span><span class="hub-ico">🥦</span><span class="hub-title">Healthy or Junk?</span></a>
+    <a href="#ws7" class="hub-box"><span class="hub-num">WS 7</span><span class="hub-ico">🍽️</span><span class="hub-title">Meals of the Day</span></a>
+    <a href="#ws8" class="hub-box"><span class="hub-num">WS 8</span><span class="hub-ico">🍋</span><span class="hub-title">Taste Words</span></a>
+    <a href="#ws9" class="hub-box"><span class="hub-num">WS 9</span><span class="hub-ico">🔢</span><span class="hub-title">Count the Food</span></a>
+    <a href="#ws10" class="hub-box"><span class="hub-num">WS 10</span><span class="hub-ico">✅</span><span class="hub-title">True or False</span></a>
+    <a href="#ws11" class="hub-box"><span class="hub-num">WS 11</span><span class="hub-ico">📖</span><span class="hub-title">Reading Story</span></a>
+    <a href="#ws12" class="hub-box"><span class="hub-num">WS 12</span><span class="hub-ico">✏️</span><span class="hub-title">Draw My Meal</span></a>
+  </div>
+</div>
+
+<!-- ========== WORKSHEET 1 ========== -->
+<div class="page" id="ws1">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 1 / 12</span>
+        <h2>🍕 Food Vocabulary</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Trace & Copy</span>
+      <div class="inst">Write each food word 2 times neatly.</div>
+      <div class="content grid2">
+        <div>1. rice : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>2. pizza : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>3. bread : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>4. noodle : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>5. burger : <span class="line"></span></div><div><span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Picture & Word</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 🍕</span><span>( &nbsp;&nbsp; ) bread</span></div>
+        <div class="match-row"><span>2. 🍚</span><span>( &nbsp;&nbsp; ) burger</span></div>
+        <div class="match-row"><span>3. 🍞</span><span>( &nbsp;&nbsp; ) pizza</span></div>
+        <div class="match-row"><span>4. 🍔</span><span>( &nbsp;&nbsp; ) noodle</span></div>
+        <div class="match-row"><span>5. 🍜</span><span>( &nbsp;&nbsp; ) rice</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Food Word</span>
+      <div class="inst">Find and circle the food in each line.</div>
+      <div class="content">
+        <p>1. book &nbsp;&nbsp;&nbsp;&nbsp; <b>pizza</b> &nbsp;&nbsp;&nbsp;&nbsp; chair &nbsp;&nbsp;&nbsp;&nbsp; blue</p>
+        <p>2. apple &nbsp;&nbsp;&nbsp;&nbsp; shoe &nbsp;&nbsp;&nbsp;&nbsp; <b>bread</b> &nbsp;&nbsp;&nbsp;&nbsp; car</p>
+        <p>3. <b>rice</b> &nbsp;&nbsp;&nbsp;&nbsp; pencil &nbsp;&nbsp;&nbsp;&nbsp; dog &nbsp;&nbsp;&nbsp;&nbsp; bus</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 2 ========== -->
+<div class="page" id="ws2">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 2 / 12</span>
+        <h2>🍎 Fruits & Vegetables</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Sort the Words</span>
+      <div class="inst">Write each word in the correct group.</div>
+      <div class="word-bank"><span>apple</span><span>carrot</span><span>banana</span><span>broccoli</span><span>mango</span><span>corn</span></div>
+      <div class="content">
+        <p><b>🍓 Fruits:</b> <span class="line" style="min-width:340px;"></span></p>
+        <p><b>🥦 Vegetables:</b> <span class="line" style="min-width:340px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Fruit or Vegetable?</span>
+      <div class="inst">Circle <b>Fruit</b> or <b>Vegetable</b>.</div>
+      <div class="content grid2">
+        <div>1. 🍌 Banana → ( Fruit / Vegetable )</div><div>2. 🥕 Carrot → ( Fruit / Vegetable )</div>
+        <div>3. 🍊 Orange → ( Fruit / Vegetable )</div><div>4. 🍅 Tomato → ( Fruit / Vegetable )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw Your Favorite Fruit</span>
+      <div class="draw-box" style="height:175px;">Draw here! 🍓🍇</div>
+      <p style="text-align:center;">My favorite fruit is <span class="line" style="min-width:180px;"></span>.</p>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 3 ========== -->
+<div class="page" id="ws3">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 3 / 12</span>
+        <h2>🥤 Yummy Drinks</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Fill in the blanks with the correct drink.</div>
+      <div class="word-bank"><span>water</span><span>milk</span><span>juice</span><span>tea</span></div>
+      <div class="content">
+        <p>1. Cows give us white <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. We squeeze oranges to make <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. We drink clear <span class="line" style="min-width:150px;"></span> every day.</p>
+        <p>4. Grandpa likes hot green <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Eat or Drink?</span>
+      <div class="inst">Circle <b>eat</b> or <b>drink</b>.</div>
+      <div class="content grid2">
+        <div>1. water → ( eat / drink )</div><div>2. cake → ( eat / drink )</div>
+        <div>3. milk → ( eat / drink )</div><div>4. rice → ( eat / drink )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>When I am thirsty, I drink <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 4 ========== -->
+<div class="page" id="ws4">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 4 / 12</span>
+        <h2>🔤 Missing Letters & Spelling</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Fill in the Missing Letter</span>
+      <div class="inst">Complete each food and drink word.</div>
+      <div class="content grid2">
+        <div>1. R _ C E</div><div>2. M _ L K</div>
+        <div>3. C _ K E</div><div>4. E _ G</div>
+        <div>5. S _ U P</div><div>6. F _ S H</div>
+        <div>7. B R _ A D</div><div>8. J _ I C E</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Unscramble the Words</span>
+      <div class="inst">Put the letters in the correct order.</div>
+      <div class="content grid2">
+        <div>1. G - E - G → <span class="line"></span></div>
+        <div>2. E - C - I - R → <span class="line"></span></div>
+        <div>3. K - L - I - M → <span class="line"></span></div>
+        <div>4. E - K - A - C → <span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Correct Spelling</span>
+      <div class="content">
+        <p>1. ( <b>pizza</b> / <b>piza</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 2. ( <b>water</b> / <b>woter</b> )</p>
+        <p>3. ( <b>apple</b> / <b>aple</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 4. ( <b>salad</b> / <b>salat</b> )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 5 ========== -->
+<div class="page" id="ws5">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 5 / 12</span>
+        <h2>😋 I Like / I Don't Like</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Circle Your Answer</span>
+      <div class="inst">Read and circle <b>like</b> or <b>don't like</b> for you.</div>
+      <div class="content">
+        <p>1. I ( like / don't like ) 🍕 pizza.</p>
+        <p>2. I ( like / don't like ) 🥦 broccoli.</p>
+        <p>3. I ( like / don't like ) 🍦 ice cream.</p>
+        <p>4. I ( like / don't like ) 🥛 milk.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="inst">Write <b>Yes, I do.</b> or <b>No, I don't.</b></div>
+      <div class="content">
+        <p>1. Do you like apples? → <span class="line" style="min-width:180px;"></span></p>
+        <p>2. Do you like fish? → <span class="line" style="min-width:180px;"></span></p>
+        <p>3. Do you like juice? → <span class="line" style="min-width:180px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Write About You</span>
+      <div class="content">
+        <p>I like <span class="line" style="min-width:160px;"></span>, but I don't like <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 6 ========== -->
+<div class="page" id="ws6">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 6 / 12</span>
+        <h2>🥦 Healthy or Junk Food?</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Sort the Food</span>
+      <div class="inst">Write each food in the correct box.</div>
+      <div class="word-bank"><span>salad</span><span>candy</span><span>milk</span><span>fries</span><span>apple</span><span>soda</span></div>
+      <div class="content">
+        <p><b>✅ Healthy Food:</b> <span class="line" style="min-width:340px;"></span></p>
+        <p><b>⚠️ Junk Food:</b> <span class="line" style="min-width:340px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check the Healthy Choices</span>
+      <div class="inst">Put a ✓ in front of healthy food.</div>
+      <div class="content grid2">
+        <div>☐ fresh fruit</div><div>☐ lots of candy</div>
+        <div>☐ green salad</div><div>☐ clean water</div>
+        <div>☐ sweet soda</div><div>☐ boiled egg</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>To stay strong and healthy, I should eat <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 7 ========== -->
+<div class="page" id="ws7">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 7 / 12</span>
+        <h2>🍽️ Meals of the Day</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Match Time & Meal</span>
+      <div class="inst">Write the correct number (1–3) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. 🌅 Morning (7:00 a.m.)</span><span>( &nbsp;&nbsp; ) dinner</span></div>
+        <div class="match-row"><span>2. ☀️ Noon (12:00 p.m.)</span><span>( &nbsp;&nbsp; ) breakfast</span></div>
+        <div class="match-row"><span>3. 🌙 Evening (6:30 p.m.)</span><span>( &nbsp;&nbsp; ) lunch</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write What You Eat</span>
+      <div class="content">
+        <p>1. For <b>breakfast</b>, I eat <span class="line" style="min-width:200px;"></span>.</p>
+        <p>2. For <b>lunch</b>, I eat <span class="line" style="min-width:200px;"></span>.</p>
+        <p>3. For <b>dinner</b>, I eat <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Word Bank</span>
+      <div class="word-bank"><span>breakfast</span><span>lunch</span><span>dinner</span></div>
+      <div class="content">
+        <p>1. My favorite meal of the day is <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 8 ========== -->
+<div class="page" id="ws8">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 8 / 12</span>
+        <h2>🍋 How Does It Taste?</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write the correct taste word.</div>
+      <div class="word-bank"><span>sweet</span><span>sour</span><span>salty</span><span>spicy</span></div>
+      <div class="content">
+        <p>1. 🍋 A lemon is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>2. 🍰 A cake is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>3. 🌶️ A chili is <span class="line" style="min-width:160px;"></span>.</p>
+        <p>4. 🍟 French fries are <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Best Taste</span>
+      <div class="content grid2">
+        <div>1. ice cream → ( sweet / sour )</div><div>2. lime → ( sweet / sour )</div>
+        <div>3. honey → ( sweet / salty )</div><div>4. chips → ( salty / spicy )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Your Favorite Taste</span>
+      <div class="content">
+        <p>I like ( sweet / sour / salty / spicy ) food!</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 9 ========== -->
+<div class="page" id="ws9">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 9 / 12</span>
+        <h2>🔢 Count the Food</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Count & Write</span>
+      <div class="inst">Count the emojis and write the number word.</div>
+      <div class="content">
+        <p>1. 🍎🍎🍎 → <span class="line" style="min-width:150px;"></span> apples</p>
+        <p>2. 🍌🍌 → <span class="line" style="min-width:150px;"></span> bananas</p>
+        <p>3. 🍪🍪🍪🍪 → <span class="line" style="min-width:150px;"></span> cookies</p>
+        <p>4. 🥚🥚🥚🥚🥚 → <span class="line" style="min-width:150px;"></span> eggs</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Singular or Plural?</span>
+      <div class="inst">Circle the correct word.</div>
+      <div class="content">
+        <p>1. I eat one ( <b>apple</b> / <b>apples</b> ).</p>
+        <p>2. She has two ( <b>egg</b> / <b>eggs</b> ).</p>
+        <p>3. There are three ( <b>cake</b> / <b>cakes</b> ).</p>
+        <p>4. He wants a ( <b>burger</b> / <b>burgers</b> ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Add -s to Make Plural</span>
+      <div class="content grid2">
+        <div>1. one banana → two <span class="line"></span></div>
+        <div>2. one orange → three <span class="line"></span></div>
+        <div>3. one cookie → four <span class="line"></span></div>
+        <div>4. one carrot → five <span class="line"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 10 ========== -->
+<div class="page" id="ws10">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 10 / 12</span>
+        <h2>✅ True or False</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read & Decide</span>
+      <div class="inst">Write <b>T</b> (True) or <b>F</b> (False).</div>
+      <div class="content">
+        <p>1. ( ____ ) Apples and bananas are fruits.</p>
+        <p>2. ( ____ ) Ice cream is very hot.</p>
+        <p>3. ( ____ ) Milk is good for our bones.</p>
+        <p>4. ( ____ ) Lemons taste very sweet.</p>
+        <p>5. ( ____ ) We drink water when we are thirsty.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Fix the Silly Sentence</span>
+      <div class="inst">Write the correct food word.</div>
+      <div class="content">
+        <p>1. I drink a glass of <b>bread</b>. → <span class="line" style="min-width:150px;"></span></p>
+        <p>2. A <b>chili</b> is very sweet. → <span class="line" style="min-width:150px;"></span></p>
+        <p>3. Monkeys love to eat <b>soup</b>. → <span class="line" style="min-width:150px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check the True Fact</span>
+      <div class="content">
+        <p>☐ Vegetables are healthy. &nbsp;&nbsp;&nbsp;&nbsp; ☐ Candy is a vegetable.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 11 ========== -->
+<div class="page" id="ws11">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 11 / 12</span>
+        <h2>📖 Reading Story</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read the Short Story</span>
+      <div class="story-box">
+        Hello! My name is Ben. I am very hungry today.
+        For lunch, I eat a big bowl of chicken <b>noodles</b> and a fresh <b>salad</b>.
+        I drink a cold glass of <b>orange juice</b>. It is sweet and yummy!
+        After lunch, I eat one red <b>apple</b>. I love healthy food!
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="inst">Write short answers from the story.</div>
+      <div class="content">
+        <p>1. What does Ben eat for lunch? → Chicken <span class="line" style="min-width:140px;"></span> and salad.</p>
+        <p>2. What does he drink? → <span class="line" style="min-width:180px;"></span>.</p>
+        <p>3. What fruit does he eat after lunch? → A red <span class="line" style="min-width:140px;"></span>.</p>
+        <p>4. Is orange juice sweet? → <span class="line" style="min-width:140px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: True or False</span>
+      <div class="content">
+        <p>1. Ben eats a burger for lunch. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+        <p>2. Ben loves healthy food. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 12 ========== -->
+<div class="page" id="ws12">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 12 / 12</span>
+        <h2>✏️ Draw My Meal</h2>
+        <p>Unit 7: Food & Drinks • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Draw Your Favorite Meal</span>
+      <div class="inst">Draw and color your favorite food and drink on the plate below!</div>
+      <div class="draw-box" style="height:260px;">Draw your favorite meal here! 🍽️🎨</div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write About Your Meal</span>
+      <div class="content">
+        <p>1. My favorite food is <span class="line" style="min-width:200px;"></span>.</p>
+        <p>2. My favorite drink is <span class="line" style="min-width:200px;"></span>.</p>
+        <p>3. It tastes <span class="line" style="min-width:200px;"></span> (sweet / salty / sour / spicy).</p>
+        <p>4. It is ( healthy / junk food ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check Yourself!</span>
+      <div class="inst">How much do you love this unit? Color the stars!</div>
+      <div class="content" style="text-align:center; font-size:2rem; letter-spacing:10px;">
+        ☆ ☆ ☆ ☆ ☆
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 7</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+</body>
+</html>

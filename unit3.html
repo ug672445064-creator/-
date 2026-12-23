@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3: Yummy Food (36 Words) - Teacher Ilham Walaeh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Mali', sans-serif;
+            background: linear-gradient(180deg, #FFEDD5 0%, #FFF7ED 100%);
+            color: #1E293B;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .eng { font-family: 'Fredoka', sans-serif; }
+        .container { max-width: 1040px; margin: 0 auto; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 3px solid #FDBA74;
+            box-shadow: 0 6px 15px rgba(234, 88, 12, 0.1);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-back {
+            text-decoration: none;
+            background: #EA580C;
+            color: #FFF;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #C2410C;
+        }
+        .btn-back:hover { transform: translateY(-2px); background: #C2410C; }
+        .btn-back:active { transform: translateY(2px); box-shadow: none; }
+
+        .teacher-tag {
+            background: #FEF08A;
+            color: #854D0E;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 2px dashed #FACC15;
+        }
+
+        .lesson-header { text-align: center; margin-bottom: 25px; }
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: #EA580C;
+            text-shadow: 2px 2px 0 #FED7AA;
+            margin-bottom: 6px;
+        }
+        .lesson-header p { color: #475569; font-size: 1.1rem; font-weight: 600; }
+
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .btn-game-link {
+            display: inline-block;
+            background: #FACC15;
+            color: #713F12;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.08rem;
+            box-shadow: 0 5px 0 #CA8A04;
+            transition: 0.2s;
+        }
+        .btn-game-link:hover { transform: translateY(-3px); background: #FDE047; }
+        .btn-game-link:active { transform: translateY(2px); box-shadow: none; }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 900px) { .vocab-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 580px) { .vocab-grid { grid-template-columns: 1fr; } }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 24px 18px;
+            text-align: center;
+            border: 3px solid #FED7AA;
+            border-bottom: 7px solid #FDBA74;
+            box-shadow: 0 8px 18px rgba(234, 88, 12, 0.08);
+            transition: 0.25s;
+            position: relative;
+        }
+        .card:hover { transform: translateY(-6px); }
+        .word-num {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            background: #FFEDD5;
+            color: #C2410C;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .emoji {
+            font-size: 4.3rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .card:hover .emoji { transform: scale(1.15) rotate(-5deg); }
+        .word { font-size: 1.7rem; color: #C2410C; font-weight: 700; }
+        .read { color: #64748B; font-size: 0.95rem; margin-bottom: 4px; }
+        .meaning { font-size: 1.2rem; font-weight: 700; color: #1E293B; margin-bottom: 12px; }
+        .sentence {
+            background: #FFEDD5;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            color: #9A3412;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .btn-group { display: flex; justify-content: center; gap: 8px; }
+        .btn-sound {
+            background: #FACC15;
+            color: #713F12;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #CA8A04;
+            transition: 0.15s;
+        }
+        .btn-sound.sentence-btn {
+            background: #FB923C;
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 #EA580C;
+        }
+        .btn-sound:active { transform: translateY(3px); box-shadow: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="btn-back">⬅️ กลับหน้าหลัก</a>
+            <span class="teacher-tag">👩‍🏫 Teacher Ilham Walaeh</span>
+        </div>
+
+        <div class="lesson-header">
+            <h1 class="eng">🍔 Unit 3: Yummy Food</h1>
+            <p>อาหารแสนอร่อย — การ์ดคำศัพท์จัดเต็ม 36 คำ พร้อมเสียงอ่านและเกมทบทวน 12 โหมด!</p>
+        </div>
+
+        <div class="action-bar">
+            <a href="food-game.html" class="btn-game-link">
+                🎮 เล่นเกม Yummy Food (12 เกมสลับแนวสุดสนุก เล่นได้ทั้งหมดเลยจ้า!)
+            </a>
+        </div>
+
+        <div class="vocab-grid" id="vocabList"></div>
+    </div>
+
+    <script>
+        const vocabData = [
+            { emoji: "🍚", word: "Rice", read: "(ไรซ)", meaning: "ข้าวสวย", sentence: "We eat steamed rice every day." },
+            { emoji: "🍞", word: "Bread", read: "(เบรด)", meaning: "ขนมปัง", sentence: "I like toasted bread with jam." },
+            { emoji: "🥚", word: "Egg", read: "(เอก)", meaning: "ไข่", sentence: "A fried egg is great for breakfast." },
+            { emoji: "🍗", word: "Chicken", read: "(ชิค-เคิน)", meaning: "ไก่ทอด / เนื้อไก่", sentence: "Halal fried chicken is very yummy." },
+            { emoji: "🐟", word: "Fish", read: "(ฟิช)", meaning: "ปลา", sentence: "Grilled fish is healthy and delicious." },
+            { emoji: "🥩", word: "Beef", read: "(บีฟ)", meaning: "เนื้อวัว", sentence: "My mother cooks tender beef curry." },
+            { emoji: "🍲", word: "Soup", read: "(ซุป)", meaning: "ซุป / แกงจืด", sentence: "Hot vegetable soup warms me up." },
+            { emoji: "🍜", word: "Noodles", read: "(นู-เดิลส)", meaning: "ก๋วยเตี๋ยว / บะหมี่", sentence: "I love eating a bowl of noodles." },
+            { emoji: "🥗", word: "Salad", read: "(แซ-เลิด)", meaning: "สลัดผัก", sentence: "Fresh green salad has many vitamins." },
+            { emoji: "🍕", word: "Pizza", read: "(พิซ-ซา)", meaning: "พิซซ่า", sentence: "We share a hot cheese pizza together." },
+            { emoji: "🍔", word: "Burger", read: "(เบอร์-เกอะ)", meaning: "แฮมเบอร์เกอร์", sentence: "This chicken burger tastes amazing." },
+            { emoji: "🥪", word: "Sandwich", read: "(แซนด-วิช)", meaning: "แซนด์วิช", sentence: "I bring a tuna sandwich to school." },
+            { emoji: "🧀", word: "Cheese", read: "(ชีส)", meaning: "ชีส / เนยแข็ง", sentence: "Mice and kids both love yellow cheese." },
+            { emoji: "🥛", word: "Milk", read: "(มิลค)", meaning: "นมสด", sentence: "Drinking milk makes my bones strong." },
+            { emoji: "💧", word: "Water", read: "(วอ-เทอะ)", meaning: "น้ำเปล่า", sentence: "Drink clean water to stay healthy." },
+            { emoji: "🧃", word: "Juice", read: "(จูซ)", meaning: "น้ำผลไม้", sentence: "Cold orange juice is very refreshing." },
+            { emoji: "🍵", word: "Tea", read: "(ที)", meaning: "น้ำชา", sentence: "My father drinks warm green tea." },
+            { emoji: "🍎", word: "Apple", read: "(แอพ-เพิล)", meaning: "แอปเปิล", sentence: "A crunchy red apple is sweet." },
+            { emoji: "🍌", word: "Banana", read: "(บะ-นา-นา)", meaning: "กล้วย", sentence: "A yellow banana gives me energy." },
+            { emoji: "🍊", word: "Orange", read: "(ออ-รินจ)", meaning: "ส้ม", sentence: "An orange is full of vitamin C." },
+            { emoji: "🍇", word: "Grape", read: "(เกรพ)", meaning: "องุ่น", sentence: "Purple grapes are sweet and juicy." },
+            { emoji: "🍉", word: "Watermelon", read: "(วอ-เทอะ-เม-เลิน)", meaning: "แตงโม", sentence: "Watermelon is cool on a hot day." },
+            { emoji: "🍓", word: "Strawberry", read: "(สตรอ-เบอ-รี)", meaning: "สตรอว์เบอร์รี", sentence: "Red strawberries look very cute." },
+            { emoji: "🥭", word: "Mango", read: "(แมง-โก)", meaning: "มะม่วง", sentence: "Sweet ripe mango is my favorite fruit." },
+            { emoji: "🍍", word: "Pineapple", read: "(ไพน-แอพ-เพิล)", meaning: "สับปะรด", sentence: "A pineapple is sweet and a little sour." },
+            { emoji: "🥥", word: "Coconut", read: "(โค-คะ-นัท)", meaning: "มะพร้าว", sentence: "Coconut water tastes naturally sweet." },
+            { emoji: "🌽", word: "Corn", read: "(คอร์น)", meaning: "ข้าวโพด", sentence: "Boiled yellow corn is soft and sweet." },
+            { emoji: "🥕", word: "Carrot", read: "(แค-เริท)", meaning: "แคร์รอต", sentence: "Orange carrots are good for our eyes." },
+            { emoji: "🍅", word: "Tomato", read: "(ทะ-เม-โท)", meaning: "มะเขือเทศ", sentence: "Red tomatoes make salad colorful." },
+            { emoji: "🥔", word: "Potato", read: "(พะ-เท-โท)", meaning: "มันฝรั่ง", sentence: "French fries are made from potatoes." },
+            { emoji: "🍯", word: "Honey", read: "(ฮัน-นี)", meaning: "น้ำผึ้ง", sentence: "Natural honey is sweet and healthy." },
+            { emoji: "🌴", word: "Dates", read: "(เดทส)", meaning: "อินทผลัม", sentence: "We eat sweet dates to break our fast." },
+            { emoji: "🍰", word: "Cake", read: "(เคค)", meaning: "เค้ก", sentence: "We celebrate with a delicious cake." },
+            { emoji: "🍪", word: "Cookie", read: "(คุค-คี)", meaning: "คุกกี้", sentence: "I eat a chocolate chip cookie." },
+            { emoji: "🍦", word: "Ice cream", read: "(ไอซ ครีม)", meaning: "ไอศกรีม", sentence: "Vanilla ice cream is cold and creamy." },
+            { emoji: "🍫", word: "Chocolate", read: "(ช็อค-คะ-เลท)", meaning: "ช็อกโกแลต", sentence: "Sweet chocolate makes me smile." }
+        ];
+
+        const container = document.getElementById('vocabList');
+        vocabData.forEach((item, index) => {
+            container.innerHTML += `
+                <div class="card">
+                    <span class="word-num">#${index + 1}</span>
+                    <span class="emoji">${item.emoji}</span>
+                    <div class="word eng">${item.word}</div>
+                    <div class="read">${item.read}</div>
+                    <div class="meaning">${item.meaning}</div>
+                    <div class="sentence eng">"${item.sentence}"</div>
+                    <div class="btn-group">
+                        <button class="btn-sound" onclick="speak('${item.word}')">🔊 คำศัพท์</button>
+                        <button class="btn-sound sentence-btn" onclick="speak('${item.sentence}')">🗣️ ประโยค</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US';
+            msg.rate = 0.85;
+            window.speechSynthesis.speak(msg);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทสนทนาจิ๋ว (Mini Dialogues) - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FDF2F8,#E0F2FE);min-height:100vh;padding:20px;color:#1E293B}
+.wrap{max-width:980px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#BE185D;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #F9A8D4;box-shadow:0 4px 0 #DB2777;cursor:pointer;font-family:'Mali',sans-serif}
+header{background:linear-gradient(135deg,#F472B6,#DB2777);color:#FFF;padding:22px;border-radius:30px;text-align:center;margin-bottom:18px;border-bottom:8px solid #9D174D}
+header h1{font-family:'Fredoka','Mali',sans-serif;font-size:2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.tab{background:#FFF;border:2px solid #F9A8D4;color:#BE185D;padding:7px 14px;border-radius:50px;font-weight:700;cursor:pointer;font-family:'Mali',sans-serif}
+.tab.active{background:#DB2777;color:#FFF;border-color:#9D174D}
+.chat-box{background:#FFF;border:3px solid #F9A8D4;border-bottom:8px solid #DB2777;border-radius:26px;padding:20px;margin-bottom:20px}
+.bubble{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;padding:12px 16px;border-radius:20px;background:#FDF2F8;border:2px solid #FBCFE8}
+.bubble.b{background:#E0F2FE;border-color:#BAE6FD;flex-direction:row-reverse;text-align:right}
+.b-ico{font-size:2rem}
+.b-en{font-family:'Fredoka',sans-serif;font-size:1.15rem;font-weight:700;color:#0F172A}
+.b-th{font-size:.88rem;color:#475569;font-weight:600}
+.b-spk{margin-top:4px;background:#DB2777;color:#FFF;border:none;border-radius:20px;padding:3px 12px;font-size:.75rem;font-weight:700;cursor:pointer}
+.add-box{background:#FFF;border:2.5px dashed #F472B6;border-radius:22px;padding:16px}
+.add-box input{width:100%;padding:9px 12px;border-radius:14px;border:2px solid #F9A8D4;margin-bottom:8px;font-family:'Mali',sans-serif}
+@media print{.top-bar,.tabs,.add-box,.b-spk{display:none!important}header{background:#FFF!important;color:#000!important;border:2px solid #000!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <button class="btn-pill" onclick="window.print()" style="background:#16A34A;color:#FFF;border-color:#15803D;box-shadow:0 4px 0 #166534">🖨️ ปริ้นบทสนทนา</button>
+  </div>
+  <header>
+    <h1>🗣️ Mini Dialogues • บทสนทนาจิ๋ว</h1>
+    <p>ฝึกพูดโต้ตอบในชีวิตประจำวัน + คุณครูเพิ่มบทสนทนาใหม่เองได้ด้านล่างครับ</p>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div class="chat-box" id="chat-box"></div>
+  <div class="add-box">
+    <h3 style="color:#BE185D;margin-bottom:8px">➕ เพิ่มบทสนทนาใหม่ของคุณครูเอง</h3>
+    <input type="text" id="d-title" placeholder="ชื่อสถานการณ์ เช่น At the Shop">
+    <input type="text" id="d-a-en" placeholder="คน A (อังกฤษ) เช่น How much is this?">
+    <input type="text" id="d-a-th" placeholder="คน A (แปลไทย) เช่น อันนี้ราคาเท่าไหร่?">
+    <input type="text" id="d-b-en" placeholder="คน B (อังกฤษ) เช่น It is ten baht.">
+    <input type="text" id="d-b-th" placeholder="คน B (แปลไทย) เช่น ราคาสิบบาทครับ/ค่ะ">
+    <button class="btn-pill" style="background:#DB2777;color:#FFF;width:100%" onclick="addDlg()">💾 บันทึกบทสนทนา</button>
+  </div>
+</div>
+<script>
+const DEFAULT_DLG = [
+  {title:'👋 ทักทายตอนเช้า',lines:[['A','👦','Good morning! How are you?','สวัสดีตอนเช้า! สบายดีไหม?'],['B','👧','I am fine, thank you. And you?','สบายดี ขอบคุณครับ/ค่ะ แล้วคุณล่ะ?']]},
+  {title:'🙋 แนะนำตัว',lines:[['A','👦','What is your name?','คุณชื่ออะไร?'],['B','👧','My name is Ali. Nice to meet you!','ฉันชื่ออาลี ยินดีที่ได้รู้จัก!']]},
+  {title:'🏫 ขออนุญาตครู',lines:[['A','👧','May I go to the toilet, please?','ขออนุญาตไปห้องน้ำได้ไหมคะ?'],['B','👩‍🏫','Yes, you may.','ได้จ้ะ']]},
+  {title:'🍔 สั่งอาหาร',lines:[['A','👦','What do you like to eat?','เธอชอบกินอะไร?'],['B','👧','I like noodles and milk.','ฉันชอบก๋วยเตี๋ยวและนม']]},
+  {title:'🌤️ ถามอากาศ',lines:[['A','👧','How is the weather today?','วันนี้อากาศเป็นอย่างไร?'],['B','👦','It is sunny and hot!','วันนี้แดดออกและร้อน!']]},
+  {title:'🕌 มารยาทอิสลาม',lines:[['A','👦','Assalamu Alaikum!','ขอความสันติจงมีแด่ท่าน'],['B','👧','Wa Alaikumussalam!','และขอความสันติจงมีแด่ท่านเช่นกัน']]}
+];
+let dlgs = JSON.parse(localStorage.getItem('ewk_dialogues')||'null') || DEFAULT_DLG;
+let cur = 0;
+function say(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.9;speechSynthesis.speak(u);}}
+function render(){
+  document.getElementById('tabs').innerHTML = dlgs.map((d,i)=>`<button class="tab ${i===cur?'active':''}" onclick="cur=${i};render()">${d.title}</button>`).join('');
+  const d = dlgs[cur];
+  document.getElementById('chat-box').innerHTML = `<h3 style="color:#BE185D;margin-bottom:12px">${d.title}</h3>` + d.lines.map(l=>`
+    <div class="bubble ${l[0]==='B'?'b':''}">
+      <span class="b-ico">${l[1]}</span>
+      <div>
+        <div class="b-en">${l[2]}</div>
+        <div class="b-th">${l[3]}</div>
+        <button class="b-spk" onclick="say('${l[2].replace(/'/g,"\\'")}')">🔊 ฟังเสียง</button>
+      </div>
+    </div>`).join('');
+}
+function addDlg(){
+  const title=document.getElementById('d-title').value.trim(), ae=document.getElementById('d-a-en').value.trim(), at=document.getElementById('d-a-th').value.trim(), be=document.getElementById('d-b-en').value.trim(), bt=document.getElementById('d-b-th').value.trim();
+  if(!title||!ae||!be){alert('กรุณากรอกข้อมูลให้ครบนะครับ');return;}
+  dlgs.push({title:'💬 '+title,lines:[['A','👦',ae,at],['B','👧',be,bt]]});
+  localStorage.setItem('ewk_dialogues',JSON.stringify(dlgs));
+  cur=dlgs.length-1; render();
+  ['d-title','d-a-en','d-a-th','d-b-en','d-b-th'].forEach(id=>document.getElementById(id).value='');
+}
+render();
+</script>
+</body>
+</html>

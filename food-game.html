@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy Food 12 Fun Games (36 Words) - Teacher Ilham Walaeh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Mali', sans-serif;
+            background: linear-gradient(180deg, #FFEDD5 0%, #FFF7ED 55%, #FEF9C3 100%);
+            color: #1E293B;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .eng { font-family: 'Fredoka', sans-serif; }
+        .container { max-width: 1040px; margin: 0 auto; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 3px solid #FB923C;
+            box-shadow: 0 6px 15px rgba(234, 88, 12, 0.12);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-nav {
+            text-decoration: none;
+            background: #EA580C;
+            color: #FFF;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #C2410C;
+        }
+        .btn-nav.secondary { background: #FB923C; color: #FFF; box-shadow: 0 4px 0 #EA580C; }
+        .btn-nav:hover { transform: translateY(-2px); }
+        .btn-nav:active { transform: translateY(2px); box-shadow: none; }
+
+        .teacher-tag {
+            background: #FEF08A;
+            color: #854D0E;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 2px dashed #FACC15;
+        }
+
+        .header-box { text-align: center; margin-bottom: 30px; }
+        .header-box h1 {
+            font-size: 2.5rem;
+            color: #EA580C;
+            text-shadow: 2px 2px 0 #FED7AA;
+            margin-bottom: 8px;
+        }
+        .header-box p { color: #475569; font-size: 1.12rem; font-weight: 600; }
+
+        /* 3x4 Grid สำหรับ 12 เกม */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 900px) { .game-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .game-grid { grid-template-columns: 1fr; } }
+
+        .game-card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 24px 18px;
+            text-align: center;
+            border: 4px solid #FED7AA;
+            border-bottom: 8px solid #FDBA74;
+            box-shadow: 0 10px 20px rgba(234, 88, 12, 0.08);
+            transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+        }
+        .game-card:hover { transform: translateY(-8px) scale(1.02); }
+        .new-ribbon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #EF4444;
+            color: #FFF;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 0 #B91C1C;
+        }
+        .game-icon { font-size: 3.8rem; margin-bottom: 10px; display: block; }
+        .game-title { font-size: 1.42rem; font-weight: 700; margin-bottom: 6px; }
+        .game-desc { color: #64748B; font-size: 0.95rem; margin-bottom: 16px; min-height: 44px; }
+        .btn-play {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #FFF;
+            font-size: 0.98rem;
+            border: none;
+            font-family: 'Mali', sans-serif;
+            cursor: pointer;
+        }
+
+        /* สีการ์ดทั้ง 12 เกม */
+        .g1 { border-color: #FB923C; background: #FFF7ED; }
+        .g1 .game-title { color: #C2410C; }
+        .g1 .btn-play { background: #EA580C; box-shadow: 0 4px 0 #C2410C; }
+
+        .g2 { border-color: #FACC15; background: #FEFCE8; }
+        .g2 .game-title { color: #A16207; }
+        .g2 .btn-play { background: #CA8A04; box-shadow: 0 4px 0 #854D0E; }
+
+        .g3 { border-color: #38BDF8; background: #F0F9FF; }
+        .g3 .game-title { color: #0369A1; }
+        .g3 .btn-play { background: #0284C7; box-shadow: 0 4px 0 #0369A1; }
+
+        .g4 { border-color: #F472B6; background: #FDF2F8; }
+        .g4 .game-title { color: #BE185D; }
+        .g4 .btn-play { background: #DB2777; box-shadow: 0 4px 0 #9D174D; }
+
+        .g5 { border-color: #A78BFA; background: #F5F3FF; }
+        .g5 .game-title { color: #6D28D9; }
+        .g5 .btn-play { background: #7C3AED; box-shadow: 0 4px 0 #5B21B6; }
+
+        .g6 { border-color: #4ADE80; background: #F0FDF4; }
+        .g6 .game-title { color: #15803D; }
+        .g6 .btn-play { background: #16A34A; box-shadow: 0 4px 0 #15803D; }
+
+        .g7 { border-color: #2DD4BF; background: #F0FDFA; }
+        .g7 .game-title { color: #0F766E; }
+        .g7 .btn-play { background: #0D9488; box-shadow: 0 4px 0 #115E59; }
+
+        .g8 { border-color: #FB7185; background: #FFF1F2; }
+        .g8 .game-title { color: #BE123C; }
+        .g8 .btn-play { background: #E11D48; box-shadow: 0 4px 0 #9F1239; }
+
+        .g9 { border-color: #60A5FA; background: #EFF6FF; }
+        .g9 .game-title { color: #1D4ED8; }
+        .g9 .btn-play { background: #2563EB; box-shadow: 0 4px 0 #1E40AF; }
+
+        .g10 { border-color: #FBBF24; background: #FFFBEB; }
+        .g10 .game-title { color: #B45309; }
+        .g10 .btn-play { background: #D97706; box-shadow: 0 4px 0 #92400E; }
+
+        .g11 { border-color: #34D399; background: #ECFDF5; }
+        .g11 .game-title { color: #047857; }
+        .g11 .btn-play { background: #059669; box-shadow: 0 4px 0 #065F46; }
+
+        .g12 { border-color: #C084FC; background: #FAF5FF; }
+        .g12 .game-title { color: #7E22CE; }
+        .g12 .btn-play { background: #9333EA; box-shadow: 0 4px 0 #6B21A8; }
+
+        /* พื้นที่เล่นเกม */
+        .arena {
+            display: none;
+            background: #FFFFFF;
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            border-radius: 32px;
+            border: 4px solid #FDBA74;
+            box-shadow: 0 15px 30px rgba(234, 88, 12, 0.15);
+            text-align: center;
+        }
+        .arena-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-close-game {
+            background: #E2E8F0;
+            color: #334155;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .score-pill {
+            background: #FEF08A;
+            color: #854D0E;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid #FACC15;
+        }
+
+        .q-prompt { font-size: 1.3rem; font-weight: 700; color: #334155; margin-bottom: 15px; }
+        .big-emoji { font-size: 5rem; margin: 10px 0; display: block; }
+        .target-box {
+            display: inline-block;
+            background: #FFEDD5;
+            color: #C2410C;
+            padding: 12px 28px;
+            border-radius: 22px;
+            border: 3px dashed #FB923C;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 10px 0 16px;
+        }
+        .riddle-card {
+            background: #EFF6FF;
+            border: 3px dashed #60A5FA;
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin: 12px auto 18px;
+            max-width: 540px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1E3A8A;
+        }
+        .cat-tag {
+            display: inline-block;
+            background: #CCFBF1;
+            color: #0F766E;
+            border: 3px solid #2DD4BF;
+            padding: 12px 26px;
+            border-radius: 22px;
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin: 8px 0 16px;
+        }
+
+        .rush-bar-wrap {
+            width: 100%;
+            height: 18px;
+            background: #E2E8F0;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            border: 2px solid #CBD5E1;
+        }
+        .rush-bar-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #22C55E, #FACC15, #EF4444);
+            transition: width 0.25s linear;
+        }
+        .combo-badge {
+            display: inline-block;
+            background: #FFEDD5;
+            color: #EA580C;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 18px 0;
+        }
+        .opt-btn {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 16px 12px;
+            border-radius: 22px;
+            border: 3px solid #FED7AA;
+            background: #FFF7ED;
+            color: #C2410C;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .opt-btn:hover { transform: scale(1.03); background: #FFEDD5; }
+        .opt-btn.correct { background: #4ADE80 !important; border-color: #16A34A !important; color: #FFF !important; }
+        .opt-btn.wrong { background: #F87171 !important; border-color: #DC2626 !important; color: #FFF !important; }
+
+        .tf-btn-yes { background: #DCFCE7; border-color: #4ADE80; color: #15803D; font-size: 1.35rem; }
+        .tf-btn-no { background: #FEE2E2; border-color: #F87171; color: #B91C1C; font-size: 1.35rem; }
+
+        .btn-listen-big {
+            background: #EA580C;
+            color: #FFF;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #C2410C;
+            margin: 8px 0 16px;
+        }
+        .btn-listen-big:active { transform: translateY(3px); box-shadow: none; }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 18px 0;
+        }
+        .mem-card {
+            height: 95px;
+            border-radius: 20px;
+            border: 3px solid #FDBA74;
+            background: #EA580C;
+            color: #FFF;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s;
+            user-select: none;
+            padding: 6px;
+        }
+        .mem-card.flipped { background: #FFF; color: #1E293B; border-color: #EA580C; transform: scale(1.03); }
+        .mem-card.matched { background: #FFEDD5; color: #C2410C; border-color: #EA580C; cursor: default; }
+        .mem-text { font-family: 'Fredoka', sans-serif; font-size: 0.92rem; word-break: break-word; }
+
+        .answer-slots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-height: 60px;
+            margin: 15px 0;
+            padding: 12px;
+            background: #F8FAFC;
+            border-radius: 20px;
+            border: 2px dashed #94A3B8;
+        }
+        .letter-pool {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+        .letter-tile {
+            min-width: 44px;
+            height: 44px;
+            padding: 0 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 12px;
+            border: none;
+            background: #7C3AED;
+            color: #FFF;
+            box-shadow: 0 4px 0 #5B21B6;
+            cursor: pointer;
+        }
+        .letter-tile.slot-tile { background: #EA580C; box-shadow: 0 4px 0 #C2410C; }
+        .word-tile {
+            padding: 10px 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 16px;
+            border: none;
+            background: #9333EA;
+            color: #FFF;
+            box-shadow: 0 4px 0 #6B21A8;
+            cursor: pointer;
+        }
+        .word-tile.slot-word { background: #059669; box-shadow: 0 4px 0 #065F46; }
+        .letter-tile:disabled, .word-tile:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
+        .btn-clear {
+            background: #FACC15;
+            color: #713F12;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .feedback { font-size: 1.25rem; font-weight: 700; min-height: 35px; margin: 12px 0; }
+        .btn-next {
+            display: none;
+            background: #EA580C;
+            color: #FFF;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #C2410C;
+        }
+        @media (max-width: 520px) { .memory-grid { grid-template-columns: repeat(3, 1fr); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div class="nav-group">
+                <a href="index.html" class="btn-nav">🏠 หน้าหลัก</a>
+                <a href="unit3.html" class="btn-nav secondary">📖 บทเรียน Unit 3</a>
+            </div>
+            <span class="teacher-tag">👩‍🏫 Teacher Ilham Walaeh</span>
+        </div>
+
+        <div class="header-box">
+            <h1 class="eng">🍔 Yummy Food — 12 Fun Games</h1>
+            <p>จัดเต็ม 12 เกมแสนอร่อย จากคลังคำศัพท์อาหารและผลไม้ 36 คำ เลือกเล่นเกมที่ชอบได้เลยจ้า!</p>
+        </div>
+
+        <!-- เมนูเลือก 12 เกม (จัดวาง 3x4 สมมาตร) -->
+        <div class="game-grid" id="gameMenu">
+            <div class="game-card g1" onclick="openGame(1)">
+                <span class="game-icon">🃏</span>
+                <div class="game-title eng">1. Flip & Match</div>
+                <div class="game-desc">พลิกแผ่นป้ายจับคู่รูปอาหารกับคำศัพท์ให้ครบ 6 คู่</div>
+                <button class="btn-play">เล่นเกมที่ 1 🚀</button>
+            </div>
+
+            <div class="game-card g2" onclick="openGame(2)">
+                <span class="game-icon">🖼️</span>
+                <div class="game-title eng">2. Food Quiz</div>
+                <div class="game-desc">ดูรูปภาพอาหารแสนอร่อยแล้วทายคำศัพท์ภาษาอังกฤษ</div>
+                <button class="btn-play">เล่นเกมที่ 2 🚀</button>
+            </div>
+
+            <div class="game-card g3" onclick="openGame(3)">
+                <span class="game-icon">🎧</span>
+                <div class="game-title eng">3. Listen & Pick</div>
+                <div class="game-desc">ฟังเสียงอ่านชื่ออาหารภาษาอังกฤษแล้วเลือกภาพให้ตรงกัน</div>
+                <button class="btn-play">เล่นเกมที่ 3 🚀</button>
+            </div>
+
+            <div class="game-card g4" onclick="openGame(4)">
+                <span class="game-icon">✅</span>
+                <div class="game-title eng">4. True or False?</div>
+                <div class="game-desc">ดูภาพอาหารกับคำศัพท์ว่าตรงกันหรือไม่ (ใช่ หรือ ไม่ใช่)</div>
+                <button class="btn-play">เล่นเกมที่ 4 🚀</button>
+            </div>
+
+            <div class="game-card g5" onclick="openGame(5)">
+                <span class="game-icon">🔤</span>
+                <div class="game-title eng">5. Food Spelling</div>
+                <div class="game-desc">คลิกเรียงตัวอักษรภาษาอังกฤษให้เป็นชื่ออาหารที่ถูกต้อง</div>
+                <button class="btn-play">เล่นเกมที่ 5 🚀</button>
+            </div>
+
+            <div class="game-card g6" onclick="openGame(6)">
+                <span class="game-icon">📖</span>
+                <div class="game-title eng">6. Word & Meaning</div>
+                <div class="game-desc">อ่านชื่ออาหารภาษาอังกฤษแล้วเลือกความหมายภาษาไทย</div>
+                <button class="btn-play">เล่นเกมที่ 6 🚀</button>
+            </div>
+
+            <div class="game-card g7" onclick="openGame(7)">
+                <span class="game-icon">🍽️</span>
+                <div class="game-title eng">7. Food Category</div>
+                <div class="game-desc">ดูหมวดหมู่ของกินแล้วเลือกเมนูที่ตรงกับหมวดหมู่นั้น</div>
+                <button class="btn-play">เล่นเกมที่ 7 🚀</button>
+            </div>
+
+            <div class="game-card g8" onclick="openGame(8)">
+                <span class="game-icon">⚡</span>
+                <div class="game-title eng">8. Food Rush (30s)</div>
+                <div class="game-desc">แข่งทายชื่ออาหารความเร็วสูงใน 30 วินาที พร้อมระบบ Combo!</div>
+                <button class="btn-play">เล่นเกมที่ 8 🚀</button>
+            </div>
+
+            <div class="game-card g9" onclick="openGame(9)">
+                <span class="game-icon">🔎</span>
+                <div class="game-title eng">9. Guess the Food</div>
+                <div class="game-desc">อ่านคำใบ้ปริศนารสชาติและลักษณะแล้วทายว่าคืออาหารใด</div>
+                <button class="btn-play">เล่นเกมที่ 9 🚀</button>
+            </div>
+
+            <div class="game-card g10" onclick="openGame(10)">
+                <span class="new-ribbon">NEW!</span>
+                <span class="game-icon">🧠</span>
+                <div class="game-title eng">10. Odd One Out</div>
+                <div class="game-desc">จับผิด! หาของกิน 1 อย่างที่อยู่คนละหมวดกับเพื่อนอีก 3 อย่าง</div>
+                <button class="btn-play">เล่นเกมที่ 10 🚀</button>
+            </div>
+
+            <div class="game-card g11" onclick="openGame(11)">
+                <span class="new-ribbon">NEW!</span>
+                <span class="game-icon">🍰</span>
+                <div class="game-title eng">11. Sweet or Savory?</div>
+                <div class="game-desc">แยกรสชาติ! ของกินนี้เป็นของหวาน/ผลไม้ หรืออาหารคาว/ผัก</div>
+                <button class="btn-play">เล่นเกมที่ 11 🚀</button>
+            </div>
+
+            <div class="game-card g12" onclick="openGame(12)">
+                <span class="new-ribbon">NEW!</span>
+                <span class="game-icon">🧩</span>
+                <div class="game-title eng">12. Sentence Builder</div>
+                <div class="game-desc">เรียงคำศัพท์ให้เป็นประโยคภาษาอังกฤษที่สมบูรณ์</div>
+                <button class="btn-play">เล่นเกมที่ 12 🚀</button>
+            </div>
+        </div>
+
+        <!-- พื้นที่เล่นเกม -->
+        <div class="arena" id="gameArena">
+            <div class="arena-top">
+                <button class="btn-close-game" onclick="closeGame()">⬅️ เลือกเกมอื่น</button>
+                <div class="score-pill">⭐ คะแนน: <span id="scoreVal">0</span></div>
+            </div>
+            <div id="arenaBody"></div>
+            <div class="feedback" id="feedbackText"></div>
+            <button class="btn-next" id="nextBtn" onclick="nextRound()">ข้อถัดไป ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        const foodData = [
+            { emoji: "🍚", word: "Rice", th: "ข้าวสวย", group: "Main", taste: "Savory", cat: "🍚 Main Dish (อาหารจานหลัก)", clue: "White grains we eat every day with curry.", sentence: ["I", "eat", "white", "rice"] },
+            { emoji: "🍞", word: "Bread", th: "ขนมปัง", group: "Main", taste: "Savory", cat: "🥖 Bakery (เบเกอรี่)", clue: "Baked food we use to make sandwiches.", sentence: ["I", "like", "soft", "bread"] },
+            { emoji: "🥚", word: "Egg", th: "ไข่", group: "Main", taste: "Savory", cat: "🍳 Breakfast (อาหารเช้า)", clue: "Oval food laid by a chicken with a yellow yolk.", sentence: ["I", "eat", "an", "egg"] },
+            { emoji: "🍗", word: "Chicken", th: "ไก่ทอด / เนื้อไก่", group: "Main", taste: "Savory", cat: "🍖 Halal Meat (เนื้อสัตว์ฮาลาล)", clue: "Crispy fried meat from a farm bird.", sentence: ["I", "love", "fried", "chicken"] },
+            { emoji: "🐟", word: "Fish", th: "ปลา", group: "Main", taste: "Savory", cat: "🌊 Seafood (อาหารทะเล)", clue: "Healthy food that swims in rivers and oceans.", sentence: ["Grilled", "fish", "is", "yummy"] },
+            { emoji: "🥩", word: "Beef", th: "เนื้อวัว", group: "Main", taste: "Savory", cat: "🍖 Halal Meat (เนื้อสัตว์ฮาลาล)", clue: "Red meat from a cow used in steak or curry.", sentence: ["We", "cook", "halal", "beef"] },
+            { emoji: "🍲", word: "Soup", th: "ซุป / แกงจืด", group: "Main", taste: "Savory", cat: "🥣 Hot Bowl (อาหารร้อน)", clue: "Warm liquid food eaten with a spoon.", sentence: ["Hot", "soup", "is", "good"] },
+            { emoji: "🍜", word: "Noodles", th: "ก๋วยเตี๋ยว / บะหมี่", group: "Main", taste: "Savory", cat: "🍚 Main Dish (อาหารจานหลัก)", clue: "Long thin pasta strands served in a bowl.", sentence: ["I", "like", "hot", "noodles"] },
+            { emoji: "🥗", word: "Salad", th: "สลัดผัก", group: "Veggie", taste: "Savory", cat: "🥬 Healthy Veggies (ผักเพื่อสุขภาพ)", clue: "A cold bowl of fresh green leaves and veggies.", sentence: ["Fresh", "salad", "is", "healthy"] },
+            { emoji: "🍕", word: "Pizza", th: "พิซซ่า", group: "Main", taste: "Savory", cat: "🍔 Fast Food (อาหารจานด่วน)", clue: "Round flatbread topped with cheese and tomato sauce.", sentence: ["We", "share", "hot", "pizza"] },
+            { emoji: "🍔", word: "Burger", th: "แฮมเบอร์เกอร์", group: "Main", taste: "Savory", cat: "🍔 Fast Food (อาหารจานด่วน)", clue: "A round bun with a meat patty and lettuce inside.", sentence: ["This", "burger", "is", "big"] },
+            { emoji: "🥪", word: "Sandwich", th: "แซนด์วิช", group: "Main", taste: "Savory", cat: "🥖 Bakery (เบเกอรี่)", clue: "Two slices of bread with filling in the middle.", sentence: ["I", "make", "a", "sandwich"] },
+            { emoji: "🧀", word: "Cheese", th: "ชีส / เนยแข็ง", group: "Main", taste: "Savory", cat: "🥛 Dairy (ผลิตภัณฑ์นม)", clue: "Yellow dairy food made from milk, great on pizza.", sentence: ["Yellow", "cheese", "is", "tasty"] },
+            { emoji: "🥛", word: "Milk", th: "นมสด", group: "Drink", taste: "Sweet", cat: "🥤 Drinks (เครื่องดื่ม)", clue: "A white drink from cows that makes bones strong.", sentence: ["I", "drink", "fresh", "milk"] },
+            { emoji: "💧", word: "Water", th: "น้ำเปล่า", group: "Drink", taste: "Savory", cat: "🥤 Drinks (เครื่องดื่ม)", clue: "Clear, pure drink that everyone needs every day.", sentence: ["Drink", "clean", "water", "daily"] },
+            { emoji: "🧃", word: "Juice", th: "น้ำผลไม้", group: "Drink", taste: "Sweet", cat: "🥤 Drinks (เครื่องดื่ม)", clue: "A sweet drink squeezed from fresh fruits.", sentence: ["Orange", "juice", "is", "sweet"] },
+            { emoji: "🍵", word: "Tea", th: "น้ำชา", group: "Drink", taste: "Savory", cat: "🥤 Drinks (เครื่องดื่ม)", clue: "A warm drink brewed from green or black leaves.", sentence: ["My", "dad", "drinks", "tea"] },
+            { emoji: "🍎", word: "Apple", th: "แอปเปิล", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "A round red or green fruit that is crisp and sweet.", sentence: ["A", "red", "apple", "crunches"] },
+            { emoji: "🍌", word: "Banana", th: "กล้วย", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "A curved yellow fruit that monkeys love to eat.", sentence: ["Monkeys", "love", "yellow", "bananas"] },
+            { emoji: "🍊", word: "Orange", th: "ส้ม", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "A round citrus fruit full of vitamin C.", sentence: ["An", "orange", "is", "juicy"] },
+            { emoji: "🍇", word: "Grape", th: "องุ่น", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "Small purple or green fruits that grow in bunches.", sentence: ["Purple", "grapes", "are", "sweet"] },
+            { emoji: "🍉", word: "Watermelon", th: "แตงโม", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "A big green fruit that is red and juicy inside.", sentence: ["Watermelon", "is", "very", "cool"] },
+            { emoji: "🍓", word: "Strawberry", th: "สตรอว์เบอร์รี", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "A small red heart-shaped berry with tiny seeds.", sentence: ["Red", "strawberries", "are", "cute"] },
+            { emoji: "🥭", word: "Mango", th: "มะม่วง", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "A tropical yellow fruit that is super sweet when ripe.", sentence: ["Sweet", "mango", "is", "yummy"] },
+            { emoji: "🍍", word: "Pineapple", th: "สับปะรด", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "A spiky tropical fruit with sweet yellow flesh.", sentence: ["A", "pineapple", "is", "sweet"] },
+            { emoji: "🥥", word: "Coconut", th: "มะพร้าว", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "A hard brown shell with white meat and sweet water.", sentence: ["Coconut", "water", "is", "fresh"] },
+            { emoji: "🌽", word: "Corn", th: "ข้าวโพด", group: "Veggie", taste: "Savory", cat: "🥬 Healthy Veggies (ผักเพื่อสุขภาพ)", clue: "A yellow cob covered in sweet golden kernels.", sentence: ["Yellow", "corn", "is", "soft"] },
+            { emoji: "🥕", word: "Carrot", th: "แคร์รอต", group: "Veggie", taste: "Savory", cat: "🥬 Healthy Veggies (ผักเพื่อสุขภาพ)", clue: "A long crunchy orange vegetable rabbits love.", sentence: ["Rabbits", "eat", "orange", "carrots"] },
+            { emoji: "🍅", word: "Tomato", th: "มะเขือเทศ", group: "Veggie", taste: "Savory", cat: "🥬 Healthy Veggies (ผักเพื่อสุขภาพ)", clue: "A round red veggie used to make ketchup.", sentence: ["Red", "tomatoes", "are", "healthy"] },
+            { emoji: "🥔", word: "Potato", th: "มันฝรั่ง", group: "Veggie", taste: "Savory", cat: "🥬 Healthy Veggies (ผักเพื่อสุขภาพ)", clue: "A brown root vegetable used to make French fries.", sentence: ["Potatoes", "make", "yummy", "fries"] },
+            { emoji: "🍯", word: "Honey", th: "น้ำผึ้ง", group: "Sweet", taste: "Sweet", cat: "🍰 Desserts & Sweets (ของหวาน)", clue: "Golden sweet syrup made by busy bees.", sentence: ["Bees", "make", "sweet", "honey"] },
+            { emoji: "🌴", word: "Dates", th: "อินทผลัม", group: "Fruit", taste: "Sweet", cat: "🍓 Fruits (ผลไม้)", clue: "Sweet brown fruits Muslims eat at Iftar.", sentence: ["We", "eat", "sweet", "dates"] },
+            { emoji: "🍰", word: "Cake", th: "เค้ก", group: "Sweet", taste: "Sweet", cat: "🍰 Desserts & Sweets (ของหวาน)", clue: "A sweet baked dessert with cream for birthdays.", sentence: ["Birthday", "cake", "is", "sweet"] },
+            { emoji: "🍪", word: "Cookie", th: "คุกกี้", group: "Sweet", taste: "Sweet", cat: "🍰 Desserts & Sweets (ของหวาน)", clue: "A small round baked biscuit with chocolate chips.", sentence: ["I", "eat", "a", "cookie"] },
+            { emoji: "🍦", word: "Ice cream", th: "ไอศกรีม", group: "Sweet", taste: "Sweet", cat: "🍰 Desserts & Sweets (ของหวาน)", clue: "A cold, sweet, creamy dessert served in a cone.", sentence: ["Ice", "cream", "is", "cold"] },
+            { emoji: "🍫", word: "Chocolate", th: "ช็อกโกแลต", group: "Sweet", taste: "Sweet", cat: "🍰 Desserts & Sweets (ของหวาน)", clue: "A sweet brown treat made from cacao beans.", sentence: ["I", "love", "sweet", "chocolate"] }
+        ];
+
+        const groupLabels = {
+            Main: "อาหารจานหลัก / เบเกอรี่",
+            Fruit: "ผลไม้ (Fruits)",
+            Veggie: "ผัก (Vegetables)",
+            Drink: "เครื่องดื่ม (Drinks)",
+            Sweet: "ของหวาน (Desserts)"
+        };
+
+        let score = 0;
+        let currentGame = 1;
+        let rushTimer = null;
+        let rushTimeLeft = 30;
+        let rushCombo = 0;
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US';
+            msg.rate = 0.85;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function updateScore(pts) {
+            score += pts;
+            document.getElementById('scoreVal').innerText = score;
+        }
+
+        function openGame(gameId) {
+            currentGame = gameId;
+            document.getElementById('gameMenu').style.display = 'none';
+            document.getElementById('gameArena').style.display = 'block';
+            if (gameId === 8) {
+                startRushGame();
+            } else {
+                nextRound();
+            }
+        }
+
+        function closeGame() {
+            if (rushTimer) clearInterval(rushTimer);
+            document.getElementById('gameArena').style.display = 'none';
+            document.getElementById('gameMenu').style.display = 'grid';
+        }
+
+        function nextRound() {
+            if (currentGame === 8) {
+                startRushGame();
+                return;
+            }
+            const body = document.getElementById('arenaBody');
+            const fb = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            fb.innerHTML = '';
+            nextBtn.style.display = 'none';
+
+            const target = foodData[Math.floor(Math.random() * foodData.length)];
+            const others = shuffle(foodData.filter(c => c.word !== target.word)).slice(0, 3);
+            const options = shuffle([target, ...others]);
+
+            if (currentGame === 1) {
+                const six = shuffle(foodData).slice(0, 6);
+                let deck = [];
+                six.forEach((item, idx) => {
+                    deck.push({ id: idx, type: 'emoji', emoji: item.emoji, word: item.word });
+                    deck.push({ id: idx, type: 'word', word: item.word });
+                });
+                deck = shuffle(deck);
+                window.flippedCards = [];
+                window.matchedPairs = 0;
+
+                body.innerHTML = `
+                    <div class="q-prompt">🃏 พลิกแผ่นป้ายจับคู่ภาพอาหารกับคำศัพท์ให้ครบ 6 คู่!</div>
+                    <div class="memory-grid">
+                        ${deck.map((card, i) => `
+                            <div class="mem-card" id="mcard-${i}" onclick="flipCard(${i}, ${card.id}, '${card.type}', '${card.word}', '${card.emoji || ''}')">?</div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 2) {
+                body.innerHTML = `
+                    <div class="q-prompt">🖼️ อาหารจานนี้คือคำศัพท์ข้อใด?</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="options-grid">
+                        ${options.map(opt => `
+                            <button class="opt-btn" onclick="checkOption(this, '${opt.word}', '${target.word}')">${opt.word}</button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 3) {
+                speak(target.word);
+                body.innerHTML = `
+                    <div class="q-prompt">🎧 ฟังเสียงชื่ออาหารแล้วเลือกภาพให้ถูกต้อง!</div>
+                    <button class="btn-listen-big" onclick="speak('${target.word}')">🔊 กดฟังเสียงอีกครั้ง</button>
+                    <div class="options-grid">
+                        ${options.map(opt => `
+                            <button class="opt-btn" style="font-size:3rem;" onclick="checkOption(this, '${opt.word}', '${target.word}')">${opt.emoji}</button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 4) {
+                const isMatch = Math.random() > 0.5;
+                const displayWord = isMatch ? target.word : others[0].word;
+                speak(displayWord);
+                body.innerHTML = `
+                    <div class="q-prompt">✅ ภาพอาหารนี้ตรงกับคำศัพท์ด้านล่างหรือไม่?</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="target-box eng">${displayWord}</div>
+                    <div class="options-grid">
+                        <button class="opt-btn tf-btn-yes" onclick="checkTF(true, ${isMatch}, '${target.word}')">✅ ใช่ (True)</button>
+                        <button class="opt-btn tf-btn-no" onclick="checkTF(false, ${isMatch}, '${target.word}')">❌ ไม่ใช่ (False)</button>
+                    </div>
+                `;
+            } else if (currentGame === 5) {
+                const clean = target.word.replace(/\s+/g, '').toUpperCase();
+                const pool = shuffle(clean.split(''));
+                window.spellAns = clean;
+                window.spellCur = [];
+                body.innerHTML = `
+                    <div class="q-prompt">🔤 เรียงตัวอักษรให้เป็นชื่ออาหารที่ถูกต้อง (${target.th})</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="answer-slots" id="spellSlots"></div>
+                    <div class="letter-pool">
+                        ${pool.map((ch, idx) => `<button class="letter-tile" id="ltile-${idx}" onclick="addSpellLetter('${ch}', ${idx})">${ch}</button>`).join('')}
+                    </div>
+                    <button class="btn-clear" onclick="nextRound()">🔄 สุ่มคำใหม่ / ล้างคำตอบ</button>
+                `;
+            } else if (currentGame === 6) {
+                speak(target.word);
+                body.innerHTML = `
+                    <div class="q-prompt">📖 คำว่า "${target.word}" แปลว่าอะไร?</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="options-grid">
+                        ${options.map(opt => `
+                            <button class="opt-btn" style="font-family:'Mali',sans-serif;" onclick="checkOption(this, '${opt.th}', '${target.th}')">${opt.th}</button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 7) {
+                const diffCatOthers = shuffle(foodData.filter(c => c.cat !== target.cat)).slice(0, 3);
+                const catOptions = shuffle([target, ...diffCatOthers]);
+                body.innerHTML = `
+                    <div class="q-prompt">🍽️ เมนูใดอยู่ในหมวดหมู่ด้านล่างนี้?</div>
+                    <div class="cat-tag">${target.cat}</div>
+                    <div class="options-grid">
+                        ${catOptions.map(opt => `
+                            <button class="opt-btn" onclick="checkOption(this, '${opt.word}', '${target.word}')">
+                                <span style="font-size:1.8rem;">${opt.emoji}</span> ${opt.word}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 9) {
+                speak(target.clue);
+                body.innerHTML = `
+                    <div class="q-prompt">🔎 อ่านคำใบ้ปริศนาแล้วทายว่า "อาหารจานนี้คืออะไร?"</div>
+                    <div class="riddle-card eng">"${target.clue}"</div>
+                    <button class="btn-listen-big" style="background:#2563EB; box-shadow:0 4px 0 #1E40AF; padding:9px 20px; font-size:0.95rem;" onclick="speak('${target.clue}')">🔊 ฟังคำใบ้อีกครั้ง</button>
+                    <div class="options-grid">
+                        ${options.map(opt => `
+                            <button class="opt-btn" onclick="checkOption(this, '${opt.word}', '${target.word}')">
+                                <span style="font-size:1.8rem;">${opt.emoji}</span> ${opt.word}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 10) {
+                // 10. Odd One Out
+                const groups = ["Main", "Fruit", "Veggie", "Drink", "Sweet"];
+                const mainGroup = groups[Math.floor(Math.random() * groups.length)];
+                const threeSame = shuffle(foodData.filter(f => f.group === mainGroup)).slice(0, 3);
+                const oddOne = shuffle(foodData.filter(f => f.group !== mainGroup))[0];
+                const fourItems = shuffle([...threeSame, oddOne]);
+
+                body.innerHTML = `
+                    <div class="q-prompt">🧠 ของกินชิ้นใด "อยู่คนละหมวด" กับเพื่อนอีก 3 ชิ้น?</div>
+                    <div style="color:#64748B; font-size:0.95rem; margin-bottom:10px;">(ใบ้ให้: อีก 3 ชิ้นเป็นหมวด <b>${groupLabels[mainGroup]}</b>)</div>
+                    <div class="options-grid">
+                        ${fourItems.map(opt => `
+                            <button class="opt-btn" onclick="checkOption(this, '${opt.word}', '${oddOne.word}')">
+                                <span style="font-size:2.1rem;">${opt.emoji}</span> ${opt.word}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (currentGame === 11) {
+                // 11. Sweet or Savory?
+                speak(target.word);
+                body.innerHTML = `
+                    <div class="q-prompt">🍰 ของกินจานนี้เป็นประเภทใด?</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="target-box eng">${target.word} (${target.th})</div>
+                    <div class="options-grid">
+                        <button class="opt-btn" style="background:#FCE7F3; border-color:#F472B6; color:#BE185D; font-size:1.25rem;" onclick="checkOption(this, 'Sweet', '${target.taste}')">🍰 ของหวาน / ผลไม้ (Sweet)</button>
+                        <button class="opt-btn" style="background:#FEF3C7; border-color:#F59E0B; color:#B45309; font-size:1.25rem;" onclick="checkOption(this, 'Savory', '${target.taste}')">🍲 อาหารคาว / ผัก (Savory)</button>
+                    </div>
+                `;
+            } else if (currentGame === 12) {
+                // 12. Sentence Builder
+                const correctSentence = target.sentence.join(' ');
+                const shuffledWords = shuffle(target.sentence);
+                window.sentenceAns = correctSentence;
+                window.sentenceCur = [];
+                body.innerHTML = `
+                    <div class="q-prompt">🧩 เรียงคำศัพท์ให้เป็นประโยคที่ถูกต้อง (${target.th})</div>
+                    <span class="big-emoji">${target.emoji}</span>
+                    <div class="answer-slots" id="wordSlots"></div>
+                    <div class="letter-pool">
+                        ${shuffledWords.map((w, idx) => `<button class="word-tile" id="wtile-${idx}" onclick="addSentenceWord('${w}', ${idx})">${w}</button>`).join('')}
+                    </div>
+                    <button class="btn-clear" onclick="nextRound()">🔄 ล้างประโยค / สุ่มใหม่</button>
+                `;
+            }
+        }
+
+        function startRushGame() {
+            if (rushTimer) clearInterval(rushTimer);
+            rushTimeLeft = 30;
+            rushCombo = 0;
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('feedbackText').innerHTML = '';
+            renderRushQuestion();
+
+            rushTimer = setInterval(() => {
+                rushTimeLeft--;
+                const bar = document.getElementById('rushBar');
+                if (bar) bar.style.width = (rushTimeLeft / 30 * 100) + '%';
+                const timeLabel = document.getElementById('rushTimeText');
+                if (timeLabel) timeLabel.innerText = rushTimeLeft;
+
+                if (rushTimeLeft <= 0) {
+                    clearInterval(rushTimer);
+                    document.getElementById('arenaBody').innerHTML = `
+                        <div style="font-size:5rem; margin:10px 0;">⏱️🏆</div>
+                        <h2 style="font-size:2rem; color:#E11D48; margin-bottom:10px;">หมดเวลา 30 วินาทีแล้ว!</h2>
+                        <p style="font-size:1.25rem; color:#475569; margin-bottom:20px;">คะแนนรวมของคุณตอนนี้: <b>${score}</b> คะแนน</p>
+                        <button class="btn-listen-big" style="background:#E11D48; box-shadow:0 4px 0 #9F1239;" onclick="startRushGame()">⚡ เล่นรอบใหม่อีกครั้ง!</button>
+                    `;
+                    document.getElementById('feedbackText').innerHTML = '';
+                }
+            }, 1000);
+        }
+
+        function renderRushQuestion() {
+            if (rushTimeLeft <= 0) return;
+            const target = foodData[Math.floor(Math.random() * foodData.length)];
+            const others = shuffle(foodData.filter(c => c.word !== target.word)).slice(0, 3);
+            const options = shuffle([target, ...others]);
+
+            document.getElementById('arenaBody').innerHTML = `
+                <div class="rush-bar-wrap"><div class="rush-bar-fill" id="rushBar" style="width:${(rushTimeLeft / 30 * 100)}%;"></div></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <span class="combo-badge">🔥 Combo: x${rushCombo + 1}</span>
+                    <span style="font-weight:700; color:#E11D48; font-size:1.15rem;">⏱️ เหลือเวลา: <span id="rushTimeText">${rushTimeLeft}</span> วิ</span>
+                </div>
+                <span class="big-emoji" style="font-size:4.4rem;">${target.emoji}</span>
+                <div class="options-grid">
+                    ${options.map(opt => `
+                        <button class="opt-btn" onclick="checkRushOption('${opt.word}', '${target.word}')">${opt.word}</button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function checkRushOption(chosen, answer) {
+            const fb = document.getElementById('feedbackText');
+            if (chosen === answer) {
+                rushCombo++;
+                const pts = 10 + (rushCombo * 2);
+                updateScore(pts);
+                speak(answer);
+                fb.innerHTML = `⚡ เร็วมาก! +${pts} คะแนน (Combo x${rushCombo})`;
+                fb.style.color = '#16A34A';
+                renderRushQuestion();
+            } else {
+                rushCombo = 0;
+                fb.innerHTML = `❌ ผิดจ้า! คำตอบคือ "${answer}" (รีเซ็ต Combo)`;
+                fb.style.color = '#DC2626';
+                renderRushQuestion();
+            }
+        }
+
+        function flipCard(index, id, type, word, emoji) {
+            const el = document.getElementById('mcard-' + index);
+            if (el.classList.contains('flipped') || el.classList.contains('matched') || window.flippedCards.length >= 2) return;
+
+            el.classList.add('flipped');
+            if (type === 'emoji') {
+                el.innerHTML = `<span style="font-size:2.6rem;">${emoji}</span>`;
+            } else {
+                el.innerHTML = `<span class="mem-text">${word}</span>`;
+                speak(word);
+            }
+            window.flippedCards.push({ index, id, word });
+
+            if (window.flippedCards.length === 2) {
+                const [c1, c2] = window.flippedCards;
+                if (c1.id === c2.id) {
+                    setTimeout(() => {
+                        document.getElementById('mcard-' + c1.index).classList.add('matched');
+                        document.getElementById('mcard-' + c2.index).classList.add('matched');
+                        window.flippedCards = [];
+                        window.matchedPairs++;
+                        updateScore(10);
+                        speak(c1.word);
+                        if (window.matchedPairs === 6) {
+                            document.getElementById('feedbackText').innerHTML = '🎉 ยอดเยี่ยม! จับคู่ครบทั้ง 6 คู่แล้ว!';
+                            document.getElementById('feedbackText').style.color = '#16A34A';
+                            document.getElementById('nextBtn').style.display = 'inline-block';
+                        }
+                    }, 400);
+                } else {
+                    setTimeout(() => {
+                        const e1 = document.getElementById('mcard-' + c1.index);
+                        const e2 = document.getElementById('mcard-' + c2.index);
+                        e1.classList.remove('flipped');
+                        e2.classList.remove('flipped');
+                        e1.innerHTML = '?';
+                        e2.innerHTML = '?';
+                        window.flippedCards = [];
+                    }, 750);
+                }
+            }
+        }
+
+        function checkOption(btn, chosen, answer) {
+            const fb = document.getElementById('feedbackText');
+            if (chosen === answer) {
+                btn.classList.add('correct');
+                updateScore(10);
+                speak(answer);
+                fb.innerHTML = '🎉 เก่งมากจ้า! ถูกต้อง (+10 คะแนน)';
+                fb.style.color = '#16A34A';
+                document.getElementById('nextBtn').style.display = 'inline-block';
+                document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+            } else {
+                btn.classList.add('wrong');
+                fb.innerHTML = '❌ ยังไม่ถูก ลองเลือกใหม่อีกครั้งนะ!';
+                fb.style.color = '#DC2626';
+            }
+        }
+
+        function checkTF(choice, isMatch, realWord) {
+            const fb = document.getElementById('feedbackText');
+            document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+            if (choice === isMatch) {
+                updateScore(10);
+                speak(realWord);
+                fb.innerHTML = '🎉 เยี่ยมมาก! ตอบถูกต้อง (+10 คะแนน)';
+                fb.style.color = '#16A34A';
+            } else {
+                fb.innerHTML = `❌ ผิดจ้า! ภาพนี้คือ "${realWord}"`;
+                fb.style.color = '#DC2626';
+            }
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function addSpellLetter(ch, idx) {
+            document.getElementById('ltile-' + idx).disabled = true;
+            window.spellCur.push(ch);
+            const slots = document.getElementById('spellSlots');
+            slots.innerHTML += `<div class="letter-tile slot-tile" style="display:flex;align-items:center;justify-content:center;">${ch}</div>`;
+
+            if (window.spellCur.length === window.spellAns.length) {
+                const fb = document.getElementById('feedbackText');
+                if (window.spellCur.join('') === window.spellAns) {
+                    updateScore(15);
+                    speak(window.spellAns);
+                    fb.innerHTML = '🌟 สุดยอด! สะกดถูกต้อง (+15 คะแนน)';
+                    fb.style.color = '#16A34A';
+                    document.getElementById('nextBtn').style.display = 'inline-block';
+                } else {
+                    fb.innerHTML = '❌ ยังสะกดไม่ถูก กดปุ่มล้างคำตอบเพื่อลองใหม่นะ!';
+                    fb.style.color = '#DC2626';
+                }
+            }
+        }
+
+        function addSentenceWord(word, idx) {
+            document.getElementById('wtile-' + idx).disabled = true;
+            window.sentenceCur.push(word);
+            const slots = document.getElementById('wordSlots');
+            slots.innerHTML += `<div class="word-tile slot-word">${word}</div>`;
+
+            const targetLen = window.sentenceAns.split(' ').length;
+            if (window.sentenceCur.length === targetLen) {
+                const fb = document.getElementById('feedbackText');
+                const built = window.sentenceCur.join(' ');
+                if (built === window.sentenceAns) {
+                    updateScore(20);
+                    speak(built);
+                    fb.innerHTML = `🎉 ยอดเยี่ยม! "${built}." (+20 คะแนน)`;
+                    fb.style.color = '#16A34A';
+                    document.getElementById('nextBtn').style.display = 'inline-block';
+                } else {
+                    fb.innerHTML = '❌ ลำดับคำยังไม่ถูกต้อง กดปุ่มล้างประโยคเพื่อลองใหม่นะ!';
+                    fb.style.color = '#DC2626';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

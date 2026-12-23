@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Wonder Kids - All Units (1-12)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Fredoka', 'Mali', sans-serif;
+    background-color: #FFFDF7;
+    background-image:
+      radial-gradient(#FDE68A 2px, transparent 2px),
+      radial-gradient(#BAE6FD 2px, #FFFDF7 2px);
+    background-size: 46px 46px;
+    background-position: 0 0, 23px 23px;
+    color: #1E293B;
+    padding: 88px 20px 80px;
+  }
+
+  /* ปุ่มย้อนกลับหน้าหลัก อยู่ริมซ้ายบนสุด */
+  .back-home-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 100;
+    background: #FFFFFF;
+    color: #1E293B;
+    border: 3px solid #94A3B8;
+    border-bottom: 6px solid #64748B;
+    padding: 10px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.98rem;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .back-home-btn:hover {
+    transform: translateY(-2px);
+    border-color: #0284C7;
+    border-bottom-color: #0369A1;
+    color: #0369A1;
+  }
+  .back-home-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 3px;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  /* กล่องหัวข้อใหญ่ตรงกลางด้านบนสุด */
+  .header-box {
+    max-width: 780px;
+    margin: 0 auto 48px;
+    text-align: center;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+    border: 5px solid #38BDF8;
+    border-bottom: 12px solid #0284C7;
+    border-radius: 36px;
+    padding: 36px 28px;
+    box-shadow: 0 18px 34px rgba(2, 132, 199, 0.15);
+    position: relative;
+  }
+  .header-box::before {
+    content: "✨";
+    position: absolute;
+    top: -18px;
+    left: 26px;
+    font-size: 2.2rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  .header-box::after {
+    content: "🌟";
+    position: absolute;
+    bottom: -16px;
+    right: 30px;
+    font-size: 2.2rem;
+    animation: float 3s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-8px) rotate(6deg); }
+  }
+  .header-box .tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #0284C7, #38BDF8);
+    color: #FFFFFF;
+    padding: 6px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 0 #0369A1;
+  }
+  .header-box h1 {
+    font-size: 2.5rem;
+    color: #0F172A;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .header-box p {
+    font-size: 1.12rem;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  /* ตารางบ็อกซ์ใหญ่ 3 คอลัมน์ */
+  .unit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  /* ดีไซน์บ็อกซ์ 3D มีลูกเล่น */
+  .unit-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    background: #FFFFFF;
+    border: 4px solid var(--border);
+    border-bottom: 11px solid var(--primary);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.07);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    position: relative;
+  }
+  .unit-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 22px 36px rgba(0,0,0,0.14);
+  }
+  .unit-card:active {
+    transform: translateY(2px);
+    border-bottom-width: 5px;
+  }
+
+  /* แถบสีด้านบนของแต่ละบ็อกซ์ */
+  .card-top {
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .unit-badge {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+  }
+  .ws-pill {
+    background: rgba(255,255,255,0.25);
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* เนื้อหาด้านในบ็อกซ์ + ลายน้ำตัวเลข */
+  .card-body {
+    flex: 1;
+    background: var(--soft-bg);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.35),
+      rgba(255,255,255,0.35) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+    padding: 26px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* ลายน้ำเลขยูนิตจางๆ ด้านหลัง */
+  .bg-num {
+    position: absolute;
+    right: -6px;
+    bottom: -18px;
+    font-size: 6.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    opacity: 0.08;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* วงกลมไอคอน/รูปภาพ */
+  .unit-ico {
+    width: 102px;
+    height: 102px;
+    border-radius: 28px;
+    background: #FFFFFF;
+    border: 3.5px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.6rem;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .unit-card:hover .unit-ico {
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .unit-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 14px;
+    line-height: 1.25;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ปุ่มกดเข้าไปแบบ 3D */
+  .play-btn {
+    margin-top: auto;
+    background: #FFFFFF;
+    color: var(--primary);
+    border: 2.5px solid var(--border);
+    border-bottom: 5px solid var(--primary);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+    transition: all 0.15s ease;
+  }
+  .unit-card:hover .play-btn {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+
+  /* รหัสสีตรงตามที่คุณครูสั่งเป๊ะๆ ทั้ง 12 ยูนิต */
+  .u1  { --primary: #0284C7; --border: #7DD3FC; --soft-bg: #F0F9FF; --dark: #075985; } /* 1. ฟ้า */
+  .u2  { --primary: #16A34A; --border: #86EFAC; --soft-bg: #F0FDF4; --dark: #166534; } /* 2. เขียว */
+  .u3  { --primary: #EA580C; --border: #FDBA74; --soft-bg: #FFF7ED; --dark: #9A3412; } /* 3. ส้ม */
+  .u4  { --primary: #DB2777; --border: #F9A8D4; --soft-bg: #FDF2F8; --dark: #9D174D; } /* 4. ชมพู */
+  .u5  { --primary: #7C3AED; --border: #C4B5FD; --soft-bg: #F5F3FF; --dark: #5B21B6; } /* 5. ม่วง */
+  .u6  { --primary: #78350F; --border: #D6A87C; --soft-bg: #FAF5F0; --dark: #451A03; } /* 6. กาแฟ */
+  .u7  { --primary: #EA580C; --border: #FDBA74; --soft-bg: #FFF7ED; --dark: #9A3412; } /* 7. ส้ม */
+  .u8  { --primary: #7C3AED; --border: #C4B5FD; --soft-bg: #F5F3FF; --dark: #5B21B6; } /* 8. ม่วง */
+  .u9  { --primary: #DB2777; --border: #F9A8D4; --soft-bg: #FDF2F8; --dark: #9D174D; } /* 9. ชมพู */
+  .u10 { --primary: #0D9488; --border: #5EEAD4; --soft-bg: #F0FDFA; --dark: #115E59; } /* 10. เขียวมิ้นต์ */
+  .u11 { --primary: #581C87; --border: #A855F7; --soft-bg: #F3E8FF; --dark: #3B0764; } /* 11. ม่วงเข้ม */
+  .u12 { --primary: #9333EA; --border: #D8B4FE; --soft-bg: #FAF5FF; --dark: #6B21A8; } /* 12. ม่วง */
+
+  /* แท็บเล็ต & มือถือ */
+  @media (max-width: 960px) {
+    .unit-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  }
+  @media (max-width: 600px) {
+    body { padding: 80px 14px 50px; }
+    .header-box { padding: 28px 18px; }
+    .header-box h1 { font-size: 1.9rem; }
+    .unit-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ปุ่มย้อนกลับหน้าหลัก อยู่ริมซ้ายบนสุด -->
+  <a href="index.html" class="back-home-btn">← กลับหน้าหลัก</a>
+
+  <div class="container">
+    <!-- กล่องหัวข้อใหญ่ตรงกลางด้านบนสุด -->
+    <div class="header-box">
+      <span class="tag">ENGLISH WONDER KIDS</span>
+      <h1>📚 รวมใบงาน Unit 1–12</h1>
+      <p>คลิกเลือกบ็อกซ์ยูนิตที่ต้องการ • ครบ 12 ยูนิต พร้อมพิมพ์ขนาด A4</p>
+    </div>
+
+    <div class="unit-grid">
+
+      <!-- Unit 1 -->
+      <a href="unit1-exercises.html" class="unit-card u1">
+        <div class="card-top"><span class="unit-badge">UNIT 1</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">1</span>
+          <div class="unit-ico">👋</div>
+          <div class="unit-name">Hello & Greetings</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 2 -->
+      <a href="unit2-exercises.html" class="unit-card u2">
+        <div class="card-top"><span class="unit-badge">UNIT 2</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">2</span>
+          <div class="unit-ico">🎨</div>
+          <div class="unit-name">Colors & Shapes</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 3 -->
+      <a href="unit3-exercises.html" class="unit-card u3">
+        <div class="card-top"><span class="unit-badge">UNIT 3</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">3</span>
+          <div class="unit-ico">🔢</div>
+          <div class="unit-name">Numbers 1–20</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 4 -->
+      <a href="unit4-exercises.html" class="unit-card u4">
+        <div class="card-top"><span class="unit-badge">UNIT 4</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">4</span>
+          <div class="unit-ico">🐶</div>
+          <div class="unit-name">Animals & Pets</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 5 -->
+      <a href="unit5-exercises.html" class="unit-card u5">
+        <div class="card-top"><span class="unit-badge">UNIT 5</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">5</span>
+          <div class="unit-ico">🍎</div>
+          <div class="unit-name">Fruits & Food</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 6 -->
+      <a href="unit6-exercises.html" class="unit-card u6">
+        <div class="card-top"><span class="unit-badge">UNIT 6</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">6</span>
+          <div class="unit-ico">🧸</div>
+          <div class="unit-name">My Toys & Games</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 7 -->
+      <a href="unit7-exercises.html" class="unit-card u7">
+        <div class="card-top"><span class="unit-badge">UNIT 7</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">7</span>
+          <div class="unit-ico">⏰</div>
+          <div class="unit-name">Daily Routines</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 8 -->
+      <a href="unit8-exercises.html" class="unit-card u8">
+        <div class="card-top"><span class="unit-badge">UNIT 8</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">8</span>
+          <div class="unit-ico">🌦️</div>
+          <div class="unit-name">Weather & Seasons</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 9 -->
+      <a href="unit9-exercises.html" class="unit-card u9">
+        <div class="card-top"><span class="unit-badge">UNIT 9</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">9</span>
+          <div class="unit-ico">🏫</div>
+          <div class="unit-name">My School & Classroom</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 10 -->
+      <a href="unit10-exercises.html" class="unit-card u10">
+        <div class="card-top"><span class="unit-badge">UNIT 10</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">10</span>
+          <div class="unit-ico">👨‍👩‍👧‍👦</div>
+          <div class="unit-name">My Family & Friends</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 11 -->
+      <a href="unit11-exercises.html" class="unit-card u11">
+        <div class="card-top"><span class="unit-badge">UNIT 11</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">11</span>
+          <div class="unit-ico">🧍</div>
+          <div class="unit-name">My Body & Health</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+      <!-- Unit 12 -->
+      <a href="unit12-exercises.html" class="unit-card u12">
+        <div class="card-top"><span class="unit-badge">UNIT 12</span><span class="ws-pill">12 ใบงาน A4</span></div>
+        <div class="card-body">
+          <span class="bg-num">12</span>
+          <div class="unit-ico">🚗</div>
+          <div class="unit-name">Transportation & Travel</div>
+          <span class="play-btn">เปิดใบงาน →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>

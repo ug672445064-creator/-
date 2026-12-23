@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 9: My Clothes (36 Words) - Teacher Ilham Walaeh</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#E0F2FE 0%,#FEF9C3 50%,#FCE7F3 100%);color:#1E293B;min-height:100vh;padding:18px}
+.eng{font-family:'Fredoka',sans-serif}.wrap{max-width:1060px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;background:#FFF;padding:14px 22px;border-radius:26px;border:4px solid #38BDF8;box-shadow:0 6px 0 #7DD3FC;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.btn{text-decoration:none;background:#0284C7;color:#FFF;padding:10px 20px;border-radius:50px;font-weight:700;box-shadow:0 4px 0 #0369A1;display:inline-block}
+.tag{background:#FEF08A;color:#854D0E;padding:6px 16px;border-radius:50px;font-weight:700;border:2px dashed #EAB308}
+.hero{text-align:center;margin-bottom:26px}
+.hero h1{font-size:2.4rem;color:#0369A1;text-shadow:2px 2px 0 #BAE6FD;margin-bottom:6px}
+.hero p{color:#475569;font-size:1.08rem;font-weight:600;margin-bottom:16px}
+.btn-y{display:inline-block;background:#FACC15;color:#713F12;text-decoration:none;padding:14px 28px;border-radius:50px;font-weight:700;font-size:1.08rem;box-shadow:0 5px 0 #CA8A04;transition:.2s}
+.btn-y:hover{transform:translateY(-3px);background:#FDE047}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:36px}
+@media(max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{border-radius:28px;padding:22px 16px;text-align:center;border:4px solid #38BDF8;border-bottom:8px solid #0284C7;background:#F0F9FF;box-shadow:0 8px 16px rgba(0,0,0,.08);transition:.2s;position:relative}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+.card:nth-child(4n+2){background:#FEFCE8;border-color:#FACC15;border-bottom-color:#EAB308}
+.card:nth-child(4n+3){background:#FFF1F2;border-color:#F472B6;border-bottom-color:#EC4899}
+.card:nth-child(4n+4){background:#F0FDF4;border-color:#4ADE80;border-bottom-color:#16A34A}
+.num{position:absolute;top:12px;left:14px;background:#FFF;color:#1E293B;font-family:'Fredoka',sans-serif;font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:20px;border:2px solid rgba(0,0,0,.08)}
+.emo-wrap{width:96px;height:96px;margin:4px auto 12px;border-radius:50%;background:#FFF;border:5px solid #FDE047;box-shadow:0 5px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:3.6rem}
+.w{font-size:1.68rem;color:#1E293B;font-weight:700}
+.r{color:#64748B;font-size:.92rem;margin-bottom:4px}
+.m{font-size:1.18rem;font-weight:700;color:#0369A1;margin-bottom:10px}
+.card:nth-child(4n+2) .m{color:#A16207}.card:nth-child(4n+3) .m{color:#BE185D}.card:nth-child(4n+4) .m{color:#15803D}
+.s{background:rgba(255,255,255,.85);padding:9px 12px;border-radius:16px;font-size:.92rem;color:#334155;margin-bottom:14px;border:2px dashed rgba(0,0,0,.12)}
+.btns{display:flex;justify-content:center;gap:8px}
+.bs{background:#FACC15;color:#713F12;border:none;padding:9px 14px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 3px 0 #CA8A04}
+.bs2{background:#0284C7;color:#FFF;box-shadow:0 3px 0 #0369A1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html" class="btn">⬅️ กลับหน้าหลัก</a>
+    <span class="tag">👩‍🏫 Teacher Ilham Walaeh</span>
+  </div>
+  <div class="hero">
+    <h1 class="eng">👕 Unit 9: My Clothes</h1>
+    <p>คำศัพท์เสื้อผ้าและเครื่องแต่งกายง่ายๆ 36 คำ ภาพตรงตัว พร้อมเสียงอ่านและเกม 12 โหมด!</p>
+    <a href="clothes-game.html" class="btn-y">🎮 เล่นเกม My Clothes (12 เกมสลับแนวสุดสนุก เล่นได้ทั้งหมดเลยจ้า!)</a>
+  </div>
+  <div class="grid" id="list"></div>
+</div>
+<script>
+const V=[
+["👕","T-shirt","(ที-เชิร์ท)","เสื้อยืด","I wear a blue T-shirt."],["👔","Shirt","(เชิร์ท)","เสื้อเชิ้ต","Dad wears a white shirt."],["👖","Jeans","(จีนส)","กางเกงยีนส์","My jeans are blue."],["🩳","Shorts","(ชอร์ทส)","กางเกงขาสั้น","I wear shorts in summer."],
+["👗","Dress","(เดรส)","ชุดกระโปรง","She wears a pink dress."],["👚","Blouse","(เบลาซ)","เสื้อผู้หญิง","Mom has a pretty blouse."],["🧥","Coat","(โคท)","เสื้อโค้ท / เสื้อคลุม","Put on your warm coat."],["🥼","Jacket","(แจค-คิท)","เสื้อแจ็คเก็ต","My jacket is cool."],
+["🧶","Sweater","(สเวท-เทอะ)","เสื้อกันหนาวไหมพรม","A red sweater is warm."],["🦺","Vest","(เวสท)","เสื้อกั๊ก","He wears a yellow vest."],["👘","Robe","(โรบ)","เสื้อคลุมอาบน้ำ","Wear a soft robe."],["🥻","Scarf","(สคาร์ฟ)","ผ้าพันคอ","Wrap a scarf around your neck."],
+["🧢","Cap","(แคพ)","หมวกแก๊ป","I wear a red cap."],["👒","Hat","(แฮท)","หมวกปีกกว้าง","She wears a sun hat."],["👑","Crown","(คราวน)","มงกุฎ","The princess wears a crown."],["🎓","Grad cap","(แกรด แคพ)","หมวกรับปริญญา","We wear a black grad cap."],
+["👟","Sneakers","(สนี-เคอะส)","รองเท้าผ้าใบ","My sneakers are fast."],["👞","Shoes","(ชูส)","รองเท้า","Put on your school shoes."],["👠","Heels","(ฮีลส)","รองเท้าส้นสูง","Mom wears red heels."],["SANDAL","Sandals","(แซน-เดิลส)","รองเท้าแตะรัดส้น","Wear sandals to the beach."],
+["👢","Boots","(บูทส)","รองเท้าบูท","Boots keep feet dry."],["🧦","Socks","(ซอคส)","ถุงเท้า","I wear white socks."],["🧤","Gloves","(กลัฟส)","ถุงมือ","Wear gloves in winter."],["👓","Glasses","(กลาส-ซิส)","แว่นตา","Grandpa wears glasses."],
+["🕶️","Sunglasses","(ซัน-กลาส-ซิส)","แว่นกันแดด","Sunglasses block the sun."],["⌚","Watch","(วอทช)","นาฬิกาข้อมือ","Look at my new watch."],["👜","Handbag","(แฮนด-แบก)","กระเป๋าถือ","Mom carries a handbag."],["🎒","Backpack","(แบค-แพค)","กระเป๋าเป้","Put books in your backpack."],
+["👛","Purse","(เพิร์ส)","กระเป๋าสตางค์","Money is in the purse."],["💍","Ring","(ริง)","แหวน","She has a gold ring."],["📿","Necklace","(เนค-เลส)","สร้อยคอ","A pretty pearl necklace."],["🎀","Ribbon","(ริบ-เบิน)","โบว์ผูกผม","Tie a pink ribbon."],
+["☂️","Umbrella","(อัม-เบรล-ลา)","ร่ม","Take an umbrella in the rain."],["🧵","Button","(บัท-เทิน)","กระดุม","Button up your shirt."],["🪡","Pocket","(พอค-คิท)","กระเป๋าเสื้อ/กางเกง","Hands in your pocket."],["🧺","Laundry","(ลอน-ดรี)","ตะกร้าซักผ้า","Wash dirty clothes."]
+];
+V[19][0]="🩴";
+document.getElementById('list').innerHTML=V.map((v,i)=>`
+<div class="card">
+  <span class="num">#${i+1}</span>
+  <div class="emo-wrap">${v[0]}</div>
+  <div class="w eng">${v[1]}</div>
+  <div class="r">${v[2]}</div>
+  <div class="m">${v[3]}</div>
+  <div class="s eng">"${v[4]}"</div>
+  <div class="btns">
+    <button class="bs" onclick="sp('${v[1]}')">🔊 คำศัพท์</button>
+    <button class="bs bs2" onclick="sp('${v[4]}')">🗣️ ประโยค</button>
+  </div>
+</div>`).join('');
+function sp(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard Maker - English Wonder Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FDF4FF,#E0F2FE);min-height:100vh;padding:18px;color:#1E293B}
+.wrap{max-width:960px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.btn-pill{text-decoration:none;background:#FFF;color:#A21CAF;padding:9px 18px;border-radius:50px;font-weight:700;border:2.5px solid #F0ABFC;box-shadow:0 4px 0 #C026D3;cursor:pointer;font-family:'Mali',sans-serif}
+.ctrl{background:#FFF;border:3px solid #F0ABFC;border-bottom:8px solid #C026D3;border-radius:24px;padding:16px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctrl select,.ctrl input{padding:9px 14px;border-radius:50px;border:2px solid #F0ABFC;font-family:'Mali',sans-serif;font-weight:700;outline:none}
+.btn-add{background:#C026D3;color:#FFF;border:none;padding:9px 18px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;cursor:pointer}
+.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.fc{
+  background:#FFF;border:3px dashed #C026D3;border-radius:22px;padding:24px 16px;
+  text-align:center;min-height:220px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;position:relative;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.fc-ico{font-size:4.5rem;line-height:1.1}
+.fc-en{font-family:'Fredoka',sans-serif;font-size:2.1rem;font-weight:700;color:#86198F}
+.fc-th{font-size:1.15rem;color:#475569;font-weight:700}
+.fc-del{position:absolute;top:8px;right:10px;background:#FEE2E2;color:#B91C1C;border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-weight:700}
+
+@page{size:A4 portrait;margin:8mm}
+@media print{
+  body{background:#FFF!important;padding:0!important}
+  .top-bar,.ctrl,.fc-del{display:none!important}
+  .cards-grid{gap:6mm!important}
+  .fc{border:2px dashed #333!important;min-height:84mm!important;height:84mm!important}
+  .fc-en{color:#000!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
+    <button class="btn-pill" style="background:#16A34A;color:#FFF;border-color:#15803D;box-shadow:0 4px 0 #166534" onclick="window.print()">🖨️ ปริ้นบัตรคำ (A4 ตัดตามเส้นประ)</button>
+  </div>
+
+  <div class="ctrl">
+    <select id="preset" onchange="loadPreset()">
+      <option value="animals">🐶 หมวดสัตว์ (Animals)</option>
+      <option value="fruits">🍎 หมวดผลไม้ (Fruits)</option>
+      <option value="colors">🎨 หมวดสี (Colors)</option>
+      <option value="school">🏫 หมวดโรงเรียน (School)</option>
+      <option value="weather">☀️ หมวดอากาศ (Weather)</option>
+    </select>
+    <input type="text" id="c-ico" placeholder="Emoji เช่น 🦁" style="width:110px">
+    <input type="text" id="c-en" placeholder="อังกฤษ เช่น Lion">
+    <input type="text" id="c-th" placeholder="คำแปล เช่น สิงโต">
+    <button class="btn-add" onclick="addCard()">+ เพิ่มการ์ด</button>
+  </div>
+
+  <div class="cards-grid" id="grid"></div>
+</div>
+
+<script>
+const PRESETS = {
+  animals:[['🐶','Dog','สุนัข'],['🐱','Cat','แมว'],['🐰','Rabbit','กระต่าย'],['🦁','Lion','สิงโต'],['🐘','Elephant','ช้าง'],['🐟','Fish','ปลา']],
+  fruits:[['🍎','Apple','แอปเปิล'],['🍌','Banana','กล้วย'],['🍊','Orange','ส้ม'],['🍉','Watermelon','แตงโม'],['🍓','Strawberry','สตรอว์เบอร์รี'],['🥭','Mango','มะม่วง']],
+  colors:[['🔴','Red','สีแดง'],['🔵','Blue','สีน้ำเงิน'],['🟢','Green','สีเขียว'],['🟡','Yellow','สีเหลือง'],['🩷','Pink','สีชมพู'],['🟣','Purple','สีม่วง']],
+  school:[['🏫','School','โรงเรียน'],['📚','Book','หนังสือ'],['✏️','Pencil','ดินสอ'],['📏','Ruler','ไม้บรรทัด'],['🎒','Bag','กระเป๋า'],['👩‍🏫','Teacher','คุณครู']],
+  weather:[['☀️','Sunny','แดดออก'],['🌧️','Rainy','ฝนตก'],['🌬️','Windy','ลมแรง'],['☁️','Cloudy','มีเมฆมาก'],['❄️','Cold','หนาว'],['🔥','Hot','ร้อน']]
+};
+let cards = [...PRESETS.animals];
+
+function loadPreset(){
+  cards = [...PRESETS[document.getElementById('preset').value]];
+  render();
+}
+function addCard(){
+  const ico = document.getElementById('c-ico').value.trim() || '⭐';
+  const en = document.getElementById('c-en').value.trim();
+  const th = document.getElementById('c-th').value.trim();
+  if(!en){ alert('กรุณากรอกคำศัพท์ภาษาอังกฤษนะครับ'); return; }
+  cards.push([ico, en, th]);
+  document.getElementById('c-ico').value='';
+  document.getElementById('c-en').value='';
+  document.getElementById('c-th').value='';
+  render();
+}
+function delCard(i){ cards.splice(i,1); render(); }
+function render(){
+  document.getElementById('grid').innerHTML = cards.map((c,i)=>`
+    <div class="fc">
+      <button class="fc-del" onclick="delCard(${i})">×</button>
+      <div class="fc-ico">${c[0]}</div>
+      <div class="fc-en">${c[1]}</div>
+      <div class="fc-th">${c[2]}</div>
+    </div>`).join('');
+}
+render();
+</script>
+</body>
+</html>

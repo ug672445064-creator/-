@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>At School 6 Games (21 Words) - Teacher Ilham Walaeh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Mali', sans-serif;
+            background: linear-gradient(180deg, #E0F2FE 0%, #FEF9C3 55%, #F0F9FF 100%);
+            color: #1E293B;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .eng { font-family: 'Fredoka', sans-serif; }
+        .container { max-width: 1020px; margin: 0 auto; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 3px solid #7DD3FC;
+            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.1);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-nav {
+            text-decoration: none;
+            background: #0284C7;
+            color: #FFF;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #0369A1;
+        }
+        .btn-nav.secondary { background: #38BDF8; color: #FFF; box-shadow: 0 4px 0 #0284C7; }
+        .btn-nav:hover { transform: translateY(-2px); }
+        .btn-nav:active { transform: translateY(2px); box-shadow: none; }
+
+        .teacher-tag {
+            background: #FEF08A;
+            color: #854D0E;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 2px dashed #FACC15;
+        }
+
+        .header-box { text-align: center; margin-bottom: 30px; }
+        .header-box h1 {
+            font-size: 2.5rem;
+            color: #0284C7;
+            text-shadow: 2px 2px 0 #BAE6FD;
+            margin-bottom: 8px;
+        }
+        .header-box p { color: #475569; font-size: 1.15rem; font-weight: 600; }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+        .game-card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 4px solid #BAE6FD;
+            border-bottom: 8px solid #7DD3FC;
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.08);
+            transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+        .game-card:hover { transform: translateY(-8px) scale(1.02); }
+        .game-icon { font-size: 4rem; margin-bottom: 10px; display: block; }
+        .game-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+        .game-desc { color: #64748B; font-size: 0.98rem; margin-bottom: 16px; min-height: 44px; }
+        .btn-play {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #FFF;
+            font-size: 1rem;
+            border: none;
+            font-family: 'Mali', sans-serif;
+            cursor: pointer;
+        }
+
+        .g1 { border-color: #38BDF8; background: #F0F9FF; }
+        .g1 .game-title { color: #0369A1; }
+        .g1 .btn-play { background: #0284C7; box-shadow: 0 4px 0 #0369A1; }
+
+        .g2 { border-color: #F472B6; background: #FDF2F8; }
+        .g2 .game-title { color: #BE185D; }
+        .g2 .btn-play { background: #DB2777; box-shadow: 0 4px 0 #9D174D; }
+
+        .g3 { border-color: #2DD4BF; background: #F0FDFA; }
+        .g3 .game-title { color: #0F766E; }
+        .g3 .btn-play { background: #0D9488; box-shadow: 0 4px 0 #115E59; }
+
+        .g4 { border-color: #4ADE80; background: #F0FDF4; }
+        .g4 .game-title { color: #15803D; }
+        .g4 .btn-play { background: #16A34A; box-shadow: 0 4px 0 #15803D; }
+
+        .g5 { border-color: #A78BFA; background: #F5F3FF; }
+        .g5 .game-title { color: #6D28D9; }
+        .g5 .btn-play { background: #7C3AED; box-shadow: 0 4px 0 #5B21B6; }
+
+        .g6 { border-color: #FB923C; background: #FFF7ED; }
+        .g6 .game-title { color: #C2410C; }
+        .g6 .btn-play { background: #EA580C; box-shadow: 0 4px 0 #C2410C; }
+
+        .arena {
+            display: none;
+            background: #FFFFFF;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            border-radius: 32px;
+            border: 4px solid #7DD3FC;
+            box-shadow: 0 15px 30px rgba(2, 132, 199, 0.15);
+            text-align: center;
+        }
+        .arena-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-close-game {
+            background: #E2E8F0;
+            color: #334155;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .score-pill {
+            background: #FEF08A;
+            color: #854D0E;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid #FACC15;
+        }
+        .q-prompt { font-size: 1.3rem; font-weight: 700; color: #334155; margin-bottom: 15px; }
+        .target-box {
+            display: inline-block;
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 12px 28px;
+            border-radius: 22px;
+            border: 3px dashed #38BDF8;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 10px 0 16px;
+        }
+        .clue-box {
+            display: inline-block;
+            background: #FCE7F3;
+            color: #BE185D;
+            padding: 16px 24px;
+            border-radius: 22px;
+            border: 3px dashed #F472B6;
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 10px 0 16px;
+        }
+        .big-display { font-size: 5.5rem; margin: 12px 0; display: block; }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 18px 0;
+        }
+        .opt-btn {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 16px;
+            border-radius: 22px;
+            border: 3px solid #BAE6FD;
+            background: #F0F9FF;
+            color: #0369A1;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .opt-btn.emoji-opt { font-size: 3.6rem; padding: 14px; }
+        .opt-btn:hover { transform: scale(1.03); background: #E0F2FE; }
+        .opt-btn.correct { background: #4ADE80 !important; border-color: #16A34A !important; color: #FFF !important; }
+        .opt-btn.wrong { background: #F87171 !important; border-color: #DC2626 !important; color: #FFF !important; }
+
+        .tf-btn-yes { background: #DCFCE7; border-color: #4ADE80; color: #15803D; font-size: 1.5rem; }
+        .tf-btn-no { background: #FEE2E2; border-color: #F87171; color: #B91C1C; font-size: 1.5rem; }
+
+        .btn-listen-big {
+            background: #0D9488;
+            color: #FFF;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #115E59;
+            margin: 8px 0 16px;
+        }
+        .btn-listen-big:active { transform: translateY(3px); box-shadow: none; }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 18px 0;
+        }
+        .mem-card {
+            height: 95px;
+            border-radius: 20px;
+            border: 3px solid #7DD3FC;
+            background: #0284C7;
+            color: #FFF;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s;
+            user-select: none;
+            padding: 6px;
+        }
+        .mem-card.flipped { background: #FFF; color: #1E293B; border-color: #38BDF8; transform: scale(1.03); }
+        .mem-card.matched { background: #E0F2FE; color: #0369A1; border-color: #0284C7; cursor: default; }
+        .mem-text { font-family: 'Fredoka', sans-serif; font-size: 0.92rem; word-break: break-word; }
+        .mem-emoji { font-size: 2.8rem; }
+
+        .answer-slots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            min-height: 56px;
+            margin: 15px 0;
+            padding: 10px;
+            background: #F8FAFC;
+            border-radius: 20px;
+            border: 2px dashed #94A3B8;
+        }
+        .letter-pool {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+        .letter-tile {
+            width: 44px;
+            height: 44px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            border-radius: 12px;
+            border: none;
+            background: #7C3AED;
+            color: #FFF;
+            box-shadow: 0 4px 0 #5B21B6;
+            cursor: pointer;
+        }
+        .letter-tile.slot-tile { background: #0284C7; box-shadow: 0 4px 0 #0369A1; }
+        .letter-tile:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
+        .btn-clear {
+            background: #FACC15;
+            color: #713F12;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .feedback { font-size: 1.25rem; font-weight: 700; min-height: 35px; margin: 12px 0; }
+        .btn-next {
+            display: none;
+            background: #0284C7;
+            color: #FFF;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-family: 'Mali', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #0369A1;
+        }
+        @media (max-width: 520px) {
+            .memory-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div class="nav-group">
+                <a href="index.html" class="btn-nav">🏠 หน้าหลัก</a>
+                <a href="unit5.html" class="btn-nav secondary">📖 บทเรียน Unit 5</a>
+            </div>
+            <span class="teacher-tag">👩‍🏫 Teacher Ilham Walaeh</span>
+        </div>
+
+        <div class="header-box">
+            <h1 class="eng">🏫 At School — 6 Fun Games</h1>
+            <p>สนุกกับ 6 เกมสลับแนวฝึกคำศัพท์ในโรงเรียน 21 คำ เล่นสุ่มโจทย์ได้เรื่อยๆ เลือกเล่นได้เลยจ้า!</p>
+        </div>
+
+        <!-- เมนูเลือก 6 เกม -->
+        <div class="game-grid" id="gameMenu">
+            <div class="game-card g1" onclick="openGame(1)">
+                <span class="game-icon">🃏</span>
+                <div class="game-title eng">1. Flip & Match</div>
+                <div class="game-desc">พลิกแผ่นป้ายจับคู่ภาพสิ่งของในโรงเรียนกับคำศัพท์ให้ครบ 6 คู่</div>
+                <button class="btn-play">เล่นเกมที่ 1 🚀</button>
+            </div>
+
+            <div class="game-card g2" onclick="openGame(2)">
+                <span class="game-icon">🕵️</span>
+                <div class="game-title eng">2. School Riddle</div>
+                <div class="game-desc">อ่านคำใบ้ลักษณะและหน้าที่ใช้งานแล้วทายว่าเป็นสิ่งใด</div>
+                <button class="btn-play">เล่นเกมที่ 2 🚀</button>
+            </div>
+
+            <div class="game-card g3" onclick="openGame(3)">
+                <span class="game-icon">🎧</span>
+                <div class="game-title eng">3. Listen & Pick</div>
+                <div class="game-desc">กดฟังเสียงคำศัพท์ภาษาอังกฤษแล้วเลือกภาพให้ถูกต้อง</div>
+                <button class="btn-play">เล่นเกมที่ 3 🚀</button>
+            </div>
+
+            <div class="game-card g4" onclick="openGame(4)">
+                <span class="game-icon">✅</span>
+                <div class="game-title eng">4. True or False?</div>
+                <div class="game-desc">ดูภาพกับคำศัพท์ว่าตรงกันหรือไม่ (ใช่ หรือ ไม่ใช่)</div>
+                <button class="btn-play">เล่นเกมที่ 4 🚀</button>
+            </div>
+
+            <div class="game-card g5" onclick="openGame(5)">
+                <span class="game-icon">🔤</span>
+                <div class="game-title eng">5. School Spelling</div>
+                <div class="game-desc">คลิกเรียงตัวอักษรภาษาอังกฤษให้เป็นคำศัพท์ที่ถูกต้อง</div>
+                <button class="btn-play">เล่นเกมที่ 5 🚀</button>
+            </div>
+
+            <div class="game-card g6" onclick="openGame(6)">
+                <span class="game-icon">🧩</span>
+                <div class="game-title eng">6. Missing Letter</div>
+                <div class="game-desc">เลือกตัวอักษรที่หายไปมาเติมคำศัพท์ให้สมบูรณ์</div>
+                <button class="btn-play">เล่นเกมที่ 6 🚀</button>
+            </div>
+        </div>
+
+        <!-- สนามเล่นเกม -->
+        <div class="arena" id="gameArena">
+            <div class="arena-top">
+                <button class="btn-close-game" onclick="backToMenu()">⬅️ เลือกเกมอื่น</button>
+                <div class="score-pill" id="scorePill">⭐ คะแนน: 0</div>
+            </div>
+            <div id="gameContent"></div>
+            <div class="feedback" id="feedbackText"></div>
+            <button class="btn-next" id="nextBtn" onclick="nextRound()">ข้อถัดไป ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        const schoolList = [
+            { emoji: "🏫", word: "SCHOOL", clean: "SCHOOL", th: "โรงเรียน", clue: "A big place where students come to learn and play with friends." },
+            { emoji: "👩‍🏫", word: "TEACHER", clean: "TEACHER", th: "คุณครู", clue: "A kind person who teaches students in the classroom." },
+            { emoji: "🧑‍🎓", word: "STUDENT", clean: "STUDENT", th: "นักเรียน", clue: "A boy or girl who studies and learns at school." },
+            { emoji: "🚪", word: "CLASSROOM", clean: "CLASSROOM", th: "ห้องเรียน", clue: "The room at school where you sit at a desk and study." },
+            { emoji: "📚", word: "BOOK", clean: "BOOK", th: "หนังสือ", clue: "I have many pages with stories and pictures for you to read." },
+            { emoji: "📓", word: "NOTEBOOK", clean: "NOTEBOOK", th: "สมุดจดบันทึก", clue: "I have blank or lined pages for writing your homework." },
+            { emoji: "✏️", word: "PENCIL", clean: "PENCIL", th: "ดินสอ", clue: "You write or draw with me, and you can erase my marks." },
+            { emoji: "🖊️", word: "PEN", clean: "PEN", th: "ปากกา", clue: "I use blue, black, or red ink to write on paper." },
+            { emoji: "🧽", word: "ERASER", clean: "ERASER", th: "ยางลบ", clue: "I rub away pencil mistakes on your paper." },
+            { emoji: "📏", word: "RULER", clean: "RULER", th: "ไม้บรรทัด", clue: "I am long and straight, used to measure and draw straight lines." },
+            { emoji: "🎒", word: "SCHOOL BAG", clean: "SCHOOLBAG", th: "กระเป๋านักเรียน", clue: "You carry your books, notebooks, and pencil case inside me." },
+            { emoji: "🖍️", word: "CRAYON", clean: "CRAYON", th: "สีเทียน", clue: "I am a stick of colored wax used for drawing and coloring." },
+            { emoji: "✂️", word: "SCISSORS", clean: "SCISSORS", th: "กรรไกร", clue: "I have two sharp blades used for cutting paper." },
+            { emoji: "🧴", word: "GLUE", clean: "GLUE", th: "กาว", clue: "I am sticky and used to stick paper together." },
+            { emoji: "🪑", word: "CHAIR", clean: "CHAIR", th: "เก้าอี้", clue: "I have four legs and a back. You sit on me in class." },
+            { emoji: "🪵", word: "DESK", clean: "DESK", th: "โต๊ะเรียน", clue: "A table at school where you put your books and write." },
+            { emoji: "🟩", word: "BLACKBOARD", clean: "BLACKBOARD", th: "กระดานดำ", clue: "A large board on the wall where the teacher writes lessons." },
+            { emoji: "🗺️", word: "MAP", clean: "MAP", th: "แผนที่", clue: "I show countries, oceans, and cities on paper." },
+            { emoji: "🌍", word: "GLOBE", clean: "GLOBE", th: "ลูกโลกจำลอง", clue: "I am a round model of planet Earth on a stand." },
+            { emoji: "📖", word: "LIBRARY", clean: "LIBRARY", th: "ห้องสมุด", clue: "A quiet room full of books that students can borrow and read." },
+            { emoji: "🚌", word: "SCHOOL BUS", clean: "SCHOOLBUS", th: "รถโรงเรียน", clue: "A big yellow vehicle that takes students to school and home." }
+        ];
+
+        let activeGame = 1, score = 0, currentItem = null, answered = false;
+        let memCards = [], flippedCards = [], matchedPairs = 0, lockBoard = false;
+        let isMatchPair = true, userLetters = [], scrambledPool = [], missingChar = '';
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text.toLowerCase());
+            msg.lang = 'en-US'; msg.rate = 0.85;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function openGame(gameNum) {
+            activeGame = gameNum; score = 0; updateScore();
+            document.getElementById('gameMenu').style.display = 'none';
+            document.getElementById('gameArena').style.display = 'block';
+            nextRound();
+        }
+
+        function backToMenu() {
+            window.speechSynthesis.cancel();
+            document.getElementById('gameArena').style.display = 'none';
+            document.getElementById('gameMenu').style.display = 'grid';
+        }
+
+        function updateScore() { document.getElementById('scorePill').innerText = `⭐ คะแนน: ${score}`; }
+        function getRandomItems(count) { return [...schoolList].sort(() => Math.random() - 0.5).slice(0, count); }
+
+        function nextRound() {
+            answered = false;
+            document.getElementById('feedbackText').innerText = '';
+            document.getElementById('nextBtn').style.display = 'none';
+
+            const choices = getRandomItems(4);
+            currentItem = choices[0];
+            const shuffledChoices = [...choices].sort(() => Math.random() - 0.5);
+            const content = document.getElementById('gameContent');
+
+            if (activeGame === 1) {
+                initMemoryGame();
+            } else if (activeGame === 2) {
+                content.innerHTML = `
+                    <div class="q-prompt">🕵️ ฉันคืออะไรในโรงเรียน? อ่านคำใบ้แล้วทายดูสิ!</div>
+                    <div class="clue-box eng">"${currentItem.clue}"</div><br>
+                    <button class="btn-listen-big" onclick="speak('${currentItem.clue}')">🔊 ฟังเสียงคำใบ้</button>
+                    <div class="options-grid">
+                        ${shuffledChoices.map(c => `<button class="opt-btn" data-word="${c.word}" onclick="checkChoice(this, '${c.word}')">${c.emoji} ${c.word}</button>`).join('')}
+                    </div>`;
+                setTimeout(() => speak(currentItem.clue), 300);
+            } else if (activeGame === 3) {
+                content.innerHTML = `
+                    <div class="q-prompt">🎧 กดฟังเสียง แล้วเลือกภาพให้ตรงกัน!</div>
+                    <button class="btn-listen-big" onclick="speak('This is a ${currentItem.word}')">🔊 กดฟังเสียงคำศัพท์</button>
+                    <div class="options-grid">
+                        ${shuffledChoices.map(c => `<button class="opt-btn emoji-opt" data-word="${c.word}" onclick="checkChoice(this, '${c.word}')">${c.emoji}</button>`).join('')}
+                    </div>`;
+                setTimeout(() => speak('This is a ' + currentItem.word), 300);
+            } else if (activeGame === 4) {
+                isMatchPair = Math.random() < 0.5;
+                const shownWord = isMatchPair ? currentItem.word : choices[1].word;
+                content.innerHTML = `
+                    <div class="q-prompt">✅ ภาพกับคำศัพท์ด้านล่าง "ตรงกัน" หรือไม่?</div>
+                    <span class="big-display">${currentItem.emoji}</span>
+                    <div class="target-box eng">${shownWord}</div>
+                    <div class="options-grid">
+                        <button class="opt-btn tf-btn-yes" onclick="checkTF(this, true)">✅ YES (ใช่)</button>
+                        <button class="opt-btn tf-btn-no" onclick="checkTF(this, false)">❌ NO (ไม่ใช่)</button>
+                    </div>`;
+                setTimeout(() => speak(shownWord), 300);
+            } else if (activeGame === 5) {
+                userLetters = [];
+                scrambledPool = currentItem.clean.split('').map((ch, idx) => ({ ch, idx, used: false })).sort(() => Math.random() - 0.5);
+                renderScramble();
+            } else if (activeGame === 6) {
+                const chars = currentItem.clean.split('');
+                const hideIdx = Math.floor(Math.random() * chars.length);
+                missingChar = chars[hideIdx]; chars[hideIdx] = '_';
+                const wrongLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('').filter(l => l !== missingChar).sort(() => Math.random() - 0.5).slice(0, 3);
+                const letterOptions = [missingChar, ...wrongLetters].sort(() => Math.random() - 0.5);
+                content.innerHTML = `
+                    <div class="q-prompt">🧩 ตัวอักษรตัวไหนหายไปเอ่ย? (${currentItem.th})</div>
+                    <span class="big-display">${currentItem.emoji}</span>
+                    <div class="target-box eng" style="letter-spacing: 3px;">${chars.join(' ')}</div>
+                    <div class="options-grid">
+                        ${letterOptions.map(ch => `<button class="opt-btn" data-char="${ch}" onclick="checkMissing(this, '${ch}')">${ch}</button>`).join('')}
+                    </div>`;
+                setTimeout(() => speak(currentItem.word), 300);
+            }
+        }
+
+        function initMemoryGame() {
+            const pairItems = getRandomItems(6);
+            memCards = [];
+            pairItems.forEach(item => {
+                memCards.push({ id: item.word, type: 'emoji', display: item.emoji, matched: false, flipped: false });
+                memCards.push({ id: item.word, type: 'word', display: item.word, matched: false, flipped: false });
+            });
+            memCards.sort(() => Math.random() - 0.5);
+            flippedCards = []; matchedPairs = 0; lockBoard = false;
+            renderMemoryBoard();
+        }
+
+        function renderMemoryBoard() {
+            document.getElementById('gameContent').innerHTML = `
+                <div class="q-prompt">🃏 พลิกแผ่นป้ายจับคู่ภาพกับคำศัพท์ให้ครบ 6 คู่!</div>
+                <div class="memory-grid">
+                    ${memCards.map((card, idx) => `
+                        <div class="mem-card ${card.flipped ? 'flipped' : ''} ${card.matched ? 'matched' : ''}" onclick="flipCard(${idx})">
+                            ${(card.flipped || card.matched) ? (card.type === 'emoji' ? `<span class="mem-emoji">${card.display}</span>` : `<span class="mem-text">${card.display}</span>`) : '❓'}
+                        </div>`).join('')}
+                </div>`;
+        }
+
+        function flipCard(idx) {
+            if (lockBoard) return;
+            const card = memCards[idx];
+            if (card.flipped || card.matched) return;
+            card.flipped = true; flippedCards.push(card);
+            if (card.type === 'word') speak(card.display);
+            renderMemoryBoard();
+
+            if (flippedCards.length === 2) {
+                lockBoard = true;
+                const [c1, c2] = flippedCards;
+                if (c1.id === c2.id) {
+                    c1.matched = c2.matched = true; matchedPairs++; score += 10; updateScore(); speak(c1.id);
+                    flippedCards = []; lockBoard = false; renderMemoryBoard();
+                    if (matchedPairs === 6) {
+                        const feedback = document.getElementById('feedbackText');
+                        feedback.innerHTML = '🎉 สุดยอดไปเลย! พลิกจับคู่ครบทั้งหมด 6 คู่แล้ว!';
+                        feedback.style.color = '#16A34A';
+                        const nextBtn = document.getElementById('nextBtn');
+                        nextBtn.innerText = '🔄 เล่นกระดานใหม่'; nextBtn.style.display = 'inline-block';
+                    }
+                } else {
+                    setTimeout(() => { c1.flipped = c2.flipped = false; flippedCards = []; lockBoard = false; renderMemoryBoard(); }, 850);
+                }
+            }
+        }
+
+        function checkChoice(btn, selectedWord) {
+            if (answered) return; answered = true; speak(selectedWord);
+            const feedback = document.getElementById('feedbackText');
+            if (selectedWord === currentItem.word) {
+                btn.classList.add('correct'); score += 10; updateScore();
+                feedback.innerHTML = `🎉 เก่งมาก! "${currentItem.word}" แปลว่า ${currentItem.th}`;
+                feedback.style.color = '#16A34A';
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = `💡 ยังไม่ถูกนะ คำตอบที่ถูกต้องคือ ${currentItem.emoji} ${currentItem.word} (${currentItem.th})`;
+                feedback.style.color = '#DC2626';
+                document.querySelectorAll('.opt-btn').forEach(b => { if (b.dataset.word === currentItem.word) b.classList.add('correct'); });
+            }
+            const nextBtn = document.getElementById('nextBtn'); nextBtn.innerText = 'ข้อถัดไป ➡️'; nextBtn.style.display = 'inline-block';
+        }
+
+        function checkTF(btn, userSaysTrue) {
+            if (answered) return; answered = true;
+            const feedback = document.getElementById('feedbackText');
+            if (userSaysTrue === isMatchPair) {
+                btn.classList.add('correct'); score += 10; updateScore();
+                feedback.innerHTML = `🎉 ถูกต้อง! คำนี้คือ ${currentItem.emoji} ${currentItem.word} (${currentItem.th})`;
+                feedback.style.color = '#16A34A';
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = `💡 ผิดจ้า คำนี้คือ ${currentItem.emoji} ${currentItem.word} (${currentItem.th})`;
+                feedback.style.color = '#DC2626';
+            }
+            speak(currentItem.word);
+            const nextBtn = document.getElementById('nextBtn'); nextBtn.innerText = 'ข้อถัดไป ➡️'; nextBtn.style.display = 'inline-block';
+        }
+
+        function renderScramble() {
+            document.getElementById('gameContent').innerHTML = `
+                <div class="q-prompt">🔤 เรียงตัวอักษรให้ตรงกับคำศัพท์ (${currentItem.th})</div>
+                <span class="big-display">${currentItem.emoji}</span>
+                <div class="answer-slots">${userLetters.map((item, i) => `<button class="letter-tile slot-tile" onclick="removeLetter(${i})">${item.ch}</button>`).join('')}</div>
+                <button class="btn-clear" onclick="clearLetters()">🔄 ล้างตัวอักษร</button>
+                <div class="letter-pool">${scrambledPool.map((item, i) => `<button class="letter-tile" ${item.used ? 'disabled' : ''} onclick="pickLetter(${i})">${item.ch}</button>`).join('')}</div>`;
+        }
+
+        function pickLetter(poolIndex) {
+            if (answered) return;
+            const item = scrambledPool[poolIndex];
+            if (item.used) return;
+            item.used = true; userLetters.push(item); renderScramble();
+            if (userLetters.length === currentItem.clean.length) {
+                const attempt = userLetters.map(x => x.ch).join('');
+                const feedback = document.getElementById('feedbackText');
+                if (attempt === currentItem.clean) {
+                    answered = true; score += 10; updateScore(); speak(currentItem.word);
+                    feedback.innerHTML = `🎉 ยอดเยี่ยม! สะกดคำว่า "${currentItem.word}" ได้ถูกต้อง!`;
+                    feedback.style.color = '#16A34A';
+                    const nextBtn = document.getElementById('nextBtn'); nextBtn.innerText = 'ข้อถัดไป ➡️'; nextBtn.style.display = 'inline-block';
+                } else {
+                    feedback.innerHTML = '❌ ยังเรียงไม่ถูก ลองกดล้างตัวอักษรแล้วลองใหม่นะ!';
+                    feedback.style.color = '#DC2626';
+                }
+            }
+        }
+
+        function removeLetter(slotIndex) { if (!answered) { userLetters.splice(slotIndex, 1)[0].used = false; document.getElementById('feedbackText').innerText = ''; renderScramble(); } }
+        function clearLetters() { if (!answered) { userLetters = []; scrambledPool.forEach(item => item.used = false); document.getElementById('feedbackText').innerText = ''; renderScramble(); } }
+
+        function checkMissing(btn, chosenChar) {
+            if (answered) return; answered = true;
+            const feedback = document.getElementById('feedbackText');
+            if (chosenChar === missingChar) {
+                btn.classList.add('correct'); score += 10; updateScore();
+                feedback.innerHTML = `🎉 เก่งมาก! คำที่สมบูรณ์คือ "${currentItem.word}" (${currentItem.th})`;
+                feedback.style.color = '#16A34A';
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = `💡 ตัวอักษรที่หายไปคือ "${missingChar}" (${currentItem.word})`;
+                feedback.style.color = '#DC2626';
+                document.querySelectorAll('.opt-btn').forEach(b => { if (b.dataset.char === missingChar) b.classList.add('correct'); });
+            }
+            speak(currentItem.word);
+            const nextBtn = document.getElementById('nextBtn'); nextBtn.innerText = 'ข้อถัดไป ➡️'; nextBtn.style.display = 'inline-block';
+        }
+    </script>
+</body>
+</html>

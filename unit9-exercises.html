@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 9: My School & Classroom - 12 Full A4 Worksheets</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Fredoka', 'Mali', sans-serif;
+    background: linear-gradient(180deg, #FCE7F3 0%, #FFF1F2 50%, #FEFCE8 100%);
+    color: #1E293B;
+    padding: 20px 14px 60px;
+  }
+
+  /* แถบปุ่มด้านบน */
+  .top-bar {
+    max-width: 820px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    background: #FFF;
+    color: #BE185D;
+    border: 2.5px solid #F9A8D4;
+    box-shadow: 0 4px 0 #DB2777;
+    padding: 9px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-print {
+    background: #DB2777;
+    color: #FFF;
+    border-color: #DB2777;
+    box-shadow: 0 4px 0 #9D174D;
+  }
+
+  /* กล่องเมนูเลือกใบงาน 1-12 (ไม่พิมพ์ออกกระดาษ) */
+  .nav-hub {
+    max-width: 820px;
+    margin: 0 auto 28px;
+    background: #FFFFFF;
+    border: 4px solid #F9A8D4;
+    border-bottom: 8px solid #DB2777;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 24px rgba(219,39,119,0.12);
+  }
+  .nav-hub h1 { text-align: center; color: #DB2777; font-size: 1.75rem; margin-bottom: 4px; }
+  .nav-hub p { text-align: center; color: #64748B; font-size: 0.95rem; font-weight: 600; margin-bottom: 16px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hub-box {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    text-decoration: none; background: #FDF2F8; border: 2.5px solid #FBCFE8;
+    border-bottom: 5px solid #F472B6; border-radius: 16px; padding: 10px 8px; color: #9D174D;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .hub-box:hover { transform: translateY(-4px); background: #FCE7F3; border-color: #EC4899; }
+  .hub-num { background: #DB2777; color: #FFF; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 4px; }
+  .hub-ico { font-size: 1.5rem; margin-bottom: 2px; }
+  .hub-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+
+  .back-top {
+    font-size: 0.8rem; color: #BE185D; text-decoration: none; font-weight: 700;
+    background: #FCE7F3; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* หน้ากระดาษ A4 เต็มแผ่นพอดี */
+  .page {
+    background: #FFF;
+    width: 100%;
+    max-width: 794px;
+    min-height: 1120px;
+    margin: 0 auto 34px;
+    padding: 30px 36px 24px;
+    border: 4px solid #F9A8D4;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(219,39,119,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  .page-top { width: 100%; }
+
+  /* หัวกระดาษ + กล่องใส่คะแนนมุมขวาบน */
+  .a4-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3.5px dashed #F9A8D4;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .ws-pill {
+    display: inline-block;
+    background: #FCE7F3;
+    color: #BE185D;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+    border: 1.5px solid #F9A8D4;
+  }
+  .a4-title-wrap h2 { font-size: 1.7rem; color: #DB2777; line-height: 1.2; }
+  .a4-title-wrap p { color: #64748B; font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+
+  /* กล่องใส่คะแนนมุมขวาบน */
+  .score-corner {
+    border: 3px solid #DB2777;
+    background: #FDF2F8;
+    border-radius: 16px;
+    padding: 8px 18px;
+    text-align: center;
+    min-width: 125px;
+    box-shadow: 0 4px 0 #DB2777;
+  }
+  .score-corner small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #BE185D;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .score-corner strong {
+    font-size: 1.25rem;
+    color: #831843;
+    white-space: nowrap;
+  }
+
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #FDF2F8;
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    border: 2px solid #FBCFE8;
+  }
+
+  /* พื้นที่กิจกรรมขยายเต็มแผ่น A4 */
+  .activities-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .act-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2.5px solid #FBCFE8;
+    border-radius: 18px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+  }
+  .act-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #DB2777;
+    color: #FFF;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .inst { font-size: 1.04rem; font-weight: 700; color: #9D174D; margin-bottom: 10px; }
+  .content { font-size: 1.1rem; line-height: 2.05; }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #FEF9C3;
+    padding: 9px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    justify-content: center;
+    border: 2px dashed #FACC15;
+  }
+  .word-bank span {
+    background: #FFF;
+    padding: 3px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #EAB308;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .line { display: inline-block; border-bottom: 2px dotted #64748B; min-width: 125px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .draw-box {
+    height: 190px;
+    border: 3px dashed #F9A8D4;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    margin: 8px 0;
+    font-size: 1.08rem;
+  }
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 14px;
+    border: 2px solid #FCE7F3;
+    border-radius: 10px;
+    margin-bottom: 7px;
+  }
+  .story-box {
+    background: #FDF2F8;
+    border: 2px dashed #F472B6;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1.12rem;
+    line-height: 1.9;
+  }
+
+  .page-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 2px dashed #FBCFE8;
+    font-size: 0.88rem;
+    color: #64748B;
+    font-weight: 600;
+  }
+
+  @media (max-width: 680px) {
+    .hub-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .page { min-height: auto; padding: 20px 16px; }
+  }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .top-bar, .nav-hub, .back-top { display: none !important; }
+    .page {
+      border: 2.5px solid #DB2777;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      height: 280mm;
+      min-height: 280mm;
+      max-width: 100%;
+      padding: 20px 26px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="top">
+  <a href="exercises.html" class="btn">← Back to All Units</a>
+  <button class="btn btn-print" onclick="window.print()">🖨️ Print All 12 Worksheets (A4)</button>
+</div>
+
+<!-- ========== กล่องเมนูเลือกใบงาน 1–12 ========== -->
+<div class="nav-hub">
+  <h1>🏫 Unit 9: My School & Classroom</h1>
+  <p>Select a worksheet box below to jump right to it • 12 Full A4 Worksheets (3 Activities Each)</p>
+  <div class="hub-grid">
+    <a href="#ws1" class="hub-box"><span class="hub-num">WS 1</span><span class="hub-ico">✏️</span><span class="hub-title">Classroom Objects</span></a>
+    <a href="#ws2" class="hub-box"><span class="hub-num">WS 2</span><span class="hub-ico">🎒</span><span class="hub-title">In My Backpack</span></a>
+    <a href="#ws3" class="hub-box"><span class="hub-num">WS 3</span><span class="hub-ico">🏫</span><span class="hub-title">Places at School</span></a>
+    <a href="#ws4" class="hub-box"><span class="hub-num">WS 4</span><span class="hub-ico">🔤</span><span class="hub-title">Missing Letters</span></a>
+    <a href="#ws5" class="hub-box"><span class="hub-num">WS 5</span><span class="hub-ico">📚</span><span class="hub-title">School Subjects</span></a>
+    <a href="#ws6" class="hub-box"><span class="hub-num">WS 6</span><span class="hub-ico">🔢</span><span class="hub-title">Count the Items</span></a>
+    <a href="#ws7" class="hub-box"><span class="hub-num">WS 7</span><span class="hub-ico">📍</span><span class="hub-title">In / On / Under</span></a>
+    <a href="#ws8" class="hub-box"><span class="hub-num">WS 8</span><span class="hub-ico">🙋</span><span class="hub-title">Classroom Rules</span></a>
+    <a href="#ws9" class="hub-box"><span class="hub-num">WS 9</span><span class="hub-ico">✅</span><span class="hub-title">True or False</span></a>
+    <a href="#ws10" class="hub-box"><span class="hub-num">WS 10</span><span class="hub-ico">🧩</span><span class="hub-title">School Riddles</span></a>
+    <a href="#ws11" class="hub-box"><span class="hub-num">WS 11</span><span class="hub-ico">📖</span><span class="hub-title">Reading Story</span></a>
+    <a href="#ws12" class="hub-box"><span class="hub-num">WS 12</span><span class="hub-ico">🎨</span><span class="hub-title">Draw My Classroom</span></a>
+  </div>
+</div>
+
+<!-- ========== WORKSHEET 1 ========== -->
+<div class="page" id="ws1">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 1 / 12</span>
+        <h2>✏️ Classroom Objects</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Trace & Copy</span>
+      <div class="inst">Write each classroom word 2 times neatly.</div>
+      <div class="content grid2">
+        <div>1. pencil : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>2. book : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>3. ruler : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>4. eraser : <span class="line"></span></div><div><span class="line"></span></div>
+        <div>5. chair : <span class="line"></span></div><div><span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Picture & Word</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. ✏️</span><span>( &nbsp;&nbsp; ) book</span></div>
+        <div class="match-row"><span>2. 📖</span><span>( &nbsp;&nbsp; ) chair</span></div>
+        <div class="match-row"><span>3. 📏</span><span>( &nbsp;&nbsp; ) pencil</span></div>
+        <div class="match-row"><span>4. 🪑</span><span>( &nbsp;&nbsp; ) backpack</span></div>
+        <div class="match-row"><span>5. 🎒</span><span>( &nbsp;&nbsp; ) ruler</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the School Object</span>
+      <div class="inst">Find and circle the classroom object in each line.</div>
+      <div class="content">
+        <p>1. lion &nbsp;&nbsp;&nbsp;&nbsp; <b>pencil</b> &nbsp;&nbsp;&nbsp;&nbsp; apple &nbsp;&nbsp;&nbsp;&nbsp; sunny</p>
+        <p>2. milk &nbsp;&nbsp;&nbsp;&nbsp; dog &nbsp;&nbsp;&nbsp;&nbsp; <b>ruler</b> &nbsp;&nbsp;&nbsp;&nbsp; rainy</p>
+        <p>3. <b>eraser</b> &nbsp;&nbsp;&nbsp;&nbsp; banana &nbsp;&nbsp;&nbsp;&nbsp; cat &nbsp;&nbsp;&nbsp;&nbsp; bed</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 2 ========== -->
+<div class="page" id="ws2">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 2 / 12</span>
+        <h2>🎒 In My Backpack</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write what you use for each action.</div>
+      <div class="word-bank"><span>pencil</span><span>eraser</span><span>scissors</span><span>glue</span></div>
+      <div class="content">
+        <p>1. I write with a <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. I erase mistakes with an <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. I cut paper with <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. I stick paper with <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check What Is in Your Bag</span>
+      <div class="inst">Put a ✓ in front of the items in your school bag today.</div>
+      <div class="content grid2">
+        <div>☐ pencil case</div><div>☐ notebook</div>
+        <div>☐ ruler</div><div>☐ crayons</div>
+        <div>☐ water bottle</div><div>☐ storybook</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>In my backpack, I have a <span class="line" style="min-width:160px;"></span> and a <span class="line" style="min-width:160px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 3 ========== -->
+<div class="page" id="ws3">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 3 / 12</span>
+        <h2>🏫 Places at School</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Write the correct school place.</div>
+      <div class="word-bank"><span>library</span><span>canteen</span><span>playground</span><span>classroom</span></div>
+      <div class="content">
+        <p>1. I read quiet books in the <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. I eat lunch at the <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. I play on the slide at the <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. I study with my teacher in the <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match Activity & Place</span>
+      <div class="content">
+        <div class="match-row"><span>1. Play soccer</span><span>( &nbsp;&nbsp; ) art room</span></div>
+        <div class="match-row"><span>2. Paint a picture</span><span>( &nbsp;&nbsp; ) music room</span></div>
+        <div class="match-row"><span>3. Sing a song</span><span>( &nbsp;&nbsp; ) field / playground</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Your Favorite Place</span>
+      <div class="content">
+        <p>My favorite place at school is the <span class="line" style="min-width:180px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 4 ========== -->
+<div class="page" id="ws4">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 4 / 12</span>
+        <h2>🔤 Missing Letters & Spelling</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Fill in the Missing Letter</span>
+      <div class="inst">Complete each school word.</div>
+      <div class="content grid2">
+        <div>1. B _ _ K</div><div>2. D _ S K</div>
+        <div>3. P _ N</div><div>4. B _ G</div>
+        <div>5. R _ L E R</div><div>6. C H _ I R</div>
+        <div>7. P _ N C I L</div><div>8. S C H _ _ L</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Unscramble the Words</span>
+      <div class="inst">Put the letters in the correct order.</div>
+      <div class="content grid2">
+        <div>1. K - O - O - B → <span class="line"></span></div>
+        <div>2. N - E - P → <span class="line"></span></div>
+        <div>3. G - A - B → <span class="line"></span></div>
+        <div>4. K - S - E - D → <span class="line"></span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Circle the Correct Spelling</span>
+      <div class="content">
+        <p>1. ( <b>teacher</b> / <b>techer</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 2. ( <b>eraser</b> / <b>erazer</b> )</p>
+        <p>3. ( <b>library</b> / <b>libary</b> ) &nbsp;&nbsp;&nbsp;&nbsp; 4. ( <b>crayon</b> / <b>craion</b> )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 5 ========== -->
+<div class="page" id="ws5">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 5 / 12</span>
+        <h2>📚 School Subjects</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Match the Subject</span>
+      <div class="inst">Write the correct number (1–5) inside the brackets.</div>
+      <div class="content">
+        <div class="match-row"><span>1. ➕ 1 + 2 = 3</span><span>( &nbsp;&nbsp; ) Art</span></div>
+        <div class="match-row"><span>2. 🎨 Paint & draw</span><span>( &nbsp;&nbsp; ) Music</span></div>
+        <div class="match-row"><span>3. 🎵 Sing & piano</span><span>( &nbsp;&nbsp; ) Math</span></div>
+        <div class="match-row"><span>4. 🔤 A, B, C, Hello!</span><span>( &nbsp;&nbsp; ) P.E. (Sports)</span></div>
+        <div class="match-row"><span>5. ⚽ Run & play ball</span><span>( &nbsp;&nbsp; ) English</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle Yes or No</span>
+      <div class="content grid2">
+        <div>1. Do you like English? ( Yes / No )</div>
+        <div>2. Do you like Art? ( Yes / No )</div>
+        <div>3. Do you like Math? ( Yes / No )</div>
+        <div>4. Do you like Music? ( Yes / No )</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: My Favorite Subject</span>
+      <div class="content">
+        <p>My favorite school subject is <span class="line" style="min-width:180px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 6 ========== -->
+<div class="page" id="ws6">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 6 / 12</span>
+        <h2>🔢 Count the Classroom Items</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 12</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Count & Write</span>
+      <div class="inst">Count the emojis and write the number word.</div>
+      <div class="content">
+        <p>1. ✏️✏️✏️ → <span class="line" style="min-width:150px;"></span> pencils</p>
+        <p>2. 📖📖 → <span class="line" style="min-width:150px;"></span> books</p>
+        <p>3. 🎒🎒🎒🎒 → <span class="line" style="min-width:150px;"></span> bags</p>
+        <p>4. 📏📏📏📏📏 → <span class="line" style="min-width:150px;"></span> rulers</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Singular or Plural?</span>
+      <div class="inst">Circle the correct word.</div>
+      <div class="content">
+        <p>1. I have one ( <b>pen</b> / <b>pens</b> ).</p>
+        <p>2. There are four ( <b>chair</b> / <b>chairs</b> ).</p>
+        <p>3. She has two ( <b>eraser</b> / <b>erasers</b> ).</p>
+        <p>4. He has a ( <b>book</b> / <b>books</b> ).</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Add -s to Make Plural</span>
+      <div class="content grid2">
+        <div>1. one ruler → two <span class="line"></span></div>
+        <div>2. one desk → three <span class="line"></span></div>
+        <div>3. one bag → four <span class="line"></span></div>
+        <div>4. one pencil → five <span class="line"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 7 ========== -->
+<div class="page" id="ws7">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 7 / 12</span>
+        <h2>📍 In / On / Under</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Word Bank</span>
+      <div class="inst">Fill in the blank with <b>in</b>, <b>on</b>, or <b>under</b>.</div>
+      <div class="word-bank"><span>in</span><span>on</span><span>under</span></div>
+      <div class="content">
+        <p>1. My pencils are <span class="line" style="min-width:120px;"></span> my pencil case.</p>
+        <p>2. The book is <span class="line" style="min-width:120px;"></span> the desk.</p>
+        <p>3. My school bag is <span class="line" style="min-width:120px;"></span> the chair (on the floor).</p>
+        <p>4. The ruler is <span class="line" style="min-width:120px;"></span> my backpack.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Circle the Correct Word</span>
+      <div class="content">
+        <p>1. Sit ( <b>on</b> / <b>under</b> ) your chair.</p>
+        <p>2. Put your book ( <b>in</b> / <b>on</b> ) your bag.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Draw a Book ON a Desk</span>
+      <div class="draw-box" style="height:175px;">Draw a book on a desk here! 📖</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 8 ========== -->
+<div class="page" id="ws8">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 8 / 12</span>
+        <h2>🙋 Classroom Rules</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Good or Bad?</span>
+      <div class="inst">Write <b>DO</b> (good rule) or <b>DON'T</b> (bad action).</div>
+      <div class="content">
+        <p>1. <span class="line" style="min-width:100px;"></span> raise your hand to speak.</p>
+        <p>2. <span class="line" style="min-width:100px;"></span> run inside the classroom.</p>
+        <p>3. <span class="line" style="min-width:100px;"></span> listen to your teacher.</p>
+        <p>4. <span class="line" style="min-width:100px;"></span> be kind to your friends.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Check the Polite Words</span>
+      <div class="inst">Put a ✓ in front of polite classroom words.</div>
+      <div class="content grid2">
+        <div>☐ Please</div><div>☐ Thank you</div>
+        <div>☐ Excuse me</div><div>☐ I'm sorry</div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Complete the Sentence</span>
+      <div class="content">
+        <p>When I want to answer a question, I <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 9 ========== -->
+<div class="page" id="ws9">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 9 / 12</span>
+        <h2>✅ True or False</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read & Decide</span>
+      <div class="inst">Write <b>T</b> (True) or <b>F</b> (False).</div>
+      <div class="content">
+        <p>1. ( ____ ) We use an eraser to cut paper.</p>
+        <p>2. ( ____ ) A teacher helps students learn.</p>
+        <p>3. ( ____ ) We read quiet books in the library.</p>
+        <p>4. ( ____ ) We eat lunch with our feet.</p>
+        <p>5. ( ____ ) A ruler helps us draw straight lines.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Fix the Silly Sentence</span>
+      <div class="inst">Write the correct school word.</div>
+      <div class="content">
+        <p>1. I write my name with a <b>banana</b>. → <span class="line" style="min-width:150px;"></span></p>
+        <p>2. I sit on a <b>book</b> in class. → <span class="line" style="min-width:150px;"></span></p>
+        <p>3. I read a <b>shoe</b> in the library. → <span class="line" style="min-width:150px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check the True Fact</span>
+      <div class="content">
+        <p>☐ Keep your classroom clean. &nbsp;&nbsp;&nbsp;&nbsp; ☐ Throw trash on the floor.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 10 ========== -->
+<div class="page" id="ws10">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 10 / 12</span>
+        <h2>🧩 School Riddles</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Guess the School Item</span>
+      <div class="word-bank"><span>eraser</span><span>backpack</span><span>ruler</span><span>clock</span></div>
+      <div class="content">
+        <p>1. I hang on the wall and tell you the time. → <span class="line" style="min-width:140px;"></span></p>
+        <p>2. You carry your books inside me on your back. → <span class="line" style="min-width:140px;"></span></p>
+        <p>3. I help you draw straight lines. → <span class="line" style="min-width:140px;"></span></p>
+        <p>4. I clean up pencil mistakes! → <span class="line" style="min-width:140px;"></span></p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Match the Person</span>
+      <div class="content">
+        <div class="match-row"><span>1. Teaches in class</span><span>( &nbsp;&nbsp; ) student</span></div>
+        <div class="match-row"><span>2. Learns at school</span><span>( &nbsp;&nbsp; ) teacher</span></div>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Write Your Own Riddle</span>
+      <div class="content">
+        <p>I am <span class="line" style="min-width:130px;"></span> (color). You use me to <span class="line" style="min-width:130px;"></span>. I am a <span class="line" style="min-width:130px;"></span>!</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 11 ========== -->
+<div class="page" id="ws11">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 11 / 12</span>
+        <h2>📖 Reading Story</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Read the Short Story</span>
+      <div class="story-box">
+        Hello! My name is Lily. I love my <b>classroom</b>! It is big and bright.
+        I sit at a wooden desk next to my best friend, Sam.
+        On my desk, I have a yellow <b>pencil</b>, a blue ruler, and a big storybook.
+        My teacher, Miss Jane, is very kind. Today we have <b>Art</b> class and we paint rainbows!
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Answer the Questions</span>
+      <div class="inst">Write short answers from the story.</div>
+      <div class="content">
+        <p>1. Who is Lily's best friend? → <span class="line" style="min-width:150px;"></span>.</p>
+        <p>2. What color is Lily's pencil? → It is <span class="line" style="min-width:150px;"></span>.</p>
+        <p>3. What is her teacher's name? → <span class="line" style="min-width:150px;"></span>.</p>
+        <p>4. What do they paint in Art class? → <span class="line" style="min-width:150px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: True or False</span>
+      <div class="content">
+        <p>1. Lily's classroom is big and bright. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+        <p>2. Lily's ruler is red. &nbsp;&nbsp;&nbsp;&nbsp; ( True / False )</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+<!-- ========== WORKSHEET 12 ========== -->
+<div class="page" id="ws12">
+  <div class="page-top">
+    <div class="a4-head">
+      <div class="a4-title-wrap">
+        <span class="ws-pill">Worksheet 12 / 12</span>
+        <h2>🎨 Draw My Classroom</h2>
+        <p>Unit 9: My School & Classroom • English Wonder Kids</p>
+      </div>
+      <div class="score-corner"><small>SCORE</small><strong>____ / 10</strong></div>
+    </div>
+    <div class="info-bar"><div><b>Name:</b> ________________________</div><div><b>Class:</b> __________</div><div><b>No.:</b> _____</div></div>
+  </div>
+  <div class="activities-wrap">
+    <div class="act-box">
+      <span class="act-tag">Part A: Draw Your Classroom</span>
+      <div class="inst">Draw and color your desk, chair, and favorite things in your classroom!</div>
+      <div class="draw-box" style="height:260px;">Draw your classroom here! 🏫🎨</div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part B: Write About Your School</span>
+      <div class="content">
+        <p>1. My school is <span class="line" style="min-width:220px;"></span>.</p>
+        <p>2. My favorite subject is <span class="line" style="min-width:200px;"></span>.</p>
+        <p>3. My best friend at school is <span class="line" style="min-width:190px;"></span>.</p>
+        <p>4. In my bag, I have a <span class="line" style="min-width:200px;"></span>.</p>
+      </div>
+    </div>
+    <div class="act-box">
+      <span class="act-tag">Part C: Check Yourself!</span>
+      <div class="inst">How much do you love this unit? Color the stars!</div>
+      <div class="content" style="text-align:center; font-size:2rem; letter-spacing:10px;">
+        ☆ ☆ ☆ ☆ ☆
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>English Wonder Kids • Unit 9</span><a href="#top" class="back-top">↑ Top</a></div>
+</div>
+
+</body>
+</html>
