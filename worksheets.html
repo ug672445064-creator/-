@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Worksheets Center (13 Units × 10 Worksheets) - Teacher Ilham Walaeh</title>
+<title>Worksheets Center (13 Units) - Teacher Ilham Walaeh</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14,7 +14,7 @@ body{
   background-size:28px 28px,100% 100%;
   color:#1E293B;padding:18px 16px 48px;
 }
-.eng{font-family:'Fredoka',sans-serif}.wrap{max-width:1020px;margin:0 auto}
+.eng{font-family:'Fredoka',sans-serif}.wrap{max-width:980px;margin:0 auto}
 
 /* แถบควบคุมด้านบน (ซ่อนตอนสั่งปริ้น) */
 .no-print{
@@ -31,10 +31,10 @@ body{
   flex:1;min-width:260px;font-family:'Mali',sans-serif;font-weight:700;font-size:1rem;
   padding:10px 16px;border-radius:16px;border:2.5px solid #38BDF8;background:#F0F9FF;color:#0369A1;outline:none;
 }
-.ws-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.ws-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 @media(max-width:740px){.ws-tabs{grid-template-columns:1fr}}
 .tab-btn{
-  background:#F8FAFC;border:2px solid #CBD5E1;border-radius:14px;padding:9px 14px;
+  background:#F8FAFC;border:2px solid #CBD5E1;border-radius:14px;padding:9px 12px;
   font-family:'Mali',sans-serif;font-weight:700;font-size:.86rem;color:#334155;cursor:pointer;text-align:left;transition:.15s;
 }
 .tab-btn:hover{border-color:#38BDF8;background:#F0F9FF}
@@ -48,49 +48,55 @@ body{
 /* ================= กระดาษ A4 เส้นคมสำหรับระบายสี ================= */
 .a4-sheet{
   background:#FFF;width:100%;max-width:794px;min-height:1060px;margin:0 auto;
-  padding:26px 32px;border-radius:12px;border:2px solid #CBD5E1;
+  padding:28px 34px;border-radius:12px;border:2px solid #CBD5E1;
   box-shadow:0 12px 30px rgba(0,0,0,.08);display:flex;flex-direction:column;justify-content:space-between;
 }
 .ws-head{
-  border:3px solid #1E293B;border-radius:18px;padding:12px 18px;margin-bottom:12px;
+  border:3px solid #1E293B;border-radius:18px;padding:12px 18px;margin-bottom:14px;
   display:flex;justify-content:space-between;align-items:center;gap:12px;
 }
-.ws-info{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:10px;margin-bottom:12px;font-weight:700;font-size:.88rem}
+.ws-info{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:10px;margin-bottom:14px;font-weight:700;font-size:.9rem}
 .line-fill{border-bottom:2px dotted #1E293B;display:inline-block;width:64%}
 .ws-inst{
-  border:2px dashed #1E293B;border-radius:14px;padding:8px 14px;margin-bottom:14px;
-  font-weight:700;font-size:.9rem;background:#FFF;
+  border:2px dashed #1E293B;border-radius:14px;padding:9px 14px;margin-bottom:16px;
+  font-weight:700;font-size:.92rem;background:#FFF;
 }
 
-/* ภาพลายเส้นขาว-ดำสำหรับระบายสี */
-.outline-emo{font-size:3.4rem;line-height:1.1;filter:grayscale(1) contrast(1.4) brightness(1.18);display:inline-block}
-.outline-emo-sm{font-size:2.2rem;line-height:1.1;filter:grayscale(1) contrast(1.4) brightness(1.18);display:inline-block}
-.color-art svg{width:74px;height:74px;display:block;margin:0 auto}
-.color-art-sm svg{width:52px;height:52px;display:block}
+/* ไอคอนลายเส้นขาว-ดำสำหรับระบายสี */
+.outline-emo{
+  font-size:3.5rem;line-height:1.1;filter:grayscale(1) contrast(1.4) brightness(1.18);
+  text-shadow:0 0 1px #000;display:inline-block;
+}
+.outline-emo-sm{
+  font-size:2.3rem;line-height:1.1;filter:grayscale(1) contrast(1.4) brightness(1.18);
+  display:inline-block;
+}
+.color-art svg{width:76px;height:76px;display:block;margin:0 auto}
+.color-art-sm svg{width:54px;height:54px;display:block}
 
 /* WS1: Tracing & Coloring */
-.grid-2x3{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.grid-2x3{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card-box{
-  border:2.5px solid #1E293B;border-radius:18px;padding:11px 14px;text-align:center;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:220px;
+  border:2.5px solid #1E293B;border-radius:18px;padding:12px 14px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:225px;
 }
 .trace-txt{
-  font-family:'Fredoka',sans-serif;font-size:1.88rem;letter-spacing:2px;
+  font-family:'Fredoka',sans-serif;font-size:1.9rem;letter-spacing:2px;
   color:#FFF;-webkit-text-stroke:1.6px #1E293B;border-bottom:2px dashed #64748B;padding:0 10px;margin:4px 0;
 }
-.w-line{width:92%;height:22px;border-bottom:2px solid #1E293B}
+.w-line{width:92%;height:24px;border-bottom:2px solid #1E293B}
 
 /* WS2 & WS3: Matching */
-.m-list{display:flex;flex-direction:column;gap:14px;padding:2px 6px}
+.m-list{display:flex;flex-direction:column;gap:15px;padding:4px 8px}
 .m-row{display:flex;justify-content:space-between;align-items:center}
 .m-card{
-  width:265px;padding:7px 14px;border:2.5px solid #1E293B;border-radius:16px;
+  width:265px;padding:8px 14px;border:2.5px solid #1E293B;border-radius:16px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:1.05rem;
 }
 .dot{width:16px;height:16px;border-radius:50%;border:3px solid #1E293B;background:#FFF}
 
 /* WS4: Order / Numbering */
-.ord-box{width:36px;height:36px;border:2.5px solid #1E293B;border-radius:10px;margin:4px auto 0}
+.ord-box{width:38px;height:38px;border:2.5px solid #1E293B;border-radius:10px;margin:4px auto 0}
 
 /* WS5: Spelling */
 .l-row{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:8px 0}
@@ -100,45 +106,34 @@ body{
 }
 
 /* WS6: Word Search */
-.ws-puzzle{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center}
+.ws-puzzle{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center}
 .grid-tbl{border-collapse:collapse;margin:0 auto}
 .grid-tbl td{
-  width:33px;height:33px;border:2px solid #1E293B;text-align:center;
-  font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.12rem;
+  width:34px;height:34px;border:2px solid #1E293B;text-align:center;
+  font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.15rem;
 }
 
 /* WS7: Yes/No */
 .yn-row{
-  border:2.5px solid #1E293B;border-radius:16px;padding:7px 14px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px;
+  border:2.5px solid #1E293B;border-radius:16px;padding:8px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;
 }
-.yn-pill{border:2px solid #1E293B;border-radius:20px;padding:4px 14px;font-weight:700;font-size:.92rem}
+.yn-pill{border:2px solid #1E293B;border-radius:20px;padding:4px 14px;font-weight:700;font-size:.95rem}
 
 /* WS8: Draw & Write */
-.draw-frame{border:3px solid #1E293B;border-radius:20px;padding:12px 14px;margin-bottom:14px}
-.canvas-area{height:218px;border:2px dashed #64748B;border-radius:14px;margin:8px 0 10px}
+.draw-frame{border:3px solid #1E293B;border-radius:20px;padding:14px;margin-bottom:16px}
+.canvas-area{height:225px;border:2px dashed #64748B;border-radius:14px;margin:8px 0 12px}
 
 /* WS9: Bingo */
-.bingo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:550px;margin:6px auto}
+.bingo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px;margin:8px auto}
 .bingo-cell{
   border:3px solid #1E293B;border-radius:18px;aspect-ratio:1/1;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;
 }
 
-/* WS10: Cut & Paste */
-.paste-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.paste-slot{
-  border:2.5px solid #1E293B;border-radius:16px;padding:10px;text-align:center;
-}
-.glue-box{height:115px;border:2px dashed #64748B;border-radius:12px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#64748B}
-.cut-line{border-top:2.5px dashed #1E293B;margin:12px 0;position:relative;text-align:center}
-.cut-line span{background:#FFF;padding:0 10px;font-size:.82rem;font-weight:700;position:relative;top:-11px}
-.cut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.cut-piece{border:2.5px dashed #1E293B;border-radius:14px;padding:10px;text-align:center}
-
 .ws-foot{
-  margin-top:14px;padding-top:8px;border-top:2px solid #1E293B;
-  display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;
+  margin-top:16px;padding-top:8px;border-top:2px solid #1E293B;
+  display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;
 }
 
 @media print{
@@ -150,10 +145,11 @@ body{
 </head>
 <body>
 <div class="wrap">
+  <!-- แถบเลือกยูนิต & 9 ใบงาน -->
   <div class="no-print">
     <div class="top-nav">
       <a href="index.html" class="btn-back">⬅️ Back to Home • กลับหน้าหลัก</a>
-      <h2 class="eng" style="color:#0284C7;font-size:1.3rem">🖨️ Worksheets Center (13 Units × 10 Worksheets = 130 ใบงาน)</h2>
+      <h2 class="eng" style="color:#0284C7;font-size:1.35rem">🖨️ Worksheets Center (13 Units × 9 Worksheets = 117 ใบงาน)</h2>
     </div>
 
     <div class="unit-bar">
@@ -164,7 +160,7 @@ body{
     <div class="ws-tabs" id="tabs"></div>
 
     <div class="bar-actions">
-      <span style="font-weight:700;color:#0369A1;font-size:.88rem">🎨 ทุกใบงานเป็นลายเส้นขาว-ดำพร้อมให้เด็กๆ ระบายสีได้เลยครับ!</span>
+      <span style="font-weight:700;color:#0369A1;font-size:.9rem">🎨 ทุกใบงานเป็นลายเส้นขาว-ดำพร้อมให้เด็กๆ ระบายสีได้เลยครับ!</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn-act b-shuf" onclick="renderWS()">🔀 สลับโจทย์ / สุ่มการ์ดใหม่</button>
         <button class="btn-act b-prn" onclick="window.print()">🖨️ Print A4 • สั่งพิมพ์ใบงานนี้</button>
@@ -172,6 +168,7 @@ body{
     </div>
   </div>
 
+  <!-- กระดาษ A4 -->
   <div class="a4-sheet" id="sheet"></div>
 </div>
 
@@ -191,7 +188,7 @@ function getArt(item,sm=false){
 }
 
 const UNITS=[
-  {n:"Unit 1",title:"Daily Routine Worksheet",th:"เดลี่รูทีน เวิร์กชีท • กิจวัตรประจำวัน",
+  {n:"Unit 1",title:"Daily Routine",th:"กิจวัตรประจำวัน",
    p1:"☀️ Morning Routine (ตอนเช้า)",p2:"🌙 Night Routine (ก่อนนอน)",
    w:[
     {id:"wake",ico:"⏰",en:"Wake up",th:"ตื่นนอน",clue:"06:00 AM",sent:"I wake up in the morning."},
@@ -201,7 +198,7 @@ const UNITS=[
     {id:"school",ico:"🏫",en:"Go to school",th:"ไปโรงเรียน",clue:"08:00 AM",sent:"I go to school at midnight."},
     {id:"sleep",ico:"🌙",en:"Go to sleep",th:"เข้านอน",clue:"09:00 PM",sent:"I go to sleep at night."}
   ]},
-  {n:"Unit 2",title:"Cute Animals Worksheet",th:"เวิร์กชีทสัตว์โลกน่ารัก",
+  {n:"Unit 2",title:"Cute Animals",th:"สัตว์โลกน่ารัก",
    p1:"🦁 My Favorite Animal (สัตว์ที่ฉันชอบ)",p2:"🌊 Sea Animal (สัตว์ทะเลน่ารัก)",
    w:[
     {ico:"🦁",en:"Lion",th:"สิงโต",clue:"King of jungle",sent:"The lion is strong and brave."},
@@ -211,7 +208,7 @@ const UNITS=[
     {ico:"🐰",en:"Rabbit",th:"กระต่าย",clue:"Long ears & hops",sent:"Rabbits eat hamburgers."},
     {ico:"🦒",en:"Giraffe",th:"ยีราฟ",clue:"Very long neck",sent:"A giraffe has a long neck."}
   ]},
-  {n:"Unit 3",title:"Yummy Food Worksheet",th:"เวิร์กชีทอาหารและของอร่อย",
+  {n:"Unit 3",title:"Food & Drinks",th:"อาหารและเครื่องดื่ม",
    p1:"🍱 My Favorite Lunch (มื้อกลางวันสุดโปรด)",p2:"🥛 Healthy Drink (เครื่องดื่มมีประโยชน์)",
    w:[
     {ico:"🍔",en:"Burger",th:"เบอร์เกอร์",clue:"Bread & meat",sent:"I eat a yummy burger."},
@@ -221,7 +218,7 @@ const UNITS=[
     {ico:"🍞",en:"Bread",th:"ขนมปัง",clue:"Soft for breakfast",sent:"We eat bread in the morning."},
     {ico:"🥚",en:"Egg",th:"ไข่ไก่",clue:"Oval & protein",sent:"Chickens lay eggs."}
   ]},
-  {n:"Unit 4",title:"My Family Worksheet",th:"เวิร์กชีทครอบครัวแสนสุข",
+  {n:"Unit 4",title:"My Family",th:"ครอบครัวของฉัน",
    p1:"👨‍👩‍👧‍👦 My Lovely Family (ครอบครัวของฉัน)",p2:"💖 Helping at Home (ช่วยงานบ้าน)",
    w:[
     {ico:"👨",en:"Father",th:"คุณพ่อ",clue:"Dad / Papa",sent:"I love my father very much."},
@@ -231,7 +228,7 @@ const UNITS=[
     {ico:"👴",en:"Grandpa",th:"คุณปู่/คุณตา",clue:"Father's dad",sent:"Grandpa is a baby."},
     {ico:"👵",en:"Grandma",th:"คุณย่า/คุณยาย",clue:"Mother's mom",sent:"Grandma tells nice stories."}
   ]},
-  {n:"Unit 5",title:"At School Worksheet",th:"เวิร์กชีทอุปกรณ์การเรียน",
+  {n:"Unit 5",title:"At School",th:"ที่โรงเรียน",
    p1:"🎒 Inside My School Bag (ในกระเป๋านักเรียน)",p2:"🏫 My Classroom (ห้องเรียนของฉัน)",
    w:[
     {ico:"📚",en:"Book",th:"หนังสือ",clue:"Read stories",sent:"We read a book at school."},
@@ -241,7 +238,7 @@ const UNITS=[
     {ico:"🎒",en:"School bag",th:"กระเป๋านักเรียน",clue:"Carry books",sent:"Put your books in the school bag."},
     {ico:"🖍️",en:"Crayon",th:"สีเทียน",clue:"Color pictures",sent:"I color with crayons."}
   ]},
-  {n:"Unit 6",title:"Weather & Seasons Worksheet",th:"เวิร์กชีทสภาพอากาศ",
+  {n:"Unit 6",title:"Weather and Seasons",th:"สภาพอากาศและฤดูกาล",
    p1:"☀️ Sunny Day Activity (กิจกรรมวันแดดจ้า)",p2:"🌧️ Rainy Day Activity (กิจกรรมวันฝนตก)",
    w:[
     {ico:"☀️",en:"Sunny",th:"แดดจ้า",clue:"Bright sun",sent:"Today is hot and sunny."},
@@ -251,7 +248,7 @@ const UNITS=[
     {ico:"⛅",en:"Cloudy",th:"มีเมฆมาก",clue:"Many clouds",sent:"The sky is cloudy today."},
     {ico:"🌈",en:"Rainbow",th:"รุ้งกินน้ำ",clue:"7 colors in sky",sent:"A rainbow appears after rain."}
   ]},
-  {n:"Unit 7",title:"Fresh Fruits Worksheet",th:"เวิร์กชีทผลไม้สดแสนอร่อย",
+  {n:"Unit 7",title:"Fruits",th:"ผลไม้",
    p1:"🍎 My Favorite Fruit (ผลไม้ที่ฉันชอบที่สุด)",p2:"🥗 Yummy Fruit Salad (สลัดผลไม้รวม)",
    w:[
     {ico:"🍎",en:"Apple",th:"แอปเปิล",clue:"Red & crunchy",sent:"An apple is red and sweet."},
@@ -261,7 +258,7 @@ const UNITS=[
     {ico:"🍊",en:"Orange",th:"ส้ม",clue:"Round & Vitamin C",sent:"Oranges are good for health."},
     {ico:"🍇",en:"Grapes",th:"องุ่น",clue:"Purple bunch",sent:"Grapes grow in bunches."}
   ]},
-  {n:"Unit 8",title:"Wonderful Colors Worksheet",th:"เวิร์กชีทโลกแห่งสีสัน",
+  {n:"Unit 8",title:"Colors",th:"สี",
    p1:"🔴 Things That Are Red (สิ่งของสีแดง)",p2:"🔵 Things That Are Blue (สิ่งของสีฟ้า/น้ำเงิน)",
    w:[
     {ico:"🔴",en:"Red",th:"สีแดง",clue:"Color of an apple",sent:"A ripe tomato is red."},
@@ -271,7 +268,7 @@ const UNITS=[
     {ico:"🟣",en:"Purple",th:"สีม่วง",clue:"Color of grapes",sent:"Eggplants are purple."},
     {ico:"🟠",en:"Orange",th:"สีส้ม",clue:"Color of a carrot",sent:"Carrots are black."}
   ]},
-  {n:"Unit 9",title:"My Clothes Worksheet",th:"เวิร์กชีทเสื้อผ้าเครื่องแต่งกาย",
+  {n:"Unit 9",title:"Clothes",th:"เสื้อผ้า",
    p1:"👕 My Favorite Outfit (ชุดโปรดของฉัน)",p2:"🧢 Clothes for Sunny Day (ชุดใส่ไปเที่ยว)",
    w:[
     {ico:"👕",en:"T-shirt",th:"เสื้อยืด",clue:"Wear on upper body",sent:"I wear a clean T-shirt."},
@@ -281,7 +278,7 @@ const UNITS=[
     {ico:"🧦",en:"Socks",th:"ถุงเท้า",clue:"Wear before shoes",sent:"Put on your socks."},
     {ico:"👖",en:"Pants",th:"กางเกงขายาว",clue:"Cover legs",sent:"He wears blue pants."}
   ]},
-  {n:"Unit 10",title:"Numbers & Counting Worksheet",th:"เวิร์กชีทตัวเลขและการนับ",
+  {n:"Unit 10",title:"Numbers",th:"ตัวเลข",
    p1:"🖐️ Draw 5 Stars (วาดรูปดาว 5 ดวง)",p2:"🍎 Draw 3 Apples (วาดรูปแอปเปิล 3 ผล)",
    w:[
     {ico:"1️⃣",en:"One",th:"หนึ่ง (1)",clue:"Number 1",sent:"I have one nose."},
@@ -291,7 +288,7 @@ const UNITS=[
     {ico:"5️⃣",en:"Five",th:"ห้า (5)",clue:"Number 5",sent:"I have five fingers on one hand."},
     {ico:"🔟",en:"Ten",th:"สิบ (10)",clue:"Number 10",sent:"We have ten toes."}
   ]},
-  {n:"Unit 11",title:"Places Worksheet",th:"เวิร์กชีทสถานที่ต่างๆ รอบตัว",
+  {n:"Unit 11",title:"Places",th:"สถานที่",
    p1:"🏫 My School (โรงเรียนของฉัน)",p2:"🏖️ Fun Place to Visit (สถานที่ท่องเที่ยวที่ชอบ)",
    w:[
     {ico:"🏫",en:"School",th:"โรงเรียน",clue:"Study & learn",sent:"We study at school."},
@@ -301,7 +298,7 @@ const UNITS=[
     {ico:"🕌",en:"Mosque",th:"มัสยิด",clue:"Place to pray",sent:"Muslims pray at the mosque."},
     {ico:"🛒",en:"Market",th:"ตลาด",clue:"Buy food & fruits",sent:"Mom buys fruits at the market."}
   ]},
-  {n:"Unit 12",title:"Shapes Worksheet",th:"เวิร์กชีทรูปทรงต่างๆ แสนสนุก",
+  {n:"Unit 12",title:"Shapes",th:"รูปทรง",
    p1:"⭕ Draw Circle & Star (วาดวงกลมและดาว)",p2:"🏠 House Made of Shapes (วาดบ้านจากรูปทรง)",
    w:[
     {ico:"⭕",en:"Circle",th:"วงกลม",clue:"Round like a ball",sent:"A ball is a circle."},
@@ -311,7 +308,7 @@ const UNITS=[
     {ico:"❤️",en:"Heart",th:"รูปหัวใจ",clue:"Symbol of love",sent:"This is a heart shape."},
     {ico:"💎",en:"Diamond",th:"สี่เหลี่ยมข้าวหลามตัด",clue:"Kite shape",sent:"A kite looks like a diamond."}
   ]},
-  {n:"Bonus Unit",title:"Islamic & Manners Worksheet",th:"เวิร์กชีทอิสลามและมารยาทดี",
+  {n:"Bonus Unit",title:"Islamic & Manners",th:"อิสลามและมารยาทดี",
    p1:"🕌 Going to the Mosque (ไปมัสยิด)",p2:"🤝 Good Manners (การทำความดีของฉัน)",
    w:[
     {ico:"🕌",en:"Mosque",th:"มัสยิด",clue:"House of Allah",sent:"We pray Salah at the mosque."},
@@ -334,8 +331,7 @@ const TABS=[
   "🔍 6. Word Search (เกมหาคำศัพท์ซ่อน)",
   "✅ 7. Read Yes / No (อ่านประโยคตอบใช่/ไม่ใช่)",
   "🎨 8. Draw & Write (วาดรูประบายสี & แต่งประโยค)",
-  "🎲 9. Bingo 3×3 (การ์ดบิงโกเล่นในห้อง)",
-  "✂️ 10. Cut, Paste & Color (ตัดและแปะรูปภาพ)"
+  "🎲 9. Bingo 3×3 (การ์ดบิงโกเล่นในห้อง)"
 ];
 
 let curTab=0;
@@ -372,7 +368,7 @@ function renderWS(){
       <div class="card-box">
         ${getArt(x,false)}
         <div class="trace-txt">${x.en}</div>
-        <div style="font-size:.86rem;font-weight:700">${x.th}</div>
+        <div style="font-size:.88rem;font-weight:700">${x.th}</div>
         <div class="w-line"></div>
       </div>`).join('')}</div>`;
   }else if(curTab===1){
@@ -397,11 +393,11 @@ function renderWS(){
     inst='Direction: Write numbers 1 to 6 in the boxes in order, then color the pictures! • คำชี้แจง: เขียนเลข 1–6 เรียงลำดับในช่องสี่เหลี่ยม และระบายสีภาพ';
     const mix=shuf(DATA);
     body=`<div class="grid-2x3">${mix.map(x=>`
-      <div class="card-box" style="min-height:210px">
+      <div class="card-box" style="min-height:215px">
         ${getArt(x,false)}
-        <div class="eng" style="font-size:1.3rem;font-weight:700">${x.en}</div>
-        <div style="font-size:.84rem">${x.th}</div>
-        <div><span style="font-size:.76rem;font-weight:700">Number (ลำดับที่):</span><div class="ord-box"></div></div>
+        <div class="eng" style="font-size:1.35rem;font-weight:700">${x.en}</div>
+        <div style="font-size:.85rem">${x.th}</div>
+        <div><span style="font-size:.78rem;font-weight:700">Number (ลำดับที่):</span><div class="ord-box"></div></div>
       </div>`).join('')}</div>`;
   }else if(curTab===4){
     inst='Direction: Fill in the missing letters to spell each word and color the pictures! • คำชี้แจง: เติมตัวอักษรที่หายไปให้ถูกต้องและระบายสีภาพ';
@@ -409,9 +405,9 @@ function renderWS(){
       const arr=x.en.toUpperCase().split('');
       const idxPool=arr.map((c,i)=>c!==' '?i:-1).filter(i=>i>0);
       const hide1=idxPool[Math.floor(Math.random()*idxPool.length)];
-      return `<div class="card-box" style="min-height:210px">
+      return `<div class="card-box" style="min-height:215px">
         ${getArt(x,false)}
-        <div style="font-size:.88rem;font-weight:700">${x.th}</div>
+        <div style="font-size:.9rem;font-weight:700">${x.th}</div>
         <div class="l-row">${arr.map((c,i)=>c===' '?'<div style="width:10px"></div>':`<div class="l-cell">${i===hide1?'':c}</div>`).join('')}</div>
       </div>`;
     }).join('')}</div>`;
@@ -420,10 +416,10 @@ function renderWS(){
     const grid=buildWordSearch(DATA.map(x=>x.en));
     body=`<div class="ws-puzzle">
       <table class="grid-tbl">${grid.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>
-      <div style="display:flex;flex-direction:column;gap:9px">
+      <div style="display:flex;flex-direction:column;gap:10px">
         ${DATA.map(x=>`<div style="border:2px solid #1E293B;border-radius:14px;padding:6px 12px;display:flex;align-items:center;gap:10px">
           ${getArt(x,true)}
-          <div><div class="eng" style="font-weight:700;font-size:1.08rem">☐ ${x.en.toUpperCase()}</div><div style="font-size:.8rem">${x.th}</div></div>
+          <div><div class="eng" style="font-weight:700;font-size:1.1rem">☐ ${x.en.toUpperCase()}</div><div style="font-size:.82rem">${x.th}</div></div>
         </div>`).join('')}
       </div>
     </div>`;
@@ -432,48 +428,34 @@ function renderWS(){
     body=`<div>${DATA.map(x=>`
       <div class="yn-row">
         ${getArt(x,true)}
-        <div style="flex:1"><div class="eng" style="font-size:1.12rem;font-weight:700">"${x.sent}"</div><div style="font-size:.8rem;color:#475569">${x.th}</div></div>
+        <div style="flex:1"><div class="eng" style="font-size:1.15rem;font-weight:700">"${x.sent}"</div><div style="font-size:.82rem;color:#475569">${x.th}</div></div>
         <div style="display:flex;gap:8px"><span class="yn-pill eng">YES</span><span class="yn-pill eng">NO</span></div>
       </div>`).join('')}</div>`;
   }else if(curTab===7){
     inst='Direction: Draw and color your pictures in the frames, then complete the sentences! • คำชี้แจง: วาดภาพระบายสีลงในกรอบ พร้อมเขียนเติมประโยคให้สมบูรณ์';
     body=`<div>
       <div class="draw-frame">
-        <div class="eng" style="font-size:1.18rem;font-weight:700">${u.p1}</div>
+        <div class="eng" style="font-size:1.2rem;font-weight:700">${u.p1}</div>
         <div class="canvas-area"></div>
-        <div class="eng" style="font-size:1.12rem;font-weight:700">My sentence: ____________________________________________________.</div>
+        <div class="eng" style="font-size:1.15rem;font-weight:700">My sentence: ____________________________________________________.</div>
       </div>
       <div class="draw-frame">
-        <div class="eng" style="font-size:1.18rem;font-weight:700">${u.p2}</div>
+        <div class="eng" style="font-size:1.2rem;font-weight:700">${u.p2}</div>
         <div class="canvas-area"></div>
-        <div class="eng" style="font-size:1.12rem;font-weight:700">My sentence: ____________________________________________________.</div>
+        <div class="eng" style="font-size:1.15rem;font-weight:700">My sentence: ____________________________________________________.</div>
       </div>
     </div>`;
-  }else if(curTab===8){
+  }else{
     inst='Game Rule: Listen to Teacher Ilham! Color or cross (X) the square you hear. 3 in a row = BINGO! • กติกา: ฟังคำศัพท์จากคุณครู ระบายสีหรือกากบาทช่องที่ได้ยิน ครบ 3 ช่องเรียงกันชนะ!';
     const pool=shuf([...DATA,...DATA]).slice(0,9);
     pool[4]={id:"free",ico:"⭐",en:"FREE STAR!",th:"ช่องฟรี ระบายสีได้เลย!"};
-    body=`<div style="text-align:center;font-family:'Fredoka',sans-serif;font-size:2rem;letter-spacing:4px;margin-bottom:6px">🎲 ${u.title.replace(' Worksheet','').toUpperCase()} BINGO 🎲</div>
+    body=`<div style="text-align:center;font-family:'Fredoka',sans-serif;font-size:2.1rem;letter-spacing:4px;margin-bottom:6px">🎲 ${u.title.toUpperCase()} BINGO 🎲</div>
       <div class="bingo-grid">${pool.map(x=>`
         <div class="bingo-cell">
           ${x.id==='free'?'<div style="font-size:3rem">⭐</div>':getArt(x,false)}
-          <div class="eng" style="font-size:1.05rem;font-weight:700;margin-top:4px">${x.en}</div>
-          <div style="font-size:.78rem">${x.th}</div>
-        </div>`).join('')}</div>`;
-  }else{
-    inst='Direction: Color the pictures below, cut them out along the dashed lines, and paste in the right box! • คำชี้แจง: ระบายสีรูปภาพด้านล่าง ตัดตามรอยประ แล้วแปะกาวให้ตรงกับคำศัพท์';
-    const cutMix=shuf(DATA);
-    body=`<div>
-      <div class="paste-grid">${DATA.map(x=>`
-        <div class="paste-slot">
-          <div class="glue-box">Paste Picture Here<br>(แปะภาพที่นี่)</div>
-          <div class="eng" style="font-size:1.12rem;font-weight:700">${x.en}</div>
+          <div class="eng" style="font-size:1.08rem;font-weight:700;margin-top:4px">${x.en}</div>
           <div style="font-size:.8rem">${x.th}</div>
-        </div>`).join('')}</div>
-      <div class="cut-line"><span>✂️ Cut along the dashed lines & Color • ตัดตามรอยประและระบายสี ✂️</span></div>
-      <div class="cut-grid">${cutMix.map(x=>`
-        <div class="cut-piece">${getArt(x,false)}</div>`).join('')}</div>
-    </div>`;
+        </div>`).join('')}</div>`;
   }
 
   document.getElementById('sheet').innerHTML=`
@@ -481,11 +463,11 @@ function renderWS(){
       <div class="ws-head">
         <div>
           <div style="font-size:.82rem;font-weight:700">🌈 English Wonder Kids • Teacher Ilham Walaeh</div>
-          <h2 class="eng" style="font-size:1.42rem">${u.title} #${curTab+1} <span style="font-size:.92rem;font-family:'Mali'">(${u.th})</span></h2>
+          <h2 class="eng" style="font-size:1.45rem">${u.n}: ${u.title} Worksheet #${curTab+1} <span style="font-size:.95rem;font-family:'Mali'">(${u.th})</span></h2>
         </div>
         <div style="border:2.5px solid #1E293B;border-radius:14px;padding:6px 14px;text-align:center">
-          <div style="font-size:.74rem;font-weight:700">SCORE / คะแนน</div>
-          <div style="font-size:1.18rem;font-weight:700">____ / 6</div>
+          <div style="font-size:.75rem;font-weight:700">SCORE / คะแนน</div>
+          <div style="font-size:1.2rem;font-weight:700">____ / 6</div>
         </div>
       </div>
       <div class="ws-info">
@@ -498,7 +480,7 @@ function renderWS(){
     </div>
     <div class="ws-foot">
       <span>Created with ❤️ by Teacher Ilham Walaeh</span>
-      <span>🎨 ${u.title} • Page ${curTab+1} of 10</span>
+      <span>🎨 ${u.n}: ${u.title} • Page ${curTab+1} of 9</span>
     </div>`;
 }
 renderWS();
