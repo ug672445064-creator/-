@@ -15,7 +15,6 @@ body{font-family:'Mali',sans-serif;background:linear-gradient(180deg,#FEFCE8,#E0
 .ctrl-box{background:#FFF;border:3px solid #FACC15;border-bottom:8px solid #CA8A04;border-radius:24px;padding:16px;margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 select{padding:9px 14px;border-radius:50px;border:2px solid #FACC15;font-family:'Mali',sans-serif;font-weight:700;outline:none;background:#FEFCE8}
 .btn-gen{background:#EA580C;color:#FFF;border:none;padding:10px 20px;border-radius:50px;font-family:'Mali',sans-serif;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #C2410C}
-
 .sheet{background:#FFF;border:2px solid #CBD5E1;border-radius:16px;padding:24px 28px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
 .sheet-head{border-bottom:2.5px solid #0284C7;padding-bottom:10px;margin-bottom:16px}
 .sheet-head h1{font-family:'Fredoka','Mali',sans-serif;font-size:1.65rem;color:#0369A1}
@@ -24,7 +23,6 @@ select{padding:9px 14px;border-radius:50px;border:2px solid #FACC15;font-family:
 .trace-row{display:flex;align-items:center;gap:16px;margin-bottom:14px;padding:10px 14px;border:1.5px dashed #94A3B8;border-radius:12px}
 .trace-word{font-family:'Fredoka',sans-serif;font-size:2rem;color:#CBD5E1;letter-spacing:3px}
 .scramble-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:10px 14px;border:1.5px solid #CBD5E1;border-radius:12px;font-size:1.15rem}
-
 @page{size:A4 portrait;margin:10mm}
 @media print{
   body{background:#FFF!important;padding:0!important}
@@ -41,7 +39,6 @@ select{padding:9px 14px;border-radius:50px;border:2px solid #FACC15;font-family:
     <a href="index.html" class="btn-pill">⬅️ กลับหน้าหลัก</a>
     <button class="btn-pill btn-print" onclick="window.print()">🖨️ ปริ้นใบงาน (A4 พอดี 1 แผ่น)</button>
   </div>
-
   <div class="ctrl-box">
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <label><b>เลือกยูนิต:</b></label>
@@ -55,10 +52,8 @@ select{padding:9px 14px;border-radius:50px;border:2px solid #FACC15;font-family:
     </div>
     <button class="btn-gen" onclick="generate()">🔄 สุ่มสลับข้อใหม่</button>
   </div>
-
   <div class="sheet" id="sheet"></div>
 </div>
-
 <script>
 const DATA = {
   'Unit 1: Daily Routines (กิจวัตรประจำวัน)': [['⏰','Wake up','ตื่นนอน'],['🦷','Brush teeth','แปรงฟัน'],['🛁','Take a bath','อาบน้ำ'],['🍚','Breakfast','มื้อเช้า'],['📚','Study','เรียนหนังสือ'],['😴','Sleep','นอนหลับ']],
@@ -74,55 +69,25 @@ const DATA = {
   'Unit 11: Places (สถานที่)': [['🕌','Mosque','มัสยิด'],['🏥','Hospital','โรงพยาบาล'],['🏪','Shop','ร้านค้า'],['🏞️','Park','สวนสาธารณะ'],['🏠','Home','บ้าน'],['🏫','School','โรงเรียน']],
   'Unit 12: Shapes (รูปทรง)': [['⭕','Circle','วงกลม'],['🟥','Square','สี่เหลี่ยม'],['🔺','Triangle','สามเหลี่ยม'],['⭐','Star','รูปดาว'],['❤️','Heart','หัวใจ'],['🔷','Diamond','สี่เหลี่ยมข้าวหลามตัด']]
 };
-
 const sel = document.getElementById('unit-sel');
 sel.innerHTML = Object.keys(DATA).map(k=>`<option value="${k}">${k}</option>`).join('');
-
 function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
 function scramble(w){return w.toUpperCase().split('').sort(()=>Math.random()-0.5).join(' - ');}
-
 function generate(){
   const u = sel.value, t = document.getElementById('type-sel').value;
   const list = DATA[u];
   let body = '';
-  const head = `
-    <div class="sheet-head">
-      <h1>📝 Worksheet: ${u}</h1>
-      <div style="font-size:.9rem;color:#475569">English Wonder Kids • Teacher Ilham Walaeh</div>
-      <div class="stu-info">
-        <span>Name: ___________________________</span>
-        <span>Class: __________</span>
-        <span>No.: _______</span>
-      </div>
-    </div>`;
-
+  const head = `<div class="sheet-head"><h1>📝 Worksheet: ${u}</h1><div style="font-size:.9rem;color:#475569">English Wonder Kids • Teacher Ilham Walaeh</div><div class="stu-info"><span>Name: ___________________________</span><span>Class: __________</span><span>No.: _______</span></div></div>`;
   if(t === 'match'){
     const right = shuffle(list);
     body = `<p style="margin-bottom:12px;font-weight:700">คำชี้แจง: โยงเส้นจับคู่ภาพด้านซ้ายกับคำศัพท์ภาษาอังกฤษด้านขวาให้ถูกต้อง</p>` +
-      list.map((item,i)=>`
-        <div class="match-row">
-          <div style="font-size:1.5rem"><b>${i+1}.</b> ${item[0]} <span style="font-size:.95rem;color:#475569">(${item[2]})</span></div>
-          <div style="text-align:center;font-weight:700;color:#94A3B8">● &nbsp;&nbsp;&nbsp; ●</div>
-          <div style="font-family:'Fredoka',sans-serif;font-size:1.25rem;font-weight:700">${right[i][1]}</div>
-        </div>`).join('');
+      list.map((item,i)=>`<div class="match-row"><div style="font-size:1.5rem"><b>${i+1}.</b> ${item[0]} <span style="font-size:.95rem;color:#475569">(${item[2]})</span></div><div style="text-align:center;font-weight:700;color:#94A3B8">● &nbsp;&nbsp;&nbsp; ●</div><div style="font-family:'Fredoka',sans-serif;font-size:1.25rem;font-weight:700">${right[i][1]}</div></div>`).join('');
   } else if(t === 'scramble'){
     body = `<p style="margin-bottom:12px;font-weight:700">คำชี้แจง: เรียงตัวอักษรที่สลับกันให้เป็นคำศัพท์ที่ถูกต้อง</p>` +
-      list.map((item,i)=>`
-        <div class="scramble-row">
-          <div><b>${i+1}.</b> <span style="font-size:1.6rem">${item[0]}</span> ${item[2]}</div>
-          <div style="font-family:'Fredoka',sans-serif;color:#EA580C;font-weight:700">${scramble(item[1].replace(/\s/g,''))}</div>
-          <div>คำตอบ: _______________</div>
-        </div>`).join('');
+      list.map((item,i)=>`<div class="scramble-row"><div><b>${i+1}.</b> <span style="font-size:1.6rem">${item[0]}</span> ${item[2]}</div><div style="font-family:'Fredoka',sans-serif;color:#EA580C;font-weight:700">${scramble(item[1].replace(/\s/g,''))}</div><div>คำตอบ: _______________</div></div>`).join('');
   } else {
     body = `<p style="margin-bottom:12px;font-weight:700">คำชี้แจง: ฝึกคัดลายมือตามคำศัพท์และอ่านออกเสียงให้ถูกต้อง</p>` +
-      list.map((item,i)=>`
-        <div class="trace-row">
-          <span style="font-size:2rem">${item[0]}</span>
-          <div style="flex:1">
-            <div style="font-size:.85rem;color:#475569"><b>${i+1}.</b> แปลว่า: ${item[2]}</div>
-            <div class="trace-word">${item[1]} &nbsp;&nbsp; ${item[1]}</div>
-          </div>
-        </div>`).join('');
+      list.map((item,i)=>`<div class="trace-row"><span style="font-size:2rem">${item[0]}</span><div style="flex:1"><div style="font-size:.85rem;color:#475569"><b>${i+1}.</b> แปลว่า: ${item[2]}</div><div class="trace-word">${item[1]} &nbsp;&nbsp; ${item[1]}</div></div></div>`).join('');
   }
   document.getElementById('sheet').innerHTML = head + body + `<div style="text-align:right;margin-top:20px;font-weight:700;color:#0369A1">คะแนนที่ได้: ______ / ${list.length}</div>`;
 }
